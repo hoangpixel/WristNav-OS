@@ -1,0 +1,16 @@
+# Build and local environments
+build/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env*
+# Firmware images and raw device data
+*.bin
+*.hex
+*.elf
+*.dump
+*.pcap
+*.pcapng
+*.log
+private/
