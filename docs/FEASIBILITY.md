@@ -45,3 +45,14 @@ Chi tiết và phiên bản cố định nằm trong [danh mục bằng chứng]
 | Phục hồi stock khi không boot | **NO-GO** | Có bằng chứng phục hồi đã thành công trên cấu hình tương ứng, kiểm tra được firmware và ngoại vi sau phục hồi, có duyệt riêng. |
 
 [Hồ sơ board và ngoại vi](HARDWARE.md) · [Cổng phục hồi](RECOVERY_PLAN.md) · [Đề xuất và ngân sách F2](ROADMAP.md#đề-xuất-f2--mô-hình-dẫn-đường-offline).
+
+## F3.3 — Khả năng build nhúng
+
+| Phạm vi | Quyết định | Bằng chứng và giới hạn |
+|---|---|---|
+| SiFli SDK v2.5.2 trên 551-HDK | **GO build tham chiếu** | Hello World RT-Thread `eh-lb551_hcpu` đã build và có ELF/map. Chưa có kết quả chạy kit. |
+| Navigation Core trên Cortex-M33 | **GO cross-compile** | Object C++17 Armv8-M Mainline hard-float. Kích thước lõi 192 B và snapshot 164 B. Còn cần liên kết vào ứng dụng RT-Thread và kiểm tra stack khi chạy. |
+| Map Projection và renderer | **GO đánh giá tiếp offline** | Map Projection đã biên dịch thành object với thư viện chuẩn mặc định. Renderer LVGL và backend phần cứng chưa build cho ARM. |
+| M2351W1 / 2.2.111 | **NO-GO** | Thiếu BSP và driver theo revision, thông tin khởi tạo ngoại vi, đường boot được hỗ trợ và bằng chứng phục hồi. |
+
+Chi phí **0 đồng**. Nghiệm thu F3.3 ở mức build đạt. Các số đo Flash/RAM/stack và cách tái lập nằm trong [báo cáo F3.3](EMBEDDED_BUILD.md).
