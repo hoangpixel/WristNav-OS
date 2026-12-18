@@ -10,8 +10,10 @@
 | F3.2 | Native LVGL Simulator V0.0.3.1 cho Windows dùng Navigation Core C++17 | GO cho kiểm thử giao diện. Build Release, 3/3 CTest và 14/14 test web đạt. Chi phí 0 đồng. |
 | F3.2.1 | Tăng diện tích sơ đồ và thêm Map Focus cho native V0.0.3.2 | Người dùng nghiệm thu. PR #3 đã merge. |
 | F3.3 | Build SDK tham chiếu 551-HDK và cross-compile Navigation Core trên Cortex-M33 | Hoàn tất build offline. GO cho phương án tham chiếu. NO-GO cho M2351W1. Chi phí 0 đồng. [Báo cáo](EMBEDDED_BUILD.md). |
-| F3.4 | V0.0.5 tích hợp Navigation Core, Map Projection và LVGL Watch Renderer với RT-Thread | Build/link `eh-lb551_hcpu` đạt. GO cho build offline. Chi phí 0 đồng. Đang chờ nghiệm thu trước bước kiểm thử phần cứng. [Báo cáo](EMBEDDED_BUILD.md#f34--ứng-dụng-rt-thread-tham-chiếu-v005). |
-| F4 | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng phần cứng, đánh giá chi phí và duyệt riêng. |
+| F3.4 | V0.0.5 tích hợp Navigation Core, Map Projection và LVGL Watch Renderer với RT-Thread | Build lại ARM, CTest 4/4 và web 14/14 đạt trước khi merge PR #5. Đóng băng giao diện và Core trong F4.0. [Báo cáo](EMBEDDED_BUILD.md#f34--ứng-dụng-rt-thread-tham-chiếu-v005). |
+| F4.0 | Nhận dạng phần cứng và đánh giá triển khai trên M2351W1 / 2.2.111 | Xiaomi và ảnh mẫu hướng đến SF32LB523. GO nhận dạng thụ động. NO-GO nạp firmware. Chi phí 0 đồng. [Ma trận](FEASIBILITY.md#f40--ma-trận-triển-khai-trên-m2351w1--22111). |
+| F4.1 đề xuất | Xác nhận model/revision không phá hủy, đối chiếu và build offline trên BSP SiFli 523 | Chờ duyệt. So `eh-lb523` và `eh-lb523_dual` bằng build và map, kiểm thử cùng mã V0.0.5 và chọn mục tiêu tham chiếu để đánh giá tài nguyên. Ngân sách đề xuất 0 đồng. |
+| F4 thử phần cứng | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng PCB, đường nạp được hỗ trợ, xác thực và đường cứu hộ stock, sau đó trình duyệt riêng. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |
