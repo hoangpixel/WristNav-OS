@@ -1,4 +1,6 @@
-# Danh mục bằng chứng F0
+# Danh mục bằng chứng
+
+## F0 — Nguồn đối chiếu ban đầu
 
 Đối chiếu 18/12/2026. “Phần cứng upstream” là kết quả do nhóm nguồn báo cáo trên mẫu của họ. “Phân tích tĩnh” là đọc gói hoặc mã mà nguồn hoặc F0 thực hiện, như ghi trong từng dòng. “Upstream chính thức” là tài liệu nhà sản xuất. “Giả thuyết” chờ kiểm chứng. “Mock” chỉ dùng cho mô phỏng. F0 không thu thêm dữ liệu phần cứng và chưa tạo mock.
 
@@ -13,3 +15,18 @@
 | [Hồ sơ WristNav trước F0](https://github.com/hoangpixel/WristNav/pull/7) | M2351W1 / 2.2.111 theo hồ sơ workspace | Quan sát phần cứng đã ghi trước F0 về metadata GATT và thông báo. F0 không chạy lại phép thử. |
 
 Metadata giấy phép ở kho đã đọc ghi MIT cho Byterialab và WatchU OS, Apache-2.0 cho SiFli SDK. F0 chỉ trích dẫn và diễn giải phát hiện. Không nhập mã, firmware, binary, dữ liệu thiết bị hoặc bí mật từ các kho upstream.
+
+## F1 — Nguồn đối chiếu bổ sung
+
+Đối chiếu 18/12/2026. Tìm theo M2351W1, Watch 5 Active, n65agl, 2.2.111, WatchU OS, SF32LB551, 551-HDK và các thuật ngữ về backup, dump, boot và recovery. Ưu tiên nguồn nhà sản xuất, đối chiếu danh mục board tại tag SDK và đọc báo cáo gốc của các nhóm nghiên cứu. F1 không chạy công cụ nạp hoặc thử trên thiết bị.
+
+| Nguồn và phiên bản | Phạm vi và mức bằng chứng | Phát hiện hoặc giới hạn |
+|---|---|---|
+| [SiFli DS0001 SF32LB55x V1.6, bảng Product Series](https://downloads.sifli.com/silicon/DS0001-SF32LB55x-Datasheet%20V1p6.pdf#page=8) · [DS5501 V1.7.2, thông tin package](https://downloads.sifli.com/user%20manual/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=78) | SiFli, tài liệu silicon chính thức | Phân biệt họ 55x với LB551 QFN68L và bộ nhớ theo biến thể. Chưa định danh được biến thể trên máy người dùng. |
+| [OpenSiFli SDK v2.5.2](https://github.com/OpenSiFli/SiFli-SDK/releases/tag/v2.5.2) · [Danh sách chính thức v2.5.2](https://docs.sifli.com/projects/sdk/v2.5.2/sf32lb52x/supported_boards/index.html) · [Danh mục BSP tại tag](https://api.github.com/repos/OpenSiFli/SiFli-SDK/contents/customer/boards?ref=v2.5.2) | SDK tại `c1c8333150fdf12307fb554be04503fd702d63ff`, tài liệu chính thức và phân tích metadata F1 | Có `eh-lb551` cho 551-HDK và thư mục 551-EVB cũ. Chưa tìm thấy target mang tên M2351W1, n65agl, Redmi hoặc Xiaomi trong danh mục đó. |
+| [Hướng dẫn SF32LB55x v2.3](https://docs.sifli.com/projects/sdk/v2.3/sf32lb55x/app_note/quick_start_55x.html) · [Windows/SF32LB55x hiện hành](https://docs.sifli.com/projects/sdk/latest/sf32lb55x/quickstart/install/script/windows.html) · [SiFli J-Link DSK](https://docs.sifli.com/projects/sdk/latest/en/sf32lb58x/app_development/debuging/tools_using.html) | Tài liệu chính thức cho EVB và quy trình phát triển SDK | Hướng dẫn Windows, Keil và SEGGER/J-Link cho mục tiêu SiFli. Tài liệu DSK phân biệt loader theo họ chip. Chưa xác nhận loader cho board đồng hồ. |
+| [SFTool tại 348e670](https://github.com/OpenSiFli/sftool/tree/348e6706949811d3ff5c94065d052e478e6ee7ce) · [GUI, bảng chip và giao diện](https://docs.sifli.com/projects/sftool/zh_CN/get-started/) · [Impeller cho 55x](https://docs.sifli.com/projects/sdk/latest/sf32lb55x/tools/Impeller/Impeller_UM.html) | Công cụ SiFli, tài liệu chính thức | GUI liệt kê SF32LB55 UART và bộ nhớ NOR/SD. Impeller dành cho sản xuất, có UART/SWD. Chưa có bằng chứng sử dụng được trên bản retail M2351W1. |
+| [Tuyên bố EU Xiaomi](https://i02.appmifile.com/502_operatorx_operatorx_xm/29/08/2026/2fcc090840966c72db4fc1b0b1e0df.pdf) · [Thông số sản phẩm](https://www.mi.com/in/product/redmi-watch-5-active/specs/) | M2351W1 / LTAM608 / phần mềm vô tuyến V2.1.41 trong hồ sơ chứng nhận, nguồn chính thức | Thêm mốc phiên bản phần cứng, pin BW42 và thông số sản phẩm. Hồ sơ không xác nhận revision thực tế của máy người dùng chạy 2.2.111. |
+| [Xiaomi, nâng cấp stock](https://www.mi.com/global/support/faq/details/KA-484667/) · [Xiaomi, Watch 5 Active không lên nguồn](https://www.mi.com/global/support/faq/details/KA-484834/) | FAQ dành cho đúng sản phẩm, không khóa phiên bản firmware | Mi Fitness cho nâng cấp bình thường. Với máy vẫn không lên nguồn, Xiaomi chỉ dẫn đến hậu mãi. Tài liệu công khai đã đọc chưa mô tả nạp lại stock từ trạng thái không boot. |
+| [Byterialab, phần cứng và flash, 11/02/2026](https://blog.byterialab.com/reversing-the-xiaomi-redmi-watch-through-crafted-watchfaces/#0x02-hardware) · [WatchU OS, hồ sơ phần cứng ở 7eee280](https://github.com/triwahyu45/RE_Redmi-Watch-5-Active/blob/7eee280719fe747a6c7dcea90dab90f4007d2a34/docs/HARDWARE.md) | Watch 5 Active, Byterialab chưa nêu firmware. WatchU OS tham chiếu nền 2.2.110. | Byterialab đọc trọn hai chip NOR ngoài và thấy đồng hồ lên nguồn sau khi lắp lại chip gốc. Mô tả mã chip 8 MiB giữa hai nguồn khác nhau. Chưa xác nhận bản sao toàn thiết bị có thể phục hồi, custom boot hoặc stock restore. |
+| [Ví dụ PC/LVGL](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/example/multimedia/lvgl/lvgl_v9_examples/README.html) · [Kiểm thử SDK với HAL mock/QEMU](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/app_note/autotest_guide.html) | Tài liệu SDK hiện hành, mô phỏng | PC simulator cho giao diện. Tài liệu hiện hành nêu mục tiêu `qemu_sf32lb55x` dùng HAL mock. Chưa chọn phiên bản cho bước sau và chưa chạy SDK/QEMU trong F1. |
