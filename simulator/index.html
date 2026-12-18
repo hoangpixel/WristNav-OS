@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WristNav OS · Offline Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scenarios.js"></script>
+  <script defer src="navigation-state.js"></script>
+  <script defer src="mock-transport.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span><span>WristNav <strong>OS</strong></span></div>
+    <span class="version">V0.0.2</span>
+  </header>
+
+  <main class="workspace">
+    <div class="intro">
+      <div><p class="eyebrow">WRISTNAV OS</p><h1>Offline Simulator</h1></div>
+      <span class="offline"><span aria-hidden="true"></span>Mô phỏng cục bộ</span>
+    </div>
+
+    <div class="layout">
+      <section class="preview panel" aria-labelledby="device-title">
+        <header class="panel-heading">
+          <div><h2 id="device-title">Redmi Watch 5 Active</h2><p>M2351W1 · Màn hình 320 × 385 px</p></div>
+        </header>
+
+        <div class="watch-stage">
+          <div class="watch-scale">
+            <div class="strap" aria-hidden="true"></div>
+            <div class="watch-case" id="watch-case">
+              <div class="watch-screen" id="watch-screen">
+                <div class="watch-status">
+                  <time id="status-time"></time>
+                  <span class="battery" aria-label="Pin mô phỏng 78 phần trăm">78% <span aria-hidden="true"></span></span>
+                </div>
+                <section class="clock-face" id="clock-face" aria-label="Mặt đồng hồ" hidden>
+                  <div class="clock-mark" aria-hidden="true">↗</div>
+                  <time class="clock-time" id="clock-time"></time>
+                  <p class="clock-date" id="clock-date"></p>
+                  <button class="open-nav" id="open-nav" type="button">Mở dẫn đường <span aria-hidden="true">↗</span></button>
+                </section>
+                <section class="nav-face" id="nav-face" aria-label="Dẫn đường">
+                  <div class="guidance" id="guidance">
+                    <div class="maneuver-row">
+                      <canvas id="arrow" width="88" height="88" aria-hidden="true"></canvas>
+                      <div class="maneuver-copy">
+                        <p id="maneuver-label" class="maneuver-label"></p>
+                        <p id="distance" class="distance"></p>
+                      </div>
+                    </div>
+                    <p id="street" class="street"></p>
+                    <div class="route-card">
+                      <canvas id="route" width="284" height="115" role="img" aria-label="Sơ đồ tuyến mô phỏng. Đoạn đã đi màu xám, đoạn còn lại màu xanh mint."></canvas>
+                    </div>
+                    <dl class="metrics">
+                      <div><dt>Tốc độ</dt><dd id="speed"></dd></div>
+                      <div><dt>Còn lại</dt><dd id="remaining"></dd></div>
+                      <div><dt>ETA</dt><dd id="eta"></dd></div>
+                    </dl>
+                  </div>
+                  <div class="watch-message" id="watch-message" role="status" hidden>
+                    <span id="message-mark" class="message-mark" aria-hidden="true"></span>
+                    <h3 id="message-title"></h3>
+                    <p id="message-detail"></p>
+                  </div>
+                </section>
+                <button class="screen-touch" id="screen-touch" type="button" aria-label="Chạm màn hình để đổi mặt đồng hồ" title="Chạm để đổi màn hình"></button>
+              </div>
+              <button class="watch-button" id="watch-button" type="button" aria-label="Nút vật lý mô phỏng" title="Nút vật lý"></button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="preview-footer">
+          <button type="button" id="touch-control">Chạm màn hình</button>
+          <button type="button" id="button-control">Nút vật lý</button>
+          <button type="button" id="vibrate-control">Thử rung</button>
+          <span class="device-feedback" id="device-feedback" role="status"></span>
+        </footer>
+      </section>
+
+      <section class="controls panel" aria-labelledby="controls-title">
+        <header class="panel-heading">
+          <div><h2 id="controls-title">Điều khiển mô phỏng</h2><p>Thay đổi tuyến, tín hiệu và gói dữ liệu.</p></div>
+        </header>
+
+        <div class="control-group">
+          <h3>Chỉ dẫn tiếp theo</h3>
+          <div class="maneuvers" id="maneuvers" role="group" aria-label="Kịch bản rẽ">
+            <button type="button" data-scenario="left" aria-pressed="true"><span aria-hidden="true">↰</span>Rẽ trái</button>
+            <button type="button" data-scenario="right" aria-pressed="false"><span aria-hidden="true">↱</span>Rẽ phải</button>
+            <button type="button" data-scenario="straight" aria-pressed="false"><span aria-hidden="true">↑</span>Đi thẳng</button>
+            <button type="button" data-scenario="uturn" aria-pressed="false"><span aria-hidden="true">↶</span>Quay đầu</button>
+            <button type="button" data-scenario="roundabout" aria-pressed="false"><span aria-hidden="true">⟳</span>Vòng xuyến</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Trạng thái dẫn đường</h3>
+          <div class="conditions" id="conditions" role="group" aria-label="Trạng thái dẫn đường">
+            <button type="button" data-condition="navigation" aria-pressed="true">Đang dẫn đường</button>
+            <button type="button" data-condition="rerouting" aria-pressed="false">Tính lại tuyến</button>
+            <button type="button" data-condition="gps" aria-pressed="false">Mất GPS</button>
+            <button type="button" data-condition="offline" aria-pressed="false">Mất kết nối</button>
+            <button type="button" data-condition="arrived" aria-pressed="false">Đến nơi</button>
+            <button type="button" data-condition="expired" aria-pressed="false">Chỉ dẫn hết hạn</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="group-heading"><label for="progress">Tiến độ tuyến</label><output id="progress-value" for="progress">0%</output></div>
+          <input id="progress" type="range" min="0" max="100" value="0" step="1">
+          <div class="transport-actions">
+            <button class="primary" type="button" id="autoplay" aria-pressed="false">▶ Chạy tuyến</button>
+            <button type="button" id="step">Tiến +5%</button>
+            <button type="button" id="reset">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="control-group transport-group">
+          <h3>Gói dữ liệu mô phỏng</h3>
+          <p>Chỉ dẫn hết hạn sau 15 giây. Gói đến trễ giữ thời điểm gửi ban đầu.</p>
+          <div class="transport-actions">
+            <button type="button" id="send-now">Gửi ngay</button>
+            <button type="button" id="send-late">Gửi trễ 16 giây</button>
+          </div>
+          <p class="transport-feedback" id="transport-feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <footer class="site-footer"><span>WristNav OS · Phase F2</span><span>Toàn bộ tín hiệu, tuyến và thao tác thiết bị đều là dữ liệu mô phỏng.</span></footer>
+  </main>
+</body>
+</html>
