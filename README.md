@@ -1,6 +1,6 @@
 # WristNav OS
 
-**V0.0.2.1 · Phase F2.1 · Offline Simulator**
+**V0.0.3 · Phase F3.1 · Embedded Navigation Core**
 
 Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn từ WristNav trên iPhone lên Redmi Watch 5 Active. Bản V0.0.2.1 mô phỏng màn hình 320 × 385 pixel bằng tuyến, tín hiệu và thao tác thiết bị giả lập.
 
@@ -33,6 +33,48 @@ F2.1 đạt 14/14 bài kiểm thử logic. Trên Edge với mạng tắt, hai ch
 | [watch-theme.js](simulator/watch-theme.js) | Tùy chọn giao diện và đồng hồ mô phỏng dùng cho chế độ Tự động. |
 | [renderer.js](simulator/renderer.js) | Hiển thị đồng hồ, chỉ dẫn, tuyến và cảnh báo. |
 | [app.js](simulator/app.js) | Điều khiển UI, phát tuyến, tính lại tuyến và phản hồi thao tác mô phỏng. |
+
+## Lõi dẫn đường C++17
+
+[Navigation Core](navigation/navigation_core.hpp) nhận gói đã giải mã, trạng thái kết nối và thời gian đơn điệu theo mili giây do bên gọi cung cấp. Lõi trả về snapshot do chính giá trị đó sở hữu, gồm trạng thái và thông tin dẫn đường còn hiệu lực. Mặt đồng hồ trong trình duyệt tiếp tục dùng simulator V0.0.2.1.
+
+| Hạng mục | Quy ước F3.1 |
+|---|---|
+| Tiến độ và khoảng cách | Tiến độ và mốc rẽ dùng phần nghìn từ 0 đến 1000. Tổng chiều dài đầu vào theo mét, tối đa 1.000.000 m. Khoảng cách đầu ra theo milimét. Khi qua mốc rẽ, chỉ dẫn chuyển sang đi thẳng như simulator. |
+| Tốc độ và ETA | Tốc độ nguyên từ 0 đến 400 km/h. ETA là thời lượng còn lại tính theo mili giây và làm tròn đến mili giây gần nhất. Khi tốc độ bằng 0, ETA để trống. |
+| Tên đường | Chấp nhận UTF-8 hợp lệ dài từ 1 đến 128 byte, lưu trong mảng cố định. Lõi từ chối chuỗi lỗi và tên quá dài. Snapshot giữ bản sao tên đường. |
+| TTL và thứ tự gói | Gói hết hiệu lực ở mốc 15.000 ms tính từ lúc tạo. Lõi loại gói từ tương lai, quá hạn, trùng hoặc sai thứ tự, và gói mang revision tuyến cũ. Tính lại tuyến bắt đầu với revision cao hơn. |
+| Kết nối | Mất kết nối xóa chỉ dẫn hiện hành. Kết nối trở lại chờ gói mới và vẫn giữ mốc sequence/revision đã nhận. Bộ chuyển tiếp chịu trách nhiệm bỏ gói đang chờ khi ngắt kết nối, như Mock Transport của simulator. Bộ đếm của một phiên phải tăng mà không quay vòng. |
+| Bộ nhớ | Mỗi đối tượng lõi có ngân sách tối đa 256 byte, mỗi snapshot tối đa 192 byte. Khai báo kiểm tra khi biên dịch áp dụng hai giới hạn này. Lõi và snapshot dùng vùng lưu trữ cố định, không dùng heap. |
+
+Simulator JavaScript và lõi C++ nhận thời gian từ bên gọi, cùng dùng hạn 15 giây, sequence tăng dần và công thức khoảng cách theo tiến độ. C++ bổ sung kiểm tra kiểu/dữ liệu đầu vào và revision tuyến. Các tọa độ dùng vẽ sơ đồ, giao tiếp Bluetooth, timer của Mock Transport và giờ hệ thống nằm ngoài lõi. [Navigation State JavaScript](simulator/navigation-state.js) · [Mock Transport](simulator/mock-transport.js) · [Triển khai C++](navigation/navigation_core.cpp).
+
+### Kiểm thử cục bộ
+
+Môi trường kiểm thử Windows x64 dùng MSYS2 UCRT64 riêng tại `%LOCALAPPDATA%\WristNav-Toolchains\msys64`. Bản nền x64 ngày 16/12/2026 lấy từ kho phát hành chính thức, xác minh SHA-256 trước khi giải nén. Các gói UCRT64 đã xác minh gồm GCC/G++ **16.2.0 Rev7**, CMake **4.5.1**, Ninja **1.13.2**. Quá trình cài chạy bằng tài khoản Windows hiện tại. [MSYS2](https://www.msys2.org/) · [Bản phát hành 2026-12-16](https://github.com/msys2/msys2-installer/releases/tag/2026-12-16) · [CMake trong MSYS2](https://www.msys2.org/docs/cmake/).
+
+Chạy từ thư mục repo trong PowerShell. Đoạn lệnh chỉ thêm UCRT64 vào đầu PATH trong tiến trình hiện tại khi build và kiểm thử, sau đó khôi phục PATH:
+
+```powershell
+$wristNavTools = Join-Path $env:LOCALAPPDATA 'WristNav-Toolchains\msys64\ucrt64\bin'
+$wristNavOldPath = $env:Path
+try {
+    $env:Path = "$wristNavTools;$wristNavOldPath"
+    cmake -S . -B build/navigation-ucrt64-release -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_COMPILER=$wristNavTools\g++.exe"
+    if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed' }
+    cmake --build build/navigation-ucrt64-release
+    if ($LASTEXITCODE -ne 0) { throw 'CMake build failed' }
+    cmake -E chdir build/navigation-ucrt64-release ctest --output-on-failure --verbose
+    if ($LASTEXITCODE -ne 0) { throw 'CTest failed' }
+} finally {
+    $env:Path = $wristNavOldPath
+}
+```
+
+
+[Các kịch bản chung](tests/navigation/cases.tsv) được dùng bởi cả C++ và JavaScript. Chạy riêng phần tham chiếu của simulator bằng `node tests/navigation/compare-simulator.cjs`. CTest đăng ký phần JavaScript khi tìm thấy Node trên PATH. Trang simulator và [kiểm thử F2.1](tests/simulator.html) vẫn mở trực tiếp trong trình duyệt.
+
+**Kết quả F3.1 trên Windows x64:** Build Debug và Release đều dùng `-std=c++17` và đạt 2/2 bài CTest mỗi cấu hình. C++ và JavaScript cùng đạt 36 phép kiểm tra qua 3 kịch bản chung. C++ đạt thêm 23 phép kiểm tra fixture riêng và các bài kiểm tra UTF-8, quyền sở hữu snapshot, dữ liệu không hợp lệ và biên đồng hồ. Cả hai cấu hình đo được `sizeof(NavigationCore) = 192` byte và `sizeof(Snapshot) = 164` byte, trong ngân sách 256 và 192 byte tương ứng. Edge trước đó đạt 14/14 bài simulator F2.1. Các kích thước là kết quả của toolchain Windows x64. Chi phí F3.1 **0 đồng**.
 
 ## Thiết bị đích và quyết định hiện tại
 

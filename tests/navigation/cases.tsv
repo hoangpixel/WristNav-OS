@@ -1,0 +1,70 @@
+# case, packet, link and view records are tab-separated. shared is run by both engines.
+case	maneuvers-and-progress	shared
+packet	100	100	1	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	accepted
+view	100	navigation	left	237600	489600	73440	24	320	Đường Nguyễn Huệ
+packet	200	200	2	1	navigation	left	720	650	650	24	Đường Nguyễn Huệ	accepted
+view	200	navigation	straight	252000	252000	37800	24	650	Đường Nguyễn Huệ
+packet	300	300	3	2	navigation	right	950	100	590	28	Đường Đồng Khởi	accepted
+view	300	navigation	right	465500	855000	109929	28	100	Đường Đồng Khởi
+packet	400	400	4	3	navigation	straight	1450	250	780	32	Đường Nguyễn Thị Minh Khai – hướng Công viên Văn hóa Tao Đàn và Đại lộ Nguyễn Văn Linh	accepted
+view	400	navigation	straight	768500	1087500	122344	32	250	Đường Nguyễn Thị Minh Khai – hướng Công viên Văn hóa Tao Đàn và Đại lộ Nguyễn Văn Linh
+packet	500	500	5	4	navigation	uturn	1200	250	460	22	Đại lộ Võ Văn Kiệt	accepted
+view	500	navigation	uturn	252000	900000	147273	22	250	Đại lộ Võ Văn Kiệt
+packet	600	600	6	5	navigation	roundabout	1100	100	660	18	Vòng xoay Công trường Dân Chủ	accepted
+view	600	navigation	roundabout	616000	990000	198000	18	100	Vòng xoay Công trường Dân Chủ
+packet	700	700	7	5	navigation	roundabout	1100	1000	660	18	Vòng xoay Công trường Dân Chủ	accepted
+view	700	arrived
+case	gps-reroute-and-arrival	shared
+view	0	waiting
+packet	100	100	1	1	gps	straight	0	0	0	0		accepted
+view	100	gps
+packet	200	200	2	2	rerouting	straight	0	0	0	0		accepted
+view	200	rerouting
+packet	300	300	3	2	navigation	right	1380	0	520	25	Đường Lê Thánh Tôn	accepted
+view	300	navigation	right	717600	1380000	198720	25	0	Đường Lê Thánh Tôn
+packet	400	400	4	2	arrived	straight	0	0	0	0		accepted
+view	400	arrived
+case	connection-and-freshness	shared
+packet	100	100	1	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	accepted
+link	0
+view	200	offline
+packet	200	200	2	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	offline
+link	1
+view	200	waiting
+packet	200	100	1	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	outOfOrder
+packet	300	400	3	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	future
+packet	400	400	3	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	accepted
+link	1
+view	15399	navigation	left	237600	489600	73440	24	320	Đường Nguyễn Huệ
+view	15400	expired
+packet	16400	400	4	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	expired
+packet	16400	16400	5	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	accepted
+packet	16401	16400	4	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	outOfOrder
+view	16401	navigation	left	237600	489600	73440	24	320	Đường Nguyễn Huệ
+case	old-route-watermark-survives-reconnect	embedded
+packet	100	100	1	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	accepted
+packet	200	200	2	2	rerouting	straight	0	0	0	0		accepted
+packet	201	201	3	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	oldRoute
+view	201	rerouting
+packet	202	202	3	2	rerouting	straight	0	0	0	0		invalid
+packet	203	203	3	2	navigation	right	1380	0	520	25	Đường Lê Thánh Tôn	accepted
+link	0
+link	1
+packet	205	205	4	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	oldRoute
+view	205	waiting
+packet	206	206	4	2	navigation	right	1380	0	520	25	Đường Lê Thánh Tôn	accepted
+view	206	navigation	right	717600	1380000	198720	25	0	Đường Lê Thánh Tôn
+case	invalid-route-progress-and-speed	embedded
+packet	100	100	1	0	navigation	left	720	320	650	24	Đường Nguyễn Huệ	invalid
+packet	101	101	0	1	navigation	left	720	320	650	24	Đường Nguyễn Huệ	invalid
+packet	102	102	1	1	navigation	left	720	1001	650	24	Đường Nguyễn Huệ	invalid
+packet	103	103	1	1	navigation	left	720	320	1001	24	Đường Nguyễn Huệ	invalid
+packet	104	104	1	1	navigation	left	1000001	320	650	24	Đường Nguyễn Huệ	invalid
+packet	105	105	1	1	navigation	left	0	320	650	24	Đường Nguyễn Huệ	invalid
+packet	106	106	1	1	navigation	left	720	320	650	401	Đường Nguyễn Huệ	invalid
+packet	107	107	1	1	offline	left	720	320	650	24	Đường Nguyễn Huệ	invalid
+view	107	waiting
+packet	108	108	1	1	navigation	left	720	320	650	0	Đường Nguyễn Huệ	accepted
+view	108	navigation	left	237600	489600	-	0	320	Đường Nguyễn Huệ
+packet	109	109	2	2	navigation	left	1000000	0	1000	1	Tuyến dài	accepted
+view	109	navigation	left	1000000000	1000000000	3600000000	1	0	Tuyến dài

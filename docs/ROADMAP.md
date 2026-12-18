@@ -5,7 +5,9 @@
 | F0 | Hồ sơ tài liệu, ma trận bằng chứng, GO/NO-GO và chi phí | Hoàn tất ngày 18/12/2026. Commit F0 trên `main` của kho Private. Chi phí 0 đồng. |
 | F1 | Hồ sơ SiFli/BSP, đường triển khai được hỗ trợ và cổng phục hồi stock | Hoàn tất nghiên cứu. Commit F1 trên `main`. NO-GO cho thiết bị thật. Chi phí 0 đồng. |
 | F2 | Simulator offline V0.0.2 cho màn hình 320 × 385 với dữ liệu và thao tác giả lập | GO cho người dùng kiểm thử giao diện. Chi phí 0 đồng. |
-| F3 | Mở rộng mô phỏng và có thể đánh giá build SDK/LVGL cho mục tiêu tham chiếu khi được duyệt riêng | Chờ người dùng kiểm thử F2 và duyệt bước tiếp theo. |
+| F2.1 | Chế độ Sáng, Tối và Tự động cho simulator V0.0.2.1 | Người dùng đã nghiệm thu. PR #1 đã merge. |
+| F3.1 | Lõi dẫn đường C++17 V0.0.3 và dữ liệu kiểm thử dùng chung với simulator | Hoàn tất build và kiểm thử host Windows x64. Debug và Release đều đạt 2/2 CTest. Chi phí 0 đồng. |
+| F3.2 | Xem xét hợp đồng tích hợp sau khi nghiệm thu kết quả host F3.1 | Chờ người dùng duyệt F3.2. |
 | F4 | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng phần cứng, đánh giá chi phí và duyệt riêng. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
@@ -25,3 +27,9 @@ Phạm vi đã duyệt được triển khai trong [simulator/index.html](../sim
 | Chạm, nút vật lý và rung | Kiểm thử thao tác chuyển mặt đồng hồ và phản hồi rung trực quan. |
 
 Ngân sách F2 thực tế **0 đồng**. Các phép thử xác nhận hành vi mô phỏng. Hỗ trợ BSP, Bluetooth, boot, ngoại vi, pin và sạc của M2351W1 vẫn phụ thuộc kết quả kiểm chứng trên phần cứng. [Quyết định F1](FEASIBILITY.md#f1--quyết-định-deployment-và-recovery) · [Cổng phục hồi](RECOVERY_PLAN.md).
+
+## F3.1 — Embedded Navigation Core
+
+Simulator F2.1 đã đạt lại 14/14 bài kiểm thử trên Edge trước khi merge. Lõi C++17 và dữ liệu đối chiếu mới nằm trong thư mục `navigation` và `tests/navigation`. Kiểm tra JavaScript từ logic thật của simulator đạt **36 phép đối chiếu qua 3 kịch bản chung**. Các fixture riêng cho C++ kiểm tra revision tuyến, hành vi khi nối lại, tên UTF-8, biên bộ nhớ và dữ liệu không hợp lệ.
+
+Trên Windows x64 với MSYS2 UCRT64, GCC/G++ 16.2.0 Rev7, CMake 4.5.1 và Ninja 1.13.2, cả Debug và Release đều build C++17 và đạt 2/2 CTest. C++ đạt cùng 36 phép kiểm tra dùng chung, thêm 23 phép kiểm tra fixture riêng và các bài kiểm tra biên. Lõi đo được **192 byte**, snapshot **164 byte**, trong giới hạn 256 và 192 byte tương ứng. Ngân sách F3.1 thực tế **0 đồng**. Kiểm chứng trên M2351W1 và tích hợp SDK/LVGL vẫn ở ngoài phạm vi F3.1. [API và cách kiểm thử](../README.md#lõi-dẫn-đường-c17) · [Dữ liệu kiểm thử chung](../tests/navigation/cases.tsv).
