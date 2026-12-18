@@ -8,7 +8,8 @@
 | F2.1 | Chế độ Sáng, Tối và Tự động cho simulator V0.0.2.1 | Người dùng đã nghiệm thu. PR #1 đã merge. |
 | F3.1 | Lõi dẫn đường C++17 V0.0.3 và dữ liệu kiểm thử dùng chung với simulator | Hoàn tất build và kiểm thử host Windows x64. Debug và Release đều đạt 2/2 CTest. Chi phí 0 đồng. |
 | F3.2 | Native LVGL Simulator V0.0.3.1 cho Windows dùng Navigation Core C++17 | GO cho kiểm thử giao diện. Build Release, 3/3 CTest và 14/14 test web đạt. Chi phí 0 đồng. |
-| F3.3 | Xem xét bước tích hợp sau nghiệm thu giao diện native | Chờ người dùng kiểm thử F3.2 và duyệt riêng. |
+| F3.2.1 | Tăng diện tích sơ đồ và thêm Map Focus cho native V0.0.3.2 | Người dùng nghiệm thu. PR #3 đã merge. |
+| F3.3 | Build SDK tham chiếu 551-HDK và cross-compile Navigation Core trên Cortex-M33 | Hoàn tất build offline. GO cho phương án tham chiếu. NO-GO cho M2351W1. Chi phí 0 đồng. [Báo cáo](EMBEDDED_BUILD.md). |
 | F4 | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng phần cứng, đánh giá chi phí và duyệt riêng. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |

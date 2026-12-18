@@ -1,8 +1,14 @@
 # WristNav OS
 
-**V0.0.3.2 · Phase F3.2.1 · Navigation Map Visibility**
+**V0.0.4 · Phase F3.3 · Embedded Firmware Build Feasibility**
 
 Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn từ WristNav trên iPhone lên Redmi Watch 5 Active. Bản V0.0.2.1 mô phỏng màn hình 320 × 385 pixel bằng tuyến, tín hiệu và thao tác thiết bị giả lập.
+
+## F3.3 — Build tham chiếu trên ARM
+
+Đã build ví dụ RT-Thread Hello World của SiFli SDK **v2.5.2** cho **551-HDK `eh-lb551_hcpu`** với GCC/G++ ARM **14.2.1**. Đã cross-compile Navigation Core C++17 và Map Projection thành object ARM. Lõi có **676 B** mã theo GNU size. `NavigationCore` và `Snapshot` đo được **192 B** và **164 B** trên ARM. Báo cáo ghi cách tái lập, ROM/RAM/stack của ví dụ, và giới hạn khi liên kết renderer. [Báo cáo build F3.3](docs/EMBEDDED_BUILD.md).
+
+**GO cho kiểm thử build tham chiếu và tích hợp offline. NO-GO cho firmware M2351W1.** Cổng phần cứng còn thiếu BSP đúng board, bằng chứng custom boot và đường phục hồi stock. Chi phí F3.3 **0 đồng**. Simulator native bên dưới vẫn dùng V0.0.3.2.
 
 ## Chạy native simulator trên Windows
 
