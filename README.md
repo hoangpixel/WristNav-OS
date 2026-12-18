@@ -51,17 +51,30 @@ Simulator JavaScript và lõi C++ nhận thời gian từ bên gọi, cùng dùn
 
 ### Kiểm thử cục bộ
 
-Nếu đã có trình biên dịch C++17 và CMake từ 3.16, chạy từ thư mục repo:
+Môi trường kiểm thử Windows x64 dùng MSYS2 UCRT64 riêng tại `%LOCALAPPDATA%\WristNav-Toolchains\msys64`. Bản nền x64 ngày 16/12/2026 lấy từ kho phát hành chính thức, xác minh SHA-256 trước khi giải nén. Các gói UCRT64 đã xác minh gồm GCC/G++ **16.2.0 Rev7**, CMake **4.5.1**, Ninja **1.13.2**. Quá trình cài chạy bằng tài khoản Windows hiện tại. [MSYS2](https://www.msys2.org/) · [Bản phát hành 2026-12-16](https://github.com/msys2/msys2-installer/releases/tag/2026-12-16) · [CMake trong MSYS2](https://www.msys2.org/docs/cmake/).
+
+Chạy từ thư mục repo trong PowerShell. Đoạn lệnh chỉ thêm UCRT64 vào đầu PATH trong tiến trình hiện tại khi build và kiểm thử, sau đó khôi phục PATH:
 
 ```powershell
-cmake -S . -B build/navigation -DCMAKE_BUILD_TYPE=Release
-cmake --build build/navigation --config Release
-cmake -E chdir build/navigation ctest -C Release --output-on-failure
+$wristNavTools = Join-Path $env:LOCALAPPDATA 'WristNav-Toolchains\msys64\ucrt64\bin'
+$wristNavOldPath = $env:Path
+try {
+    $env:Path = "$wristNavTools;$wristNavOldPath"
+    cmake -S . -B build/navigation-ucrt64-release -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_COMPILER=$wristNavTools\g++.exe"
+    if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed' }
+    cmake --build build/navigation-ucrt64-release
+    if ($LASTEXITCODE -ne 0) { throw 'CMake build failed' }
+    cmake -E chdir build/navigation-ucrt64-release ctest --output-on-failure --verbose
+    if ($LASTEXITCODE -ne 0) { throw 'CTest failed' }
+} finally {
+    $env:Path = $wristNavOldPath
+}
 ```
+
 
 [Các kịch bản chung](tests/navigation/cases.tsv) được dùng bởi cả C++ và JavaScript. Chạy riêng phần tham chiếu của simulator bằng `node tests/navigation/compare-simulator.cjs`. CTest đăng ký phần JavaScript khi tìm thấy Node trên PATH. Trang simulator và [kiểm thử F2.1](tests/simulator.html) vẫn mở trực tiếp trong trình duyệt.
 
-**Kết quả F3.1:** 36 đối chiếu JavaScript qua 3 kịch bản chung đạt. Edge đạt lại 14/14 bài simulator F2.1. Trên Windows chưa tìm thấy trình biên dịch C++17 hoặc CMake cục bộ, nên chưa chạy cấu hình CMake, biên dịch C++, đo kích thước đối tượng trên host hoặc chạy test C++. Đề xuất bộ miễn phí MSYS2 UCRT64 gồm GCC, CMake và Ninja, chờ duyệt trước khi cài. Chi phí thực tế 0 đồng. [MSYS2](https://www.msys2.org/) · [CMake và Ninja trong MSYS2](https://www.msys2.org/docs/cmake/).
+**Kết quả F3.1 trên Windows x64:** Build Debug và Release đều dùng `-std=c++17` và đạt 2/2 bài CTest mỗi cấu hình. C++ và JavaScript cùng đạt 36 phép kiểm tra qua 3 kịch bản chung. C++ đạt thêm 23 phép kiểm tra fixture riêng và các bài kiểm tra UTF-8, quyền sở hữu snapshot, dữ liệu không hợp lệ và biên đồng hồ. Cả hai cấu hình đo được `sizeof(NavigationCore) = 192` byte và `sizeof(Snapshot) = 164` byte, trong ngân sách 256 và 192 byte tương ứng. Edge trước đó đạt 14/14 bài simulator F2.1. Các kích thước là kết quả của toolchain Windows x64. Chi phí F3.1 **0 đồng**.
 
 ## Thiết bị đích và quyết định hiện tại
 
