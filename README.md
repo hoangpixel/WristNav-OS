@@ -1,8 +1,53 @@
 # WristNav OS
 
-**V0.0.3 · Phase F3.1 · Embedded Navigation Core**
+**V0.0.3.1 · Phase F3.2 · Native LVGL Simulator**
 
 Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn từ WristNav trên iPhone lên Redmi Watch 5 Active. Bản V0.0.2.1 mô phỏng màn hình 320 × 385 pixel bằng tuyến, tín hiệu và thao tác thiết bị giả lập.
+
+## Chạy native simulator trên Windows
+
+Native simulator dùng LVGL để dựng mặt đồng hồ 320 × 385 và SDL để mở cửa sổ Windows. [Navigation Core C++17](navigation/navigation_core.hpp) xử lý gói và trạng thái dẫn đường. [LVGL Renderer](native/renderer.cpp) nhận snapshot để hiển thị. [Lớp SDL](native/sdl_display.cpp) xử lý cửa sổ, framebuffer và thao tác chuột/cảm ứng. [Model mô phỏng](native/model.cpp) cung cấp dữ liệu tuyến và đồng hồ giả lập.
+
+| Thành phần | Phiên bản và giấy phép |
+|---|---|
+| LVGL | **9.6.1**, bản vá ổn định của nhánh v9, giấy phép MIT. Build lấy archive theo commit cố định và kiểm tra SHA-256. [Bản phát hành](https://github.com/lvgl/lvgl/releases/tag/v9.6.1) · [Giấy phép](https://github.com/lvgl/lvgl/blob/v9.6.1/LICENCE.txt). |
+| SDL | API **SDL2** qua `sdl2-compat 2.32.76` của MSYS2 UCRT64, backend **SDL 3.4.22**. Dùng giấy phép zlib. [SDL](https://www.libsdl.org/license.php) · [SDL2-compat](https://github.com/libsdl-org/sdl2-compat) · [Gói UCRT64](https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-sdl2-compat). |
+| Font | **Noto Sans Regular và Bold**, SIL Open Font License 1.1. Font và giấy phép lấy từ commit cố định, kiểm tra SHA-256 và đặt cạnh executable. [Nguồn font và giấy phép](https://github.com/notofonts/noto-fonts/blob/c971829a87e7920f960e7277c3dafd9bedd3c601/LICENSE). |
+
+SiFli SDK v2.5.2 ghi nhận hỗ trợ ví dụ LVGL v9 và có ghi chú sửa bản build SDL. Ví dụ chính thức có target mô phỏng PC và liệt kê kit LCD được hỗ trợ. Đây là cơ sở để ưu tiên API v9 và tách renderer khỏi backend. F3.2 dùng upstream LVGL 9.6.1 trên Windows. Khả năng tích hợp với nhánh LVGL của SDK, RT-Thread và board M2351W1 vẫn cần kiểm chứng riêng. [SiFli SDK v2.5.2](https://github.com/OpenSiFli/SiFli-SDK/releases/tag/v2.5.2) · [Ví dụ LVGL v9 của SiFli](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/example/multimedia/lvgl/lvgl_v9_examples/README.html#pc-simulator).
+
+Trong cửa sổ **MSYS2 UCRT64** đã cài ở F3.1, gói API SDL2 được cài từ kho chính thức bằng:
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-SDL2
+```
+
+Chạy các lệnh sau trong PowerShell tại thư mục repo. CMake cần mạng ở lần cấu hình đầu tiên để tải LVGL và font. Executable chạy offline sau khi build. PATH chỉ được thêm tạm cho tiến trình hiện hành.
+
+```powershell
+$wristNavTools = Join-Path $env:LOCALAPPDATA 'WristNav-Toolchains\msys64\ucrt64\bin'
+$wristNavOldPath = $env:Path
+try {
+    $env:Path = "$wristNavTools;$wristNavOldPath"
+    cmake -S . -B build/native-ucrt64 -G Ninja -DCMAKE_BUILD_TYPE=Release `
+      "-DCMAKE_CXX_COMPILER=$wristNavTools\g++.exe" "-DCMAKE_C_COMPILER=$wristNavTools\gcc.exe" `
+      "-DCMAKE_PREFIX_PATH=$wristNavTools\.." -DWRISTNAV_BUILD_NATIVE_SIM=ON
+    if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed' }
+    cmake --build build/native-ucrt64
+    if ($LASTEXITCODE -ne 0) { throw 'CMake build failed' }
+    ctest --test-dir build/native-ucrt64 --output-on-failure
+    if ($LASTEXITCODE -ne 0) { throw 'CTest failed' }
+    & .\build\native-ucrt64\native\wristnav_lvgl.exe
+} finally {
+    $env:Path = $wristNavOldPath
+}
+```
+
+- Chọn một chỉ dẫn, **Tiến +5%** hoặc **Chạy tuyến** để cập nhật tiến độ. Điều khiển trạng thái hỗ trợ mất GPS, mất kết nối, tính lại tuyến, đến nơi và hết hạn. Khi chỉ dẫn còn hoạt động mà không nhận gói mới, nó tự hết hạn sau 15 giây.
+- Chọn **Sáng**, **Tối** hoặc **Tự động**. Chế độ Tự động sáng từ 06:00 đến trước 18:00 theo giờ mô phỏng. **Đổi giờ ngày/đêm** chuyển giữa 12:00 và 22:00. Mặt đồng hồ có thể chuyển bằng cách nhấp/chạm mặt kính, bấm nút cạnh hoặc nhấn **Space**. **Thử rung** hoặc **V** bật phản hồi trực quan. **Esc** đóng cửa sổ.
+- `native_lvgl_simulator` trong CTest đặt SDL ở chế độ dummy để kiểm tra LVGL, thao tác con trỏ, glyph tiếng Việt, tên dài, chuyển theme và hết hạn. Ảnh BMP Sáng, Tối và hết hạn nằm cạnh executable sau khi chạy test. Simulator web vẫn mở theo hướng dẫn bên dưới.
+
+**Kết quả F3.2 trên Windows x64:** Build Release và **3/3 CTest** đạt. Simulator web qua Edge offline đạt **14/14**. Tệp thực thi có **1.440.840 byte**, chưa tính DLL và font. Framebuffer cửa sổ 840 × 575 dùng **1.932.000 byte**. Trong bốn giây đầu của một lần chạy native với cửa sổ SDL mặc định và dẫn đường đang hiển thị, mức cao nhất lấy mẫu là **24.772.608 byte working set** và **12.353.536 byte bộ nhớ riêng**. Các số liệu này mô tả tiến trình desktop Windows. Chi phí F3.2 **0 đồng**.
 
 ## Mở simulator trên Windows
 
