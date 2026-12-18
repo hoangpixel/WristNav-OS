@@ -14,6 +14,7 @@
 | F4.0 | Nhận dạng phần cứng và đánh giá triển khai trên M2351W1 / 2.2.111 | Xiaomi và ảnh mẫu hướng đến SF32LB523. GO nhận dạng thụ động. NO-GO nạp firmware. Chi phí 0 đồng. [Ma trận](FEASIBILITY.md#f40--ma-trận-triển-khai-trên-m2351w1--22111). |
 | F4.1 | V0.0.6 port tham chiếu SF32LB523 và xác minh nhận dạng thiết bị | Hello World và WristNav đã build/link cho `eh-lb523_hcpu` và `eh-lb523_dual_hcpu`. CTest 4/4, web 14/14. Chọn target 523 đơn làm mặc định. Người dùng xác nhận M2351W1, HyperOS V2.2.111 và đầu vào 5 V DC tối đa 1 A. Chi phí 0 đồng. [Kết quả port](EMBEDDED_BUILD.md#f41--port-tham-chiếu-sf32lb523-v006). |
 | F4 thử phần cứng | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng PCB, đường nạp được hỗ trợ, xác thực và đường cứu hộ stock, sau đó trình duyệt riêng. |
+| F4.2 | Đối chiếu chứng nhận, custom boot và metadata recovery | Baseline V0.0.6 ở `556ffb8` đã merge qua PR #7 sau kiểm thử. Chi phí 0 đồng. NO-GO triển khai M2351W1. Chờ duyệt bản nháp liên hệ hãng. [Báo cáo F4.2](DEPLOYMENT_INVESTIGATION.md). |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |

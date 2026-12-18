@@ -1,5 +1,9 @@
 # Danh mục bằng chứng
 
+## F4.2 — Chứng nhận, phạm vi OTA và đối chiếu custom boot
+
+Đối chiếu 18/12/2026. Giteki `018-240102` củng cố nhận dạng M2351W1 ở cấp chứng nhận. Các tệp đính kèm của bản ghi chưa truy cập được. Phép cộng từ metadata 2.2.111 công bố khớp **3.452.039 B**. Bằng chứng trên các board SF32LB52 khác bổ sung mẫu đối chứng cho quy trình được nhà sản xuất hỗ trợ. Chưa có bằng chứng mới đạt cổng triển khai hoặc phục hồi trên M2351W1. [Bảng nguồn và phương pháp F4.2](../docs/DEPLOYMENT_INVESTIGATION.md).
+
 ## F0 — Nguồn đối chiếu ban đầu
 
 Đối chiếu 18/12/2026. “Phần cứng upstream” là kết quả do nhóm nguồn báo cáo trên mẫu của họ. “Phân tích tĩnh” là đọc gói hoặc mã mà nguồn hoặc F0 thực hiện, như ghi trong từng dòng. “Upstream chính thức” là tài liệu nhà sản xuất. “Giả thuyết” chờ kiểm chứng. “Mock” chỉ dùng cho mô phỏng. F0 không thu thêm dữ liệu phần cứng và chưa tạo mock.

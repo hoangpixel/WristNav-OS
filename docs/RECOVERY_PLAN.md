@@ -1,6 +1,6 @@
 # Phục hồi firmware gốc
 
-**Quyết định hiện hành ở [F4.0](#f40--điều-kiện-xác-thực-sao-lưu-và-phục-hồi).**
+**Quyết định hiện hành ở [F4.2](DEPLOYMENT_INVESTIGATION.md#phép-kiểm-tra-tiếp-theo).** Các điều kiện kỹ thuật F4.0 tiếp tục áp dụng.
 
 ## Kết quả F1
 
