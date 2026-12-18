@@ -2,10 +2,10 @@
 
 | Phase | Đầu ra | Trạng thái |
 |---|---|---|
-| F0 | Hồ sơ tài liệu, ma trận bằng chứng, GO/NO-GO và chi phí | Hoàn tất ngày 18/12/2026. Commit F0 đã xác minh trên `main` của kho Private. Chi phí 0 đồng. |
-| F1 | Hồ sơ SiFli/BSP, đường triển khai được hỗ trợ và cổng phục hồi stock | Hoàn tất nghiên cứu ngày 18/12/2026. NO-GO cho thiết bị thật. Chi phí 0 đồng. |
-| F2 | Mô hình dẫn đường offline chạy trên Windows với công cụ sẵn có. Ghi rõ điều kiện để dùng SDK trên một mục tiêu tham chiếu ở bước sau. | Đề xuất GO, 0 đồng. Chờ người dùng duyệt. |
-| F3 | Mở rộng mô phỏng, kiểm thử hiển thị và trạng thái mất dữ liệu. Có thể đánh giá build SDK/LVGL cho mục tiêu tham chiếu khi được duyệt riêng. | Chưa bắt đầu. |
+| F0 | Hồ sơ tài liệu, ma trận bằng chứng, GO/NO-GO và chi phí | Hoàn tất ngày 18/12/2026. Commit F0 trên `main` của kho Private. Chi phí 0 đồng. |
+| F1 | Hồ sơ SiFli/BSP, đường triển khai được hỗ trợ và cổng phục hồi stock | Hoàn tất nghiên cứu. Commit F1 trên `main`. NO-GO cho thiết bị thật. Chi phí 0 đồng. |
+| F2 | Simulator offline V0.0.2 cho màn hình 320 × 385 với dữ liệu và thao tác giả lập | GO cho người dùng kiểm thử giao diện. Chi phí 0 đồng. |
+| F3 | Mở rộng mô phỏng và có thể đánh giá build SDK/LVGL cho mục tiêu tham chiếu khi được duyệt riêng | Chờ người dùng kiểm thử F2 và duyệt bước tiếp theo. |
 | F4 | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng phần cứng, đánh giá chi phí và duyệt riêng. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
@@ -13,17 +13,15 @@
 
 ## Đề xuất F2 — mô hình dẫn đường offline
 
-- Dùng Windows, VS Code và trình duyệt sẵn có. Chạy mô hình cục bộ với khung 320 × 385 và dữ liệu tuyến tổng hợp. Tách logic dẫn đường khỏi phần hiển thị để có thể đánh giá lại khi có nền tảng firmware phù hợp.
-- Nghiệm thu bằng đầu vào lặp lại được cho rẽ trái/phải, tiếp tục thẳng, đến nơi và hết dữ liệu. Đầu ra hiển thị hướng, khoảng cách, tên đường, ETA và sơ đồ tuyến. Khi dữ liệu hết hạn hoặc mất kết nối giả lập, mô hình báo trạng thái và ngừng dùng chỉ dẫn cũ.
-- SiFli SDK có ví dụ LVGL chạy trên PC. Tài liệu kiểm thử hiện hành mô tả mục tiêu `qemu_sf32lb55x` cho kiểm thử với HAL mock. Các lựa chọn này chỉ được dùng ở bước sau khi đã xác nhận tag và phụ thuộc, rồi được duyệt cài đặt riêng. F2 dùng nhãn **mô phỏng** và ghi rõ giới hạn đối với ngoại vi, Bluetooth, boot, tiêu thụ pin và sạc. [Ví dụ PC/LVGL](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/example/multimedia/lvgl/lvgl_v9_examples/README.html) · [Hướng dẫn HAL mock/QEMU](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/app_note/autotest_guide.html).
+Phạm vi đã duyệt được triển khai trong [simulator/index.html](../simulator/index.html). Simulator chạy trực tiếp từ tệp cục bộ trên Windows và có bộ điều khiển bên ngoài mặt đồng hồ. Hướng dẫn mở và dùng nằm trong [README](../README.md).
 
-| Khoản F2 dự kiến | Chi phí tiền mặt |
-|---|---:|
-| Windows, VS Code và trình duyệt đã có | 0 đồng |
-| Dữ liệu tổng hợp và chạy/kiểm thử cục bộ | 0 đồng |
-| Phần cứng, SDK bổ sung, giấy phép và dịch vụ đám mây | 0 đồng trong phạm vi đề xuất |
-| **Tổng đề xuất** | **0 đồng** |
+| Nghiệm thu F2 | Bằng chứng kiểm thử |
+|---|---|
+| Mặt đồng hồ và dẫn đường có khung 320 × 385 | Đo kích thước khung ở tỷ lệ desktop trong Edge. Ở cửa sổ hẹp, khung thu nhỏ theo tỷ lệ để vừa trang. |
+| Năm kiểu chỉ dẫn, khoảng cách, ETA và tiến độ | Kiểm thử logic và thao tác trong Edge. Sơ đồ tuyến chia theo độ dài đường đi và di chuyển điểm hiện tại. |
+| Tính lại tuyến, mất GPS, mất kết nối, đến nơi, chỉ dẫn hết hạn | Kiểm thử màn hình trạng thái và tuyến thay thế. Các trường chỉ dẫn được ẩn và xóa trong trạng thái tạm dừng hoặc hết hạn. |
+| Gói đến trễ hoặc sai thứ tự | Kiểm thử gói trễ 16 giây và hết hạn từ 15 giây trong Edge. [Bộ kiểm thử trình duyệt](../tests/simulator.html) cũng kiểm tra thứ tự gói. |
+| Tên đường tiếng Việt dài | Kiểm tra trong Edge với kịch bản **Đi thẳng**. Tên đường giới hạn hai dòng và các trường bên dưới vẫn nằm trong khung. |
+| Chạm, nút vật lý và rung | Kiểm thử thao tác chuyển mặt đồng hồ và phản hồi rung trực quan. |
 
-Ước tính công sức cho mẫu đầu và kiểm tra nghiệm thu là **1–2 ngày làm việc**, với giả định công cụ sẵn có đủ để chạy cục bộ. Chi phí kit, đầu dò, đồng hồ dự phòng hoặc dịch vụ sửa chữa thuộc quyết định riêng nếu sau này đủ điều kiện xem xét phần cứng.
-
-[Quyết định F1](FEASIBILITY.md#f1--quyết-định-deployment-và-recovery) · [Cổng phục hồi](RECOVERY_PLAN.md).
+Ngân sách F2 thực tế **0 đồng**. Các phép thử xác nhận hành vi mô phỏng. Hỗ trợ BSP, Bluetooth, boot, ngoại vi, pin và sạc của M2351W1 vẫn phụ thuộc kết quả kiểm chứng trên phần cứng. [Quyết định F1](FEASIBILITY.md#f1--quyết-định-deployment-và-recovery) · [Cổng phục hồi](RECOVERY_PLAN.md).
