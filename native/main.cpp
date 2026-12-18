@@ -1,4 +1,5 @@
 #include "renderer.hpp"
+#include "map_projection.hpp"
 #include "sdl_display.hpp"
 
 #include <ctime>
@@ -84,7 +85,41 @@ void click(Renderer& renderer, Session& session, Action action) {
     renderer.render(session.model.view(session.now));
 }
 
+void verify_projection() {
+    constexpr Route east{{{0,0},{15,0},{30,0},{45,0},{60,0},{75,0},{90,0}}};
+    const auto wide = project_route(east, 500, 400000, 284, 154);
+    const auto close = project_route(east, 500, 50000, 304, 239);
+    require(close.zoom > wide.zoom && close.zoom > 1.7, "Dynamic zoom did not increase near the turn");
+    for (const auto& frame : {wide, close}) {
+        bool traveled = false;
+        bool ahead = false;
+        for (std::size_t i = 0; i < frame.segment_count; ++i) {
+            const auto& segment = frame.segments[i];
+            require(segment.from.x == frame.marker.x && segment.to.x == frame.marker.x && segment.from.y > segment.to.y,
+                    "Eastward motion was not aligned upward");
+            if (segment.traveled) traveled = true;
+            else ahead = true;
+        }
+        require(traveled && ahead, "Route did not split around the current position");
+    }
+
+    constexpr Route loop{{{0,0},{95,0},{130,55},{100,115},{30,115},{-30,58},{0,0}}};
+    for (unsigned progress = 0; progress <= 1000; progress += 25) {
+        const auto frame = project_route(loop, progress, 30000, 304, 239);
+        require(frame.segment_count > 0 && frame.segment_count <= frame.segments.size(),
+                "Loop projection lost its route");
+        for (std::size_t i = 0; i < frame.segment_count; ++i) {
+            for (const auto point : {frame.segments[i].from, frame.segments[i].to})
+                require(point.x >= 0 && point.x < 304 && point.y >= 0 && point.y < 239,
+                        "Projected route escaped the map viewport");
+        }
+    }
+    const auto empty = project_route({}, 500, 0, 304, 239);
+    require(empty.segment_count == 0, "Degenerate route did not produce an empty map");
+}
+
 void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path& output) {
+    verify_projection();
     Session session{Model(0, 12 * 60), 0};
     Renderer renderer(display.screen(), fonts, Session::run, &session);
     renderer.render(session.model.view(session.now));
@@ -102,7 +137,7 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
     lv_text_get_size(&measured, original->street().data(), fonts.body, 0, 2, 284, LV_TEXT_FLAG_NONE);
     require(measured.y > lv_obj_get_height(renderer.street()) &&
             lv_obj_get_height(renderer.street()) == 2 * lv_font_get_line_height(fonts.body) + 2 &&
-            lv_obj_get_y(renderer.street()) + lv_obj_get_height(renderer.street()) <= 153,
+            lv_obj_get_y(renderer.street()) + lv_obj_get_height(renderer.street()) <= lv_obj_get_y(renderer.map()),
             "Long street did not exercise clipping");
     display.capture(output / "native-dark.bmp");
     click(renderer, session, Action::light);
@@ -120,7 +155,7 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
         lv_obj_update_layout(display.screen());
         lv_obj_get_coords(renderer.button(target), &rect);
         const int x = (rect.x1 + rect.x2) / 2;
-        const int y = (rect.y1 + rect.y2) / 2;
+        const int y = target == Action::touch ? rect.y1 + 22 : (rect.y1 + rect.y2) / 2;
         SDL_Event event{};
         if (finger) {
             event.type = SDL_FINGERDOWN;
@@ -139,8 +174,29 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
         display.process_pointer(event);
         renderer.render(session.model.view(session.now));
     };
+    const auto bounds_ok = [&] {
+        lv_obj_update_layout(display.screen());
+        lv_area_t watch{}, map{}, distance{}, eta{};
+        lv_obj_get_coords(renderer.watch(), &watch);
+        lv_obj_get_coords(renderer.map(), &map);
+        lv_obj_get_coords(renderer.distance(), &distance);
+        lv_obj_get_coords(renderer.eta(), &eta);
+        return map.x1 >= watch.x1 && map.x2 <= watch.x2 && distance.y1 >= watch.y1
+            && distance.y2 < map.y1 && map.y2 < eta.y1 && eta.y2 <= watch.y2;
+    };
+    const int standard_height = lv_obj_get_height(renderer.map());
+    require(standard_height == 154 && bounds_ok(), "Standard layout overflow");
+    tap(Action::map_touch, true);
+    require(session.model.view(session.now).layout == Layout::map_focus &&
+            lv_obj_is_hidden(renderer.clock_face()), "Map tap did not switch layouts");
+    require(bounds_ok() && lv_obj_get_height(renderer.map()) == 239, "Map Focus layout overflow");
+    display.capture(output / "native-map-focus-dark.bmp");
+    click(renderer, session, Action::light);
+    require(session.model.view(session.now).layout == Layout::map_focus && bounds_ok(),
+            "Light theme moved or clipped the focus layout");
+    display.capture(output / "native-map-focus-light.bmp");
     tap(Action::touch, true);
-    require(!lv_obj_is_hidden(renderer.clock_face()), "Touch did not show clock");
+    require(!lv_obj_is_hidden(renderer.clock_face()), "Touch outside map did not show clock");
     tap(Action::physical, false);
     require(lv_obj_is_hidden(renderer.clock_face()), "Side button did not show navigation");
     click(renderer, session, Action::vibrate);
@@ -149,8 +205,23 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
     session.now = 1000;
     session.model.advance_time(session.now);
     click(renderer, session, Action::dark);
-    require(session.model.view(session.now).playing && session.model.view(session.now).progress == 70,
-            "Theme altered playback");
+    click(renderer, session, Action::toggle_layout);
+    require(session.model.view(session.now).layout == Layout::standard &&
+            session.model.view(session.now).playing && session.model.view(session.now).progress == 70,
+            "Layout or theme altered playback");
+    session.now = 1900;
+    session.model.advance_time(session.now);
+    require(session.model.view(session.now).progress == 90, "Layout changed the playback timer");
+    click(renderer, session, Action::stationary);
+    const auto stopped = session.model.view(session.now);
+    require(stopped.stationary && stopped.navigation.guidance->speed_kmh == 0 &&
+            !stopped.navigation.guidance->eta_ms, "Stationary view must show zero speed and no ETA");
+    click(renderer, session, Action::advance);
+    click(renderer, session, Action::toggle_layout);
+    session.now += 500;
+    session.model.advance_time(session.now);
+    require(session.model.view(session.now).progress == stopped.progress, "Stationary position moved");
+    click(renderer, session, Action::stationary);
 
     click(renderer, session, Action::offline);
     require(session.model.view(session.now).navigation.status == Status::offline, "Disconnect failed");
@@ -158,11 +229,20 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
     require(session.model.view(session.now).navigation.status == Status::gps, "GPS loss failed");
     click(renderer, session, Action::reroute);
     require(session.model.view(session.now).navigation.status == Status::rerouting, "Rerouting failed");
-    session.now += 2200;
+    click(renderer, session, Action::toggle_layout);
+    click(renderer, session, Action::automatic);
+    session.now += 2199;
+    session.model.advance_time(session.now);
+    require(session.model.view(session.now).navigation.status == Status::rerouting, "Reroute timer reset by appearance");
+    ++session.now;
     session.model.advance_time(session.now);
     require(session.model.view(session.now).navigation.guidance->street() == u8"Đường Lê Thánh Tôn",
             "Replacement route not delivered");
-    session.now += kGuidanceTtlMs;
+    session.now += kGuidanceTtlMs - 1;
+    click(renderer, session, Action::light);
+    click(renderer, session, Action::toggle_layout);
+    require(session.model.view(session.now).navigation.guidance.has_value(), "Appearance expired the packet early");
+    ++session.now;
     renderer.render(session.model.view(session.now));
     require(session.model.view(session.now).navigation.status == Status::expired, "Timed expiration failed");
     require(std::string_view(lv_label_get_text(renderer.street())).empty() &&
@@ -173,8 +253,20 @@ void verify_dialog(SdlDisplay& display, Fonts fonts, const std::filesystem::path
     click(renderer, session, Action::arrive);
     require(session.model.view(session.now).navigation.status == Status::arrived, "Arrival failed");
 
-    std::cout << "320 x 385; Vietnamese fonts and long label; themes, playback, touch, side button, "
-                 "vibration, GPS, link, reroute, arrival and expiration passed; main framebuffer "
+    click(renderer, session, Action::roundabout);
+    const auto far = session.model.view(session.now);
+    require(far.navigation.guidance->maneuver == Maneuver::roundabout, "Wrong roundabout maneuver");
+    const auto far_zoom = project_route(far.route, far.progress, far.navigation.guidance->turn_distance_mm, 304, 239).zoom;
+    for (int step = 0; step < 13; ++step) click(renderer, session, Action::advance);
+    const auto near = session.model.view(session.now);
+    require(near.navigation.guidance->maneuver == Maneuver::roundabout &&
+            near.navigation.guidance->turn_distance_mm == 11000 &&
+            project_route(near.route, near.progress, near.navigation.guidance->turn_distance_mm, 304, 239).zoom > far_zoom,
+            "Approaching the roundabout did not zoom in");
+
+    std::cout << "320 x 385: Standard and Map Focus bounds, Heading Up, Dynamic Zoom, roundabout, "
+                 "stationary, Vietnamese fonts, themes, playback, touch, side button, vibration, "
+                 "GPS, link, reroute, arrival and expiry passed; framebuffer "
               << display.framebuffer_bytes() << " bytes.\n";
 }
 
@@ -195,6 +287,7 @@ void interactive(SdlDisplay& display, Fonts fonts) {
                     case SDLK_ESCAPE: running = false; break;
                     case SDLK_SPACE: session.model.command(Action::physical, session.now); break;
                     case SDLK_v: session.model.command(Action::vibrate, session.now); break;
+                    case SDLK_m: session.model.command(Action::toggle_layout, session.now); break;
                     default: break;
                 }
             } else display.process_pointer(event);

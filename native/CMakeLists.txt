@@ -36,7 +36,7 @@ fetch_font_asset(hinted/ttf/NotoSans/NotoSans-Bold.ttf NotoSans-Bold.ttf c976e4b
 fetch_font_asset(LICENSE Noto-LICENSE.txt 0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb)
 configure_file("${lvgl_SOURCE_DIR}/LICENCE.txt" downloaded-assets/LVGL-LICENSE.txt COPYONLY)
 
-add_executable(wristnav_lvgl main.cpp model.cpp renderer.cpp sdl_display.cpp)
+add_executable(wristnav_lvgl main.cpp model.cpp renderer.cpp map_projection.cpp sdl_display.cpp)
 target_link_libraries(wristnav_lvgl PRIVATE wristnav_navigation lvgl::lvgl SDL2::SDL2)
 set_target_properties(wristnav_lvgl PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS OFF)
 target_compile_definitions(wristnav_lvgl PRIVATE SDL_MAIN_HANDLED)

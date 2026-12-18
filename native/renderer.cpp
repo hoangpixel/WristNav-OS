@@ -1,4 +1,5 @@
 #include "renderer.hpp"
+#include "map_projection.hpp"
 
 #include <cmath>
 #include <cstdio>
@@ -31,11 +32,7 @@ constexpr lv_point_precise_t tips[5][3] = {
     {{26,32},{40,18},{54,32}}, {{51,51},{64,64},{75,51}},
     {{62,26},{62,43},{46,42}}
 };
-constexpr lv_point_precise_t streets[3][4] = {
-    {{1,66},{58,56},{110,40},{166,0}},
-    {{29,108},{99,96},{182,65},{283,75}},
-    {{31,0},{119,27},{175,54},{237,108}}
-};
+constexpr lv_point_precise_t position_arrow[] = {{4,14},{10,3},{16,14},{10,11},{4,14}};
 
 lv_obj_t* panel(lv_obj_t* parent, int x, int y, int w, int h, unsigned color, int radius = 0) {
     auto* obj = lv_obj_create(parent);
@@ -127,7 +124,7 @@ Renderer::Renderer(lv_obj_t* root, Fonts fonts, OnAction callback, void* context
     auto* brand = panel(root, 18, 13, 32, 30, mint, 9);
     label(brand, fonts_.title, "W", 0, 2, 32, ink, true);
     label(root, fonts_.title, "WristNav OS", 62, 9, 420, white);
-    label(root, fonts_.small, u8"V0.0.3.1  ·  Mô phỏng cục bộ", 611, 19, 210, mint);
+    label(root, fonts_.small, u8"V0.0.3.2  ·  Mô phỏng cục bộ", 611, 19, 210, mint);
 
     auto* stage = panel(root, 14, 54, 420, 481, 0x142422, 16);
     label(stage, fonts_.body, "Redmi Watch 5 Active", 17, 10, 385, white);
@@ -157,16 +154,16 @@ Renderer::Renderer(lv_obj_t* root, Fonts fonts, OnAction callback, void* context
     lv_obj_set_height(street_, 2 * lv_font_get_line_height(fonts_.body) + 2);
     lv_obj_set_style_text_line_space(street_, 2, 0);
     lv_label_set_long_mode(street_, LV_LABEL_LONG_MODE_DOTS);
-    map_ = panel(guidance_, 18, 153, 284, 110, dark.map, 12);
+    map_ = panel(guidance_, 18, 129, 284, 153, dark.map, 12);
     lv_obj_set_style_clip_corner(map_, true, 0);
-    for (unsigned i = 0; i < 3; ++i) {
-        roads_[i] = line(map_, 0, 0, 2, dark.roads);
-        lv_line_set_points(roads_[i], streets[i], 4);
-    }
-    traveled_ = line(map_, 0, 0, 4, dark.traveled);
-    ahead_ = line(map_, 0, 0, 4, dark.accent);
-    marker_ = panel(map_, 0, 0, 10, 10, dark.background, LV_RADIUS_CIRCLE);
-    lv_obj_set_style_border_width(marker_, 2, 0);
+    for (auto*& road : roads_) road = line(map_, 0, 0, 1, dark.roads);
+    for (auto*& segment : route_lines_) segment = line(map_, 0, 0, 4, dark.accent);
+    map_label_ = label(map_, fonts_.small, "", 8, 5, 160, muted);
+    marker_ = panel(map_, 0, 0, 22, 22, dark.background, LV_RADIUS_CIRCLE);
+    lv_obj_set_style_border_width(marker_, 1, 0);
+    position_arrow_ = line(marker_, 0, 1, 2, dark.accent);
+    lv_line_set_points(position_arrow_, position_arrow, 5);
+    bind(map_, Action::map_touch);
     speed_label_ = label(guidance_, fonts_.small, u8"Tốc độ", 17, 278, 95, muted, true);
     remaining_label_ = label(guidance_, fonts_.small, u8"Còn lại", 113, 278, 94, muted, true);
     eta_label_ = label(guidance_, fonts_.small, "ETA", 208, 278, 95, muted, true);
@@ -181,9 +178,7 @@ Renderer::Renderer(lv_obj_t* root, Fonts fonts, OnAction callback, void* context
     clock_hint_ = label(clock_, fonts_.body, u8"Chạm để mở dẫn đường", 0, 176, 320, muted, true);
     message_ = label(watch_, fonts_.title, "", 16, 151, 288, mint, true);
     message_hint_ = label(watch_, fonts_.small, "", 22, 218, 276, muted, true);
-    auto* glass = panel(watch_, 0, 0, 320, 385, dark.background);
-    lv_obj_set_style_bg_opa(glass, LV_OPA_TRANSP, 0);
-    bind(glass, Action::touch);
+    bind(watch_, Action::touch);
 
     auto* controls = panel(root, 447, 54, 379, 481, ink, 16);
     label(controls, fonts_.title, u8"Điều khiển mô phỏng", 14, 10, 351, white);
@@ -219,10 +214,12 @@ Renderer::Renderer(lv_obj_t* root, Fonts fonts, OnAction callback, void* context
     playback_label_ = bindings_[static_cast<unsigned>(Action::playback)].label;
     add_button(controls, Action::advance, u8"Tiến +5%", 133, 354, 110);
     add_button(controls, Action::reset, u8"Đặt lại", 253, 354, 110);
-    add_button(controls, Action::vibrate, u8"Thử rung", 14, 402, 109);
-    label(controls, fonts_.small, u8"Chạm kính hoặc nhấn nút cạnh", 133, 408, 230, muted);
-    feedback_ = label(controls, fonts_.small, "", 14, 444, 347, mint);
-    label(root, fonts_.small, u8"F3.2  ·  Dữ liệu tuyến và phần cứng đều được mô phỏng", 16, 548, 808, muted);
+    add_button(controls, Action::toggle_layout, "Map Focus", 14, 402, 109);
+    add_button(controls, Action::stationary, u8"Dừng xe", 133, 402, 110);
+    add_button(controls, Action::vibrate, u8"Thử rung", 253, 402, 110);
+    label(controls, fonts_.small, u8"Chạm sơ đồ: đổi bố cục · Chạm ngoài sơ đồ: đổi mặt", 14, 439, 349, muted);
+    feedback_ = label(controls, fonts_.small, "", 14, 460, 347, mint);
+    label(root, fonts_.small, u8"F3.2.1  ·  Sơ đồ tuyến mô phỏng", 16, 548, 808, muted);
 }
 
 void Renderer::dispatch(lv_event_t* event) {
@@ -261,43 +258,72 @@ void Renderer::apply_theme(bool light) {
     for (auto* element : {battery_, status_time_, speed_label_, remaining_label_, eta_label_, clock_hint_, message_hint_})
         tint(element, theme.subdued);
     for (auto* element : {maneuver_, clock_mark_}) tint(element, theme.accent);
-    for (auto* element : {arrow_, arrow_tip_, ahead_})
+    tint(map_label_, theme.subdued);
+    for (auto* element : {arrow_, arrow_tip_, position_arrow_})
         lv_obj_set_style_line_color(element, lv_color_hex(theme.accent), 0);
-    lv_obj_set_style_line_color(traveled_, lv_color_hex(theme.traveled), 0);
     lv_obj_set_style_border_color(marker_, lv_color_hex(theme.accent), 0);
     for (auto* road : roads_) lv_obj_set_style_line_color(road, lv_color_hex(theme.roads), 0);
 }
 
-void Renderer::draw_route(const Route& route, unsigned progress) {
-    std::array<double, 6> lengths{};
-    double total = 0;
-    for (std::size_t i = 0; i < lengths.size(); ++i) {
-        lengths[i] = std::hypot(route[i + 1].x - route[i].x, route[i + 1].y - route[i].y);
-        total += lengths[i];
+void Renderer::apply_layout(Layout layout) {
+    if (layout_ == layout) return;
+    layout_ = layout;
+    const bool focus = layout == Layout::map_focus;
+    lv_obj_set_pos(maneuver_, focus ? 62 : 110, focus ? 0 : 5);
+    lv_obj_set_pos(distance_, focus ? 62 : 106, focus ? 17 : 20);
+    lv_obj_set_style_text_font(distance_, focus ? fonts_.title : fonts_.large, 0);
+    lv_obj_set_pos(arrow_, focus ? 9 : 15, focus ? -4 : -7);
+    lv_obj_set_pos(arrow_tip_, focus ? 9 : 15, focus ? -4 : -7);
+    lv_obj_set_y(street_, 77);
+    visible(street_, !focus);
+    map_width_ = focus ? 304 : 284;
+    map_height_ = focus ? 239 : 154;
+    lv_obj_set_pos(map_, focus ? 8 : 18, focus ? 55 : 127);
+    lv_obj_set_size(map_, map_width_, map_height_);
+    for (std::size_t i = 0; i < roads_.size(); ++i) {
+        const auto band = static_cast<lv_value_precise_t>((i + 1) * map_height_ / 4);
+        grid_points_[i] = {{{0, band}, {static_cast<lv_value_precise_t>(map_width_ - 1), band}}};
+        lv_line_set_points(roads_[i], grid_points_[i].data(), 2);
     }
-    double remaining = total * progress / 1000;
-    std::size_t segment = 0;
-    while (segment + 1 < lengths.size() && remaining >= lengths[segment]) {
-        remaining -= lengths[segment++];
+    visible(speed_label_, !focus);
+    visible(speed_, !focus);
+    for (auto* obj : {speed_label_, remaining_label_, eta_label_})
+        lv_obj_set_y(obj, focus ? 300 : 288);
+    for (auto* obj : {speed_, remaining_, eta_}) lv_obj_set_y(obj, focus ? 320 : 307);
+    for (auto* obj : {remaining_label_, remaining_}) {
+        lv_obj_set_x(obj, focus ? 18 : 113);
+        lv_obj_set_width(obj, focus ? 142 : 94);
     }
-    const double fraction = lengths[segment] > 0 ? remaining / lengths[segment] : 0;
-    const Point start = route[segment];
-    const Point end = route[segment + 1];
-    const Point position{static_cast<int>(std::lround(start.x + (end.x - start.x) * fraction)),
-                         static_cast<int>(std::lround(start.y + (end.y - start.y) * fraction))};
-    const auto point = [](Point p) -> lv_point_precise_t {
-        return {static_cast<lv_value_precise_t>(p.x), static_cast<lv_value_precise_t>(p.y)};
-    };
-    for (std::size_t i = 0; i <= segment; ++i) traveled_points_[i] = point(route[i]);
-    traveled_points_[segment + 1] = point(position);
-    ahead_points_[0] = point(position);
-    for (std::size_t i = segment + 1; i < route.size(); ++i) ahead_points_[i - segment] = point(route[i]);
-    lv_line_set_points(traveled_, traveled_points_.data(), static_cast<uint32_t>(segment + 2));
-    lv_line_set_points(ahead_, ahead_points_.data(), static_cast<uint32_t>(route.size() - segment));
-    lv_obj_set_pos(marker_, position.x - 5, position.y - 5);
+    for (auto* obj : {eta_label_, eta_}) {
+        lv_obj_set_x(obj, focus ? 160 : 208);
+        lv_obj_set_width(obj, focus ? 142 : 95);
+    }
+}
+
+void Renderer::draw_route(const Route& route, const Guidance& guidance) {
+    const auto frame = project_route(route, guidance.progress_permille, guidance.turn_distance_mm,
+                                     map_width_, map_height_);
+    const auto palette = light_.value_or(false) ? day : dark;
+    for (std::size_t i = 0; i < route_lines_.size(); ++i) {
+        auto* object = route_lines_[i];
+        visible(object, i < frame.segment_count);
+        if (i >= frame.segment_count) continue;
+        const auto& segment = frame.segments[i];
+        const auto convert = [](Point p) -> lv_point_precise_t {
+            return {static_cast<lv_value_precise_t>(p.x), static_cast<lv_value_precise_t>(p.y)};
+        };
+        route_points_[i] = {{convert(segment.from), convert(segment.to)}};
+        lv_line_set_points(object, route_points_[i].data(), 2);
+        lv_obj_set_style_line_color(object, lv_color_hex(segment.traveled ? palette.traveled : palette.accent), 0);
+    }
+    lv_obj_set_pos(marker_, frame.marker.x - 11, frame.marker.y - 11);
+    char scale[40];
+    std::snprintf(scale, sizeof scale, u8"Heading Up · %.1f×", frame.zoom);
+    text(map_label_, scale);
 }
 
 void Renderer::render(const View& view) {
+    apply_layout(view.layout);
     apply_theme(view.light);
     const auto palette = view.light ? day : dark;
     for (const auto action : {Action::light, Action::dark, Action::automatic}) {
@@ -309,6 +335,11 @@ void Renderer::render(const View& view) {
     lv_obj_set_style_border_color(case_, lv_color_hex(casing), 0);
     text(feedback_, view.vibrating ? u8"Đang rung mô phỏng" : "");
     text(playback_label_, view.playing ? u8"Tạm dừng" : u8"Chạy tuyến");
+    text(bindings_[static_cast<std::size_t>(Action::toggle_layout)].label,
+         view.layout == Layout::map_focus ? "Standard" : "Map Focus");
+    text(bindings_[static_cast<std::size_t>(Action::stationary)].label,
+         view.stationary ? u8"Đi tiếp" : u8"Dừng xe");
+    paint(button(Action::stationary), view.stationary ? 0x24483c : 0x1b292b);
     lv_bar_set_value(progress_bar_, static_cast<int32_t>(view.progress / 10), LV_ANIM_OFF);
 
     char clock_value[16];
@@ -347,9 +378,16 @@ void Renderer::render(const View& view) {
     text(remaining_, buffer);
     if (guidance.eta_ms) date_text(clock_value, view.minute + *guidance.eta_ms / 60000);
     text(eta_, guidance.eta_ms ? clock_value : "—");
-    lv_line_set_points(arrow_, arrows[index], 6);
-    lv_line_set_points(arrow_tip_, tips[index], 3);
-    draw_route(view.route, guidance.progress_permille);
+    const auto scale = view.layout == Layout::map_focus ? 0.66 : 1.0;
+    const auto resize = [scale](lv_point_precise_t point) -> lv_point_precise_t {
+        return {static_cast<lv_value_precise_t>(point.x * scale),
+                static_cast<lv_value_precise_t>(point.y * scale)};
+    };
+    for (std::size_t i = 0; i < arrow_points_.size(); ++i) arrow_points_[i] = resize(arrows[index][i]);
+    for (std::size_t i = 0; i < tip_points_.size(); ++i) tip_points_[i] = resize(tips[index][i]);
+    lv_line_set_points(arrow_, arrow_points_.data(), static_cast<uint32_t>(arrow_points_.size()));
+    lv_line_set_points(arrow_tip_, tip_points_.data(), static_cast<uint32_t>(tip_points_.size()));
+    draw_route(view.route, guidance);
 }
 
 }  // namespace wristnav::sim

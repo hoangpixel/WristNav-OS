@@ -40,7 +40,7 @@ void Model::send(Status status, Milliseconds now) {
     const auto& current = scenarios[route_];
     const auto result = core_.receive({now + ttl_offset_, ++sequence_, revision_, status,
                                      current.maneuver, current.length, progress_, current.turn,
-                                     current.speed, current.street}, now + ttl_offset_);
+                                     stationary_ ? std::uint16_t{0} : current.speed, current.street}, now + ttl_offset_);
     if (result != ReceiveResult::accepted) throw std::logic_error("Invalid native simulator packet");
 }
 
@@ -82,6 +82,17 @@ void Model::command(Action action, Milliseconds now) {
             clock_start_ = now;
             return;
         }
+        case Action::map_touch:
+            if (clock_ || !core_.snapshot(now + ttl_offset_).guidance) return;
+            [[fallthrough]];
+        case Action::toggle_layout:
+            layout_ = layout_ == Layout::standard ? Layout::map_focus : Layout::standard;
+            return;
+        case Action::stationary:
+            stationary_ = !stationary_;
+            if (stationary_) playing_ = false;
+            if (core_.snapshot(now + ttl_offset_).guidance) send(Status::navigation, now);
+            return;
         case Action::touch:
         case Action::physical:
             clock_ = !clock_;
@@ -92,10 +103,11 @@ void Model::command(Action action, Milliseconds now) {
             change_route(static_cast<unsigned>(action), now);
             return;
         case Action::advance:
-            if (status_ == Status::navigation && core_.snapshot(now + ttl_offset_).guidance)
+            if (!stationary_ && status_ == Status::navigation && core_.snapshot(now + ttl_offset_).guidance)
                 move(50, now);
             return;
         case Action::playback: {
+            if (stationary_) return;
             const bool start = !playing_;
             if (start) {
                 command(Action::navigate, now);
@@ -161,8 +173,8 @@ View Model::view(Milliseconds now) const {
     const auto minute = clock_minute(now);
     const bool light = theme_ == Theme::light
         || (theme_ == Theme::automatic && minute >= 6 * 60 && minute < 18 * 60);
-    return {core_.snapshot(now + ttl_offset_), scenarios[route_].route, theme_, light,
-            clock_, playing_, now < vibration_until_, minute, progress_};
+    return {core_.snapshot(now + ttl_offset_), scenarios[route_].route, theme_, layout_, light,
+            clock_, playing_, now < vibration_until_, stationary_, minute, progress_};
 }
 
 }  // namespace wristnav::sim

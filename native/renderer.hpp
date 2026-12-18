@@ -27,6 +27,9 @@ public:
     [[nodiscard]] lv_obj_t* button(Action action) const;
     [[nodiscard]] lv_obj_t* watch() const { return watch_; }
     [[nodiscard]] lv_obj_t* street() const { return street_; }
+    [[nodiscard]] lv_obj_t* map() const { return map_; }
+    [[nodiscard]] lv_obj_t* distance() const { return distance_; }
+    [[nodiscard]] lv_obj_t* eta() const { return eta_; }
     [[nodiscard]] lv_obj_t* warning() const { return message_; }
     [[nodiscard]] lv_obj_t* clock_face() const { return clock_; }
 
@@ -35,7 +38,8 @@ private:
     static void dispatch(lv_event_t* event);
     void add_button(lv_obj_t* parent, Action action, const char* text, int x, int y, int width);
     void bind(lv_obj_t* object, Action action, lv_obj_t* label = nullptr);
-    void draw_route(const Route& route, unsigned progress);
+    void draw_route(const Route& route, const Guidance& guidance);
+    void apply_layout(Layout layout);
     void apply_theme(bool light);
 
     Fonts fonts_;
@@ -66,18 +70,24 @@ private:
     lv_obj_t* map_{};
     lv_obj_t* arrow_{};
     lv_obj_t* arrow_tip_{};
-    lv_obj_t* traveled_{};
-    lv_obj_t* ahead_{};
     lv_obj_t* marker_{};
-    lv_obj_t* roads_[3]{};
+    lv_obj_t* position_arrow_{};
+    lv_obj_t* map_label_{};
+    std::array<lv_obj_t*, std::tuple_size_v<Route>> route_lines_{};
+    std::array<lv_obj_t*, 3> roads_{};
     lv_obj_t* clock_control_{};
     lv_obj_t* playback_label_{};
     lv_obj_t* progress_bar_{};
     lv_obj_t* progress_label_{};
     lv_obj_t* feedback_{};
-    std::array<lv_point_precise_t, 8> traveled_points_{};
-    std::array<lv_point_precise_t, 8> ahead_points_{};
+    std::array<std::array<lv_point_precise_t, 2>, std::tuple_size_v<Route>> route_points_{};
+    std::array<std::array<lv_point_precise_t, 2>, 3> grid_points_{};
+    std::array<lv_point_precise_t, 6> arrow_points_{};
+    std::array<lv_point_precise_t, 3> tip_points_{};
     std::optional<bool> light_;
+    std::optional<Layout> layout_;
+    int map_width_{};
+    int map_height_{};
 };
 
 }  // namespace wristnav::sim

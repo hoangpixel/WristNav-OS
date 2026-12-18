@@ -6,7 +6,7 @@
 namespace wristnav::sim {
 
 SdlDisplay::SdlDisplay(bool hidden) : pixels_(kDesktopWidth * kDesktopHeight) {
-    window_.reset(SDL_CreateWindow("WristNav OS Native 0.0.3.1",
+    window_.reset(SDL_CreateWindow("WristNav OS Native 0.0.3.2",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, kDesktopWidth, kDesktopHeight,
         hidden ? SDL_WINDOW_HIDDEN : SDL_WINDOW_SHOWN));
     if (!window_) throw std::runtime_error(SDL_GetError());

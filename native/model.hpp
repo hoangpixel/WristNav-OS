@@ -9,11 +9,12 @@
 namespace wristnav::sim {
 
 enum class Theme { light, dark, automatic };
+enum class Layout { standard, map_focus };
 enum class Action {
     left, right, straight, uturn, roundabout,
     navigate, gps, offline, reroute, arrive, expire,
     light, dark, automatic, change_hour,
-    advance, playback, reset, touch, physical, vibrate,
+    advance, playback, reset, touch, physical, vibrate, toggle_layout, map_touch, stationary,
     count
 };
 
@@ -24,10 +25,12 @@ struct View {
     Snapshot navigation;
     const Route& route;
     Theme theme;
+    Layout layout;
     bool light;
     bool clock;
     bool playing;
     bool vibrating;
+    bool stationary;
     unsigned minute;
     unsigned progress;
 };
@@ -58,6 +61,8 @@ private:
     std::size_t route_{};
     Status status_{Status::navigation};
     Theme theme_{Theme::dark};
+    Layout layout_{Layout::standard};
+    bool stationary_{};
     bool clock_{};
     bool playing_{};
 };
