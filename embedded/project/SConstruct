@@ -1,0 +1,8 @@
+import rtconfig
+from building import DoBuilding, PrepareBuilding, PrepareEnv, SifliEnv
+
+PrepareEnv()
+SifliEnv()
+rtconfig.CXXFLAGS += ' -std=c++17 -fno-exceptions -fno-rtti -fstack-usage'
+target = rtconfig.OUTPUT_DIR + rtconfig.TARGET_NAME + '.' + rtconfig.TARGET_EXT
+DoBuilding(target, PrepareBuilding(None))

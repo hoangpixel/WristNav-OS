@@ -1,7 +1,7 @@
 #include "model.hpp"
 
 #include <algorithm>
-#include <stdexcept>
+#include <cstdlib>
 
 namespace wristnav::sim {
 namespace {
@@ -41,7 +41,7 @@ void Model::send(Status status, Milliseconds now) {
     const auto result = core_.receive({now + ttl_offset_, ++sequence_, revision_, status,
                                      current.maneuver, current.length, progress_, current.turn,
                                      stationary_ ? std::uint16_t{0} : current.speed, current.street}, now + ttl_offset_);
-    if (result != ReceiveResult::accepted) throw std::logic_error("Invalid native simulator packet");
+    if (result != ReceiveResult::accepted) std::abort();
 }
 
 void Model::change_route(std::size_t index, Milliseconds now) {
