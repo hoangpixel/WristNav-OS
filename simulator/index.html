@@ -9,13 +9,14 @@
   <script defer src="scenarios.js"></script>
   <script defer src="navigation-state.js"></script>
   <script defer src="mock-transport.js"></script>
+  <script defer src="watch-theme.js"></script>
   <script defer src="renderer.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span><span>WristNav <strong>OS</strong></span></div>
-    <span class="version">V0.0.2</span>
+    <span class="version">V0.0.2.1</span>
   </header>
 
   <main class="workspace">
@@ -56,7 +57,7 @@
                     </div>
                     <p id="street" class="street"></p>
                     <div class="route-card">
-                      <canvas id="route" width="284" height="115" role="img" aria-label="Sơ đồ tuyến mô phỏng. Đoạn đã đi màu xám, đoạn còn lại màu xanh mint."></canvas>
+                      <canvas id="route" width="284" height="115" role="img" aria-label="Sơ đồ tuyến mô phỏng. Đoạn đã đi màu xám, đoạn còn lại màu xanh."></canvas>
                     </div>
                     <dl class="metrics">
                       <div><dt>Tốc độ</dt><dd id="speed"></dd></div>
@@ -89,6 +90,20 @@
         <header class="panel-heading">
           <div><h2 id="controls-title">Điều khiển mô phỏng</h2><p>Thay đổi tuyến, tín hiệu và gói dữ liệu.</p></div>
         </header>
+
+        <div class="control-group appearance">
+          <h3 id="appearance-title">Giao diện đồng hồ</h3>
+          <div class="theme-options" id="theme-options" role="group" aria-labelledby="appearance-title">
+            <button type="button" data-mode="light" aria-pressed="false">Sáng</button>
+            <button type="button" data-mode="dark" aria-pressed="true">Tối</button>
+            <button type="button" data-mode="auto" aria-pressed="false">Tự động</button>
+          </div>
+          <div class="simulated-time">
+            <label for="watch-time">Giờ mô phỏng</label>
+            <input id="watch-time" type="time" required aria-describedby="theme-schedule">
+            <span id="theme-schedule">Tự động sáng từ 06:00 đến trước 18:00.</span>
+          </div>
+        </div>
 
         <div class="control-group">
           <h3>Chỉ dẫn tiếp theo</h3>
@@ -134,7 +149,7 @@
         </div>
       </section>
     </div>
-    <footer class="site-footer"><span>WristNav OS · Phase F2</span><span>Toàn bộ tín hiệu, tuyến và thao tác thiết bị đều là dữ liệu mô phỏng.</span></footer>
+    <footer class="site-footer"><span>WristNav OS · Phase F2.1</span><span>Toàn bộ tín hiệu, tuyến và thao tác thiết bị đều là dữ liệu mô phỏng.</span></footer>
   </main>
 </body>
 </html>

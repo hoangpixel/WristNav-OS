@@ -31,13 +31,13 @@ function strokePolyline(context, points, color, width) {
   context.stroke();
 }
 
-function drawManeuver(canvas, maneuver) {
+function drawManeuver(canvas, maneuver, color) {
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, canvas.width, canvas.height);
-  for (const path of ARROW_PATHS[maneuver]) strokePolyline(context, path, "#86f3ce", 8);
+  for (const path of ARROW_PATHS[maneuver]) strokePolyline(context, path, color, 8);
 }
 
-function drawRoute(canvas, view) {
+function drawRoute(canvas, view, colors) {
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -49,28 +49,28 @@ function drawRoute(canvas, view) {
     [[193, 0], [179, 28], [212, 61], [258, 83], [284, 79]],
     [[267, 0], [244, 36], [251, 65], [284, 92]]
   ];
-  for (const street of streets) strokePolyline(context, street, "#233438", 3);
+  for (const street of streets) strokePolyline(context, street, colors.streets, 3);
 
   const { travelled, upcoming, point } = splitRoute(view.route, view.progress);
-  strokePolyline(context, travelled, "#788985", 4);
-  strokePolyline(context, upcoming, "#86f3ce", 4);
+  strokePolyline(context, travelled, colors.travelled, 4);
+  strokePolyline(context, upcoming, colors.accent, 4);
 
   const [endX, endY] = view.route[view.route.length - 1];
   context.beginPath();
   context.arc(endX, endY, 3, 0, Math.PI * 2);
-  context.fillStyle = "#b9ffe8";
+  context.fillStyle = colors.dot;
   context.fill();
 
   context.beginPath();
   context.arc(point[0], point[1], 6, 0, Math.PI * 2);
-  context.fillStyle = "#10271f";
+  context.fillStyle = colors.marker;
   context.fill();
   context.lineWidth = 2;
-  context.strokeStyle = "#b9ffe8";
+  context.strokeStyle = colors.dot;
   context.stroke();
   context.beginPath();
   context.arc(point[0], point[1], 2, 0, Math.PI * 2);
-  context.fillStyle = "#b9ffe8";
+  context.fillStyle = colors.dot;
   context.fill();
 }
 
@@ -78,6 +78,20 @@ function createWatchRenderer(element) {
   const timeFormat = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const dateFormat = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "numeric", month: "long" });
   const kilometerFormat = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+
+  let canvasColors;
+
+  function setTheme(theme) {
+    element.watchScreen.dataset.theme = theme;
+    const palette = getComputedStyle(element.watchScreen);
+    canvasColors = {
+      streets: palette.getPropertyValue("--watch-map-streets").trim(),
+      travelled: palette.getPropertyValue("--watch-route-travelled").trim(),
+      accent: palette.getPropertyValue("--watch-accent").trim(),
+      dot: palette.getPropertyValue("--watch-route-dot").trim(),
+      marker: palette.getPropertyValue("--watch-route-marker").trim()
+    };
+  }
 
   function distanceParts(meters) {
     return meters >= 1000
@@ -87,10 +101,12 @@ function createWatchRenderer(element) {
 
   function renderClock(date) {
     const time = timeFormat.format(date);
-    if (element.statusTime.textContent === time) return;
-    element.statusTime.textContent = time;
-    element.clockTime.textContent = time;
-    element.clockDate.textContent = dateFormat.format(date);
+    if (element.statusTime.textContent !== time) {
+      element.statusTime.textContent = time;
+      element.clockTime.textContent = time;
+    }
+    const day = dateFormat.format(date);
+    if (element.clockDate.textContent !== day) element.clockDate.textContent = day;
   }
 
   function render(view, face, date) {
@@ -131,9 +147,9 @@ function createWatchRenderer(element) {
     element.speed.textContent = view.speedKmh + " km/h";
     element.remaining.textContent = distanceParts(view.remaining).join(" ");
     element.eta.textContent = timeFormat.format(new Date(date.getTime() + view.etaSeconds * 1000));
-    drawManeuver(element.arrow, view.maneuver);
-    drawRoute(element.route, view);
+    drawManeuver(element.arrow, view.maneuver, canvasColors.accent);
+    drawRoute(element.route, view, canvasColors);
   }
 
-  return { render, renderClock };
+  return { render, renderClock, setTheme };
 }

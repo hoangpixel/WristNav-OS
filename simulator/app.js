@@ -4,6 +4,9 @@ const elements = Object.fromEntries([...document.querySelectorAll("[id]")].map(n
   node.id.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), node
 ]));
 const renderer = createWatchRenderer(elements);
+const clock = createSimulatedClock(() => performance.now(), new Date());
+const getThemeStorage = () => window.localStorage;
+let themeMode = readWatchTheme(getThemeStorage);
 let elapsedOffset = 0;
 const now = () => performance.now() + elapsedOffset;
 let state = createNavigationState();
@@ -36,9 +39,18 @@ const transport = createMockTransport({
   }
 });
 
-function render() {
+function syncClockInput(date) {
+  if (document.activeElement === elements.watchTime) return;
+  const value = watchClockInputValue(date);
+  if (elements.watchTime.value !== value) elements.watchTime.value = value;
+}
+
+function render(date = clock.read()) {
+  const theme = watchThemeAt(themeMode, date);
+  if (elements.watchScreen.dataset.theme !== theme) renderer.setTheme(theme);
+  syncClockInput(date);
   const view = navigationView(state, now());
-  renderer.render(view, face, new Date());
+  renderer.render(view, face, date);
   renderedStatus = view.status;
   const displayedCondition = view.status === "expired" ? "expired" : condition;
   for (const button of elements.conditions.querySelectorAll("button")) {
@@ -145,6 +157,28 @@ function setProgress(next) {
   else send();
 }
 
+function showThemeSelection() {
+  for (const button of elements.themeOptions.querySelectorAll("[data-mode]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === themeMode));
+  }
+}
+
+elements.themeOptions.addEventListener("click", event => {
+  const button = event.target.closest("[data-mode]");
+  if (!button || button.dataset.mode === themeMode) return;
+  themeMode = button.dataset.mode;
+  saveWatchTheme(getThemeStorage, themeMode);
+  showThemeSelection();
+  render();
+});
+
+elements.watchTime.addEventListener("change", () => {
+  if (!clock.setTime(elements.watchTime.value)) {
+    elements.watchTime.value = watchClockInputValue(clock.read());
+  }
+  render();
+});
+
 elements.maneuvers.addEventListener("click", event => {
   const selected = event.target.closest("[data-scenario]");
   if (!selected) return;
@@ -195,8 +229,15 @@ elements.buttonControl.addEventListener("click", () => toggleFace("button"));
 elements.vibrateControl.addEventListener("click", () => showFeedback("vibration", "Đang rung mô phỏng"));
 
 window.setInterval(() => {
-  if (navigationView(state, now()).status !== renderedStatus) render();
-  else renderer.renderClock(new Date());
+  const date = clock.read();
+  const theme = watchThemeAt(themeMode, date);
+  if (navigationView(state, now()).status !== renderedStatus || theme !== elements.watchScreen.dataset.theme) {
+    render(date);
+  } else {
+    syncClockInput(date);
+    renderer.renderClock(date);
+  }
 }, 250);
 
+showThemeSelection();
 send();

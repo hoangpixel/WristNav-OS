@@ -113,6 +113,64 @@ test("Gói trễ giữ thời điểm gửi, huỷ gói mô phỏng đang chờ"
   equal(pending.size, 0);
 });
 
+test("Tự động dùng mốc 06:00 và 18:00 của đồng hồ mô phỏng", () => {
+  const dateAt = (hour, minute) => new Date(2026, 11, 18, hour, minute);
+  equal(watchThemeAt("auto", dateAt(5, 59)), "dark");
+  equal(watchThemeAt("auto", dateAt(6, 0)), "light");
+  equal(watchThemeAt("auto", dateAt(17, 59)), "light");
+  equal(watchThemeAt("auto", dateAt(18, 0)), "dark");
+  equal(watchThemeAt("light", dateAt(23, 0)), "light");
+  equal(watchThemeAt("dark", dateAt(12, 0)), "dark");
+});
+
+test("Đồng hồ mô phỏng tự tiến qua mốc ngày đêm", () => {
+  let now = 0;
+  const clock = createSimulatedClock(() => now, new Date(2026, 11, 18, 17, 59, 59));
+  equal(watchThemeAt("auto", clock.read()), "light");
+  now += 1000;
+  equal(watchThemeAt("auto", clock.read()), "dark");
+  equal(watchClockInputValue(clock.read()), "18:00");
+  equal(clock.setTime("05:59"), true);
+  now += 60000;
+  equal(watchClockInputValue(clock.read()), "06:00");
+  equal(watchThemeAt("auto", clock.read()), "light");
+});
+
+test("Giờ nhập không hợp lệ giữ đồng hồ đang chạy", () => {
+  const clock = createSimulatedClock(() => 0, new Date(2026, 11, 18, 9, 5));
+  equal(clock.setTime("24:00"), false);
+  equal(clock.setTime("06:60"), false);
+  equal(clock.setTime(""), false);
+  equal(watchClockInputValue(clock.read()), "09:05");
+});
+
+test("Lưu và đọc lại cả ba chế độ giao diện", () => {
+  const entries = new Map();
+  const storage = () => ({
+    getItem: key => entries.get(key),
+    setItem: (key, value) => entries.set(key, value)
+  });
+  for (const mode of WATCH_THEME_MODES) {
+    saveWatchTheme(storage, mode);
+    equal(readWatchTheme(storage), mode);
+  }
+  entries.set(WATCH_THEME_KEY, "invalid");
+  equal(readWatchTheme(storage), "dark");
+});
+
+test("Chế độ vẫn xác định được khi trình duyệt chặn lưu trữ", () => {
+  const blocked = () => { throw new Error("Storage blocked"); };
+  equal(readWatchTheme(blocked), "dark");
+  equal(saveWatchTheme(blocked, "light"), undefined);
+  const readOnly = () => ({
+    getItem: () => "auto",
+    setItem() { throw new Error("Storage quota exceeded"); }
+  });
+  equal(readWatchTheme(readOnly), "auto");
+  equal(saveWatchTheme(readOnly, "dark"), undefined);
+  equal(watchThemeAt("light", new Date()), "light");
+});
+
 const list = document.getElementById("results");
 for (const result of results) {
   const item = document.createElement("li");
