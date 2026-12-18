@@ -1,0 +1,24 @@
+import os
+from building import DefineGroup
+
+Import('SIFLI_SDK')
+root = os.environ['WRISTNAV_PROJECT_ROOT']
+VariantDir('wristnav', root, duplicate=0)
+sdk = SConscript(os.path.join(SIFLI_SDK, 'SConscript'),
+                 variant_dir='sifli_sdk', duplicate=0)
+
+sources = [
+    'embedded/reference.cpp',
+    'embedded/watch_app.cpp',
+    'navigation/navigation_core.cpp',
+    'native/model.cpp',
+    'native/map_projection.cpp',
+    'native/watch_renderer.cpp',
+]
+app = DefineGroup('WristNavReference',
+                  [os.path.join('wristnav', name) for name in sources] + Glob('fonts/*.c'),
+                  depend=[],
+                  CPPPATH=[os.path.join(root, path) for path in ('navigation', 'native', 'embedded')],
+                  CPPDEFINES=['WRISTNAV_BUFFER_ROWS=' + str(int(os.environ['WRISTNAV_BUFFER_ROWS']))])
+objects = sdk + app
+Return('objects')

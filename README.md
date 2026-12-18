@@ -1,8 +1,14 @@
 # WristNav OS
 
-**V0.0.4 · Phase F3.3 · Embedded Firmware Build Feasibility**
+**V0.0.5 · Phase F3.4 · Embedded Firmware Integration**
 
 Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn từ WristNav trên iPhone lên Redmi Watch 5 Active. Bản V0.0.2.1 mô phỏng màn hình 320 × 385 pixel bằng tuyến, tín hiệu và thao tác thiết bị giả lập.
+
+## F3.4 — Ứng dụng tham chiếu RT-Thread
+
+Ứng dụng cho **551-HDK `eh-lb551_hcpu`** liên kết Navigation Core C++17, Map Projection và Watch Renderer với LVGL **9.4.0** của SiFli SDK **v2.5.2**. Khung 320 × 385 dùng chung với simulator Windows. Ứng dụng chạy kịch bản tổng hợp bằng backend mock và dùng bộ đệm RGB565 40 dòng. [Cách build, số liệu và giới hạn F3.4](docs/EMBEDDED_BUILD.md#f34--ứng-dụng-rt-thread-tham-chiếu-v005).
+
+**GO cho build offline trên kit tham chiếu. NO-GO cho M2351W1.** Chưa có số liệu chạy trên phần cứng. Chi phí **0 đồng**.
 
 ## F3.3 — Build tham chiếu trên ARM
 
@@ -12,7 +18,7 @@ Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn t
 
 ## Chạy native simulator trên Windows
 
-Native simulator dùng LVGL để dựng mặt đồng hồ 320 × 385 và SDL để mở cửa sổ Windows. [Navigation Core C++17](navigation/navigation_core.hpp) xử lý gói và trạng thái dẫn đường. [LVGL Renderer](native/renderer.cpp) nhận snapshot để hiển thị. [Lớp SDL](native/sdl_display.cpp) xử lý cửa sổ, framebuffer và thao tác chuột/cảm ứng. [Model mô phỏng](native/model.cpp) cung cấp dữ liệu tuyến và đồng hồ giả lập.
+Native simulator dùng LVGL để dựng mặt đồng hồ 320 × 385 và SDL để mở cửa sổ Windows. Navigation Core C++17 xử lý dữ liệu dẫn đường. Watch Renderer nhận snapshot và dùng chung với bản ARM. Model mô phỏng cung cấp tuyến và giờ giả lập. [Navigation Core](navigation/navigation_core.hpp) · [Watch Renderer](native/watch_renderer.cpp) · [Lớp SDL](native/sdl_display.cpp) · [Model mô phỏng](native/model.cpp).
 
 | Thành phần | Phiên bản và giấy phép |
 |---|---|
@@ -20,7 +26,7 @@ Native simulator dùng LVGL để dựng mặt đồng hồ 320 × 385 và SDL �
 | SDL | API **SDL2** qua `sdl2-compat 2.32.76` của MSYS2 UCRT64, backend **SDL 3.4.22**. Dùng giấy phép zlib. [SDL](https://www.libsdl.org/license.php) · [SDL2-compat](https://github.com/libsdl-org/sdl2-compat) · [Gói UCRT64](https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-sdl2-compat). |
 | Font | **Noto Sans Regular và Bold**, SIL Open Font License 1.1. Font và giấy phép lấy từ commit cố định, kiểm tra SHA-256 và đặt cạnh executable. [Nguồn font và giấy phép](https://github.com/notofonts/noto-fonts/blob/c971829a87e7920f960e7277c3dafd9bedd3c601/LICENSE). |
 
-SiFli SDK v2.5.2 ghi nhận hỗ trợ ví dụ LVGL v9 và có ghi chú sửa bản build SDL. Ví dụ chính thức có target mô phỏng PC và liệt kê kit LCD được hỗ trợ. Đây là cơ sở để ưu tiên API v9 và tách renderer khỏi backend. F3.2 dùng upstream LVGL 9.6.1 trên Windows. Khả năng tích hợp với nhánh LVGL của SDK, RT-Thread và board M2351W1 vẫn cần kiểm chứng riêng. [SiFli SDK v2.5.2](https://github.com/OpenSiFli/SiFli-SDK/releases/tag/v2.5.2) · [Ví dụ LVGL v9 của SiFli](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/example/multimedia/lvgl/lvgl_v9_examples/README.html#pc-simulator).
+F3.2 dùng upstream LVGL 9.6.1 trên Windows. F3.4 đã liên kết Watch Renderer với nhánh LVGL 9.4.0 của SDK trên target RT-Thread tham chiếu. BSP và khả năng chạy trên M2351W1 vẫn cần kiểm chứng riêng. [SiFli SDK v2.5.2](https://github.com/OpenSiFli/SiFli-SDK/releases/tag/v2.5.2).
 
 Trong cửa sổ **MSYS2 UCRT64** đã cài ở F3.1, gói API SDL2 được cài từ kho chính thức bằng:
 
