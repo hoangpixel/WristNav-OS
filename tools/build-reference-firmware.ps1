@@ -2,13 +2,17 @@ param(
     [Parameter(Mandatory = $true)][string]$RegularFont,
     [Parameter(Mandatory = $true)][string]$BoldFont,
     [Parameter(Mandatory = $true)][string]$FontConverter,
+    [ValidateSet('eh-lb523_hcpu', 'eh-lb523_dual_hcpu', 'eh-lb551_hcpu')]
+    [string]$Board = 'eh-lb523_hcpu',
     [ValidateRange(8, 385)][int]$BufferRows = 40,
     [ValidateRange(1, 64)][int]$Jobs = 8
 )
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$project = Join-Path $root "build\f34-rows-$BufferRows"
+# Retain the previous reference project's output path.
+$buildName = if ($Board -eq 'eh-lb551_hcpu') { "f34-rows-$BufferRows" } else { "f41-$Board-rows-$BufferRows" }
+$project = Join-Path (Join-Path $root 'build') $buildName
 $fonts = Join-Path $project 'fonts'
 $null = New-Item -ItemType Directory -Force -Path $fonts
 if (-not $env:SIFLI_SDK -or (arm-none-eabi-g++ --version | Select-Object -First 1) -notmatch '14\.2\.1') {
@@ -51,8 +55,8 @@ try {
     $env:WRISTNAV_BUFFER_ROWS = $BufferRows.ToString()
     Push-Location $project
     try {
-        scons --board=eh-lb551_hcpu "-j$Jobs"
-        if ($LASTEXITCODE) { throw 'WristNav reference build failed.' }
+        scons "--board=$Board" "-j$Jobs"
+        if ($LASTEXITCODE) { throw "WristNav reference build failed for $Board." }
     } finally {
         Pop-Location
     }

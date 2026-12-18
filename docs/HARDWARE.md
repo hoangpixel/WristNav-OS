@@ -1,6 +1,6 @@
 # Phần cứng
 
-**Kết luận hiện hành ở [F4.0](#f40--nhận-dạng-lại-phần-cứng).** Hồ sơ F1 bên dưới giữ bối cảnh lịch sử của giả thuyết SF32LB551.
+Xem [đối chiếu phần cứng F4.0](#f40--nhận-dạng-lại-phần-cứng) và [xác minh thiết bị F4.1](#f41--xác-minh-nhãn-thiết-bị-và-port-tham-chiếu). Hồ sơ F1 bên dưới giữ bối cảnh lịch sử của giả thuyết SF32LB551.
 
 ## Hồ sơ F1
 
@@ -47,3 +47,9 @@ Nguồn kỹ thuật đóng gói và bộ nhớ. [SiFli 52x lithium](https://wik
 1. Trên đồng hồ đang hoạt động, mở **Cài đặt → Giới thiệu đồng hồ**. Ghi tên sản phẩm, model, phiên bản firmware và phiên bản phần cứng nếu hiện. Chỉ gõ lại các trường này hoặc gửi ảnh đã che serial, MAC, QR.
 2. Nếu đồng hồ đã ghép với iPhone, đối chiếu trong **Mi Fitness → Thiết bị → Giới thiệu thiết bị**. Ghi vùng bán và SKU từ hộp, hóa đơn hoặc nhãn ngoài. Chỉ ghi `n65agl` nếu có thông tin đối chiếu trực tiếp; vùng bán hoặc cài đặt ứng dụng riêng lẻ chưa xác định nhánh firmware.
 3. Chụp hoặc chép nhãn model ngoài vỏ và mã chứng nhận nếu có. Các bước trên xác minh danh tính bán lẻ. Nếu menu và nhãn không hiện revision/BOM, hỏi Xiaomi về mã board theo SKU hoặc yêu cầu họ xác nhận khả năng phục hồi stock khi không boot. Chưa thực hiện bước cập nhật, reset, ghép lại hoặc kiểm tra bằng công cụ nạp trong F4.0. [Vị trí mục Giới thiệu theo Xiaomi](https://www.mi.com/global/support/faq/details/KA-491144/) · [Hỗ trợ Xiaomi Việt Nam](https://www.mi.com/vn/support/warranty/).
+
+## F4.1 — Xác minh nhãn thiết bị và port tham chiếu
+
+**Bằng chứng nhận dạng trực tiếp do người dùng cung cấp ngày 18/12/2026.** Người dùng đọc trên chiếc **Redmi Watch 5 Active**, model **M2351W1**, **Xiaomi HyperOS V2.2.111**, đầu vào **5 V DC, tối đa 1 A**. Đây là thông số đầu vào công bố trên thiết bị, chưa có phép đo dòng sạc hoặc nhận dạng IC sạc. Hồ sơ chỉ lưu bốn trường nhận dạng này. Revision PCB, package SoC và mã vùng firmware vẫn chưa xác minh.
+
+Ở cấp BSP, SiFli SDK v2.5.2 đã build được `eh-lb523_hcpu` (một miền NOR MPI2 trong ptab v3, PSRAM 4 MiB) và `eh-lb523_dual_hcpu` (hai NOR 16 MiB theo tài liệu kit, PSRAM 4 MiB). Hai kit đều có vùng HCPU 3 MiB. Mức địa chỉ và dung lượng là cấu hình của kit. Chưa có bằng chứng ánh xạ các phân vùng hoặc xác định package trên chiếc M2351W1. [So sánh BSP và số đo F4.1](EMBEDDED_BUILD.md#f41--port-tham-chiếu-sf32lb523-v006).
