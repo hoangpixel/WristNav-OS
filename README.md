@@ -1,16 +1,54 @@
 # WristNav OS
 
-**V0.0.5 · Phase F3.4 · Embedded Firmware Integration**
+[![WristNav CI](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml)
+**Bản tham chiếu V0.0.6** · [WristNav iOS](https://github.com/hoangpixel/WristNav) · [Lộ trình](docs/ROADMAP.md) · [Kiểm thử CI](docs/CI_SETUP.md)
 
-Dự án nghiên cứu độc lập với mục tiêu hiển thị chỉ dẫn từ WristNav trên iPhone lên Redmi Watch 5 Active. Bản V0.0.2.1 mô phỏng màn hình 320 × 385 pixel bằng tuyến, tín hiệu và thao tác thiết bị giả lập.
+WristNav OS nghiên cứu cách hiển thị hướng rẽ, khoảng cách, tên đường, ETA và sơ đồ tuyến từ iPhone trên Redmi Watch 5 Active. Bạn có thể thử giao diện 320 × 385 bằng dữ liệu mô phỏng ngay trên máy tính. Mục tiêu trên đồng hồ là giữ nguyên HyperOS, ứng dụng gốc và kết nối Mi Fitness.
 
-## F3.4 — Ứng dụng tham chiếu RT-Thread
+**Chưa hỗ trợ cài đặt trên đồng hồ thật.** Badge lấy trạng thái workflow trên `main`, có thể chưa có dữ liệu trước lần chạy đầu tiên. CI kiểm tra phần mềm trên máy tính. Khả năng chạy trên đồng hồ và phục hồi an toàn cần bằng chứng riêng.
+
+## Bắt đầu trên máy tính
+
+1. Mở [simulator/index.html](simulator/index.html) trong Edge hoặc Chrome sau khi tải mã nguồn. Không cần máy chủ hoặc kết nối thiết bị.
+2. Chọn kịch bản dẫn đường, đổi chế độ Sáng/Tối/Tự động hoặc thử mất GPS và mất kết nối.
+3. Mở [tests/simulator.html](tests/simulator.html) để xem từng kết quả kiểm thử.
+
+Để build lõi từ thư mục gốc, dùng trình biên dịch C++17, CMake 3.16+, Ninja và Node.js 24.20.0 cho bài đối chiếu JavaScript. Windows có [hướng dẫn MSYS2 UCRT64](#kiểm-thử-cục-bộ).
+
+```sh
+cmake -S . -B build/ci0 -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWRISTNAV_BUILD_NATIVE_SIM=OFF
+cmake --build build/ci0 --parallel 2
+cmake -E chdir build/ci0 ctest --output-on-failure
+```
+
+Kiểm tra rằng CTest liệt kê cả `navigation_cpp` và `navigation_js_reference`. Khi thiếu Node, CMake cục bộ bỏ qua bài JavaScript. Workflow CI0 yêu cầu cả hai.
+
+## Kiến trúc và phạm vi hỗ trợ
+
+| Thành phần | Vai trò và mức kiểm chứng |
+|---|---|
+| [Navigation Core V0.0.3](navigation/navigation_core.hpp) | C++17 xử lý gói dẫn đường, trạng thái kết nối, hạn dùng và snapshot. C++ và JS đọc chung [kịch bản kiểm thử](tests/navigation/cases.tsv). |
+| [Web V0.0.2.1](simulator/) | Mock Transport cấp gói tổng hợp cho state JavaScript và renderer trình duyệt. Chạy độc lập với C++. |
+| [Native V0.0.3.2](native/) | Core C++ → Map Projection và Watch Renderer LVGL → SDL trên Windows. Có Standard và Map Focus. |
+| [RT-Thread tham chiếu](docs/EMBEDDED_BUILD.md) | Dùng lại Core và renderer với backend mô phỏng ngoại vi. Tách biệt với bản build CI. |
+| [Hello WristNav V0.0.1](docs/HELLO_WRISTNAV_VELA.md) | Ứng dụng thử nghiệm riêng trên Xiaomi Vela simulator. |
+
+| Nền tảng | Trạng thái | Giới hạn |
+|---|---|---|
+| Máy tính | Có thể thử offline | Chỉ dùng dữ liệu giả lập |
+| SiFli 551-HDK | Đã liên kết V0.0.5 | Chưa kiểm thử trên board |
+| SF32LB523, `eh-lb523_hcpu` và `eh-lb523_dual_hcpu` | Đã liên kết V0.0.6 | BSP tham chiếu, chưa chạy trên phần cứng |
+| Redmi Watch 5 Active M2351W1, HyperOS V2.2.111 | **NO-GO** | Chưa xác minh kênh nhận dữ liệu iPhone, cài đặt hoặc phục hồi phần mềm an toàn. [Nghiên cứu W0.4 đang chờ duyệt](https://github.com/hoangpixel/WristNav-OS/pull/19). |
+
+## Hồ sơ build tham chiếu
+
+### F3.4 — Ứng dụng tham chiếu RT-Thread
 
 Ứng dụng cho **551-HDK `eh-lb551_hcpu`** liên kết Navigation Core C++17, Map Projection và Watch Renderer với LVGL **9.4.0** của SiFli SDK **v2.5.2**. Khung 320 × 385 dùng chung với simulator Windows. Ứng dụng chạy kịch bản tổng hợp bằng backend mock và dùng bộ đệm RGB565 40 dòng. [Cách build, số liệu và giới hạn F3.4](docs/EMBEDDED_BUILD.md#f34--ứng-dụng-rt-thread-tham-chiếu-v005).
 
 **GO cho build offline trên kit tham chiếu. NO-GO cho M2351W1.** Chưa có số liệu chạy trên phần cứng. Chi phí **0 đồng**.
 
-## F3.3 — Build tham chiếu trên ARM
+### F3.3 — Build tham chiếu trên ARM
 
 Đã build ví dụ RT-Thread Hello World của SiFli SDK **v2.5.2** cho **551-HDK `eh-lb551_hcpu`** với GCC/G++ ARM **14.2.1**. Đã cross-compile Navigation Core C++17 và Map Projection thành object ARM. Lõi có **676 B** mã theo GNU size. `NavigationCore` và `Snapshot` đo được **192 B** và **164 B** trên ARM. Báo cáo ghi cách tái lập, ROM/RAM/stack của ví dụ, và giới hạn khi liên kết renderer. [Báo cáo build F3.3](docs/EMBEDDED_BUILD.md).
 
@@ -138,13 +176,10 @@ try {
 
 **Kết quả F3.1 trên Windows x64:** Build Debug và Release đều dùng `-std=c++17` và đạt 2/2 bài CTest mỗi cấu hình. C++ và JavaScript cùng đạt 36 phép kiểm tra qua 3 kịch bản chung. C++ đạt thêm 23 phép kiểm tra fixture riêng và các bài kiểm tra UTF-8, quyền sở hữu snapshot, dữ liệu không hợp lệ và biên đồng hồ. Cả hai cấu hình đo được `sizeof(NavigationCore) = 192` byte và `sizeof(Snapshot) = 164` byte, trong ngân sách 256 và 192 byte tương ứng. Edge trước đó đạt 14/14 bài simulator F2.1. Các kích thước là kết quả của toolchain Windows x64. Chi phí F3.1 **0 đồng**.
 
-## Thiết bị đích và quyết định hiện tại
-
-- Redmi Watch 5 Active M2351W1, firmware 2.2.111. Vùng n65agl Global dự kiến, chưa xác minh trên máy người dùng.
-- Windows và VS Code là môi trường phát triển. iPhone là thiết bị sử dụng chính. Chức năng sức khỏe nằm ngoài yêu cầu.
-- F2.1 **GO kiểm thử giao diện offline**, chi phí **0 đồng**. Nạp firmware, thử khởi động và phục hồi trên đồng hồ thật vẫn **NO-GO** theo cổng F1. Kết quả simulator có giá trị ở mức mô phỏng. Bluetooth và khả năng chạy firmware trên thiết bị thật cần bằng chứng riêng. [Cổng F1](docs/FEASIBILITY.md) · [Kế hoạch phục hồi](docs/RECOVERY_PLAN.md).
-
 ## Tài liệu
+
+- [Phạm vi CI và cách kiểm tra cục bộ](docs/CI_SETUP.md)
+- [Điều kiện triển khai](docs/FEASIBILITY.md) · [Phục hồi](docs/RECOVERY_PLAN.md)
 
 - [Lộ trình và nghiệm thu](docs/ROADMAP.md)
 - [Phần cứng](docs/HARDWARE.md)
