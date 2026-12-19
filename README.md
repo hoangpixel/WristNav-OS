@@ -122,4 +122,8 @@ python -I -B watchface/test_widgets.py
 - [Mi Create](https://github.com/ooflet/Mi-Create), [EasyFace](https://github.com/m0tral/EasyFace), [Two Skies](https://github.com/xag/watch-faces), [Tech HUD VI](https://github.com/khahdihdz/redmi-watch-5-active-tech-hud-vi) and [NothingRus V2](https://github.com/drhack999/redmi-watch-5-active-ai) provided reference material for [widget research](docs/DYNAMIC_WIDGET_RESEARCH.md). The third-party compiler and sample packages are excluded from this repository.
 - Desktop builds use [LVGL](https://github.com/lvgl/lvgl) (MIT), [SDL](https://github.com/libsdl-org/SDL) (zlib) and [Noto Sans](https://github.com/notofonts/noto-fonts) (SIL Open Font License 1.1). The reference port targets [OpenSiFli](https://github.com/OpenSiFli/SiFli-SDK) and [RT-Thread](https://github.com/RT-Thread/rt-thread).
 
-This independent research project has no repository-wide license file. Upstream projects retain their own license terms.
+Original WristNav OS code and documentation are licensed under the [MIT License](LICENSE). This grant covers only material for which the project has the rights to grant that license; third-party material retains its original terms.
+
+- Noto Sans font assets (including generated font data) remain subject to SIL OFL 1.1. Preserve their copyright and license notices when redistributing them. LVGL, SDL, the SiFli SDK, RT-Thread and Vela tooling/templates remain subject to their respective upstream terms.
+- ProbeWatch is AGPL-3.0-or-later and Mi Create's editor is GPLv3; referring to their research or running an independent comparison does not relicense their code. The proprietary Gen2 compiler, Xiaomi firmware, and third-party watchface samples are not licensed by this project or included for distribution.
+- The MIT license does not grant rights to third-party names, trademarks, firmware, or tools. The device deployment and recovery restrictions documented above remain unchanged.
