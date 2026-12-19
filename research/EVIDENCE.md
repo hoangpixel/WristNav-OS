@@ -1,5 +1,19 @@
 # Danh mục bằng chứng
 
+## CI3 — Kiểm thử sau hợp nhất
+
+Ngày 19/12/2026, [CI trên main sau #16](https://github.com/hoangpixel/WristNav-OS/actions/runs/50503309377) xác nhận W0.1 RGB565 320 × 385, 246.872 byte. Sau [#17](https://github.com/hoangpixel/WristNav-OS/pull/17), 17/17 bài widget đạt riêng trên Edge tại 09d1144. Đây là kết quả trên máy tính. Quyết định W0.4 đối với thiết bị thật vẫn là NO-GO.
+
+## W0.4 — Compiler Gen2 và ảnh Tech HUD VI
+
+19/12/2026 · M2351W1 Global V2.2.111 · [Báo cáo và nháp chưa gửi](../docs/GEN2_COMPILER_VALIDATION.md)
+
+| Nguồn | Mức bằng chứng và giới hạn |
+|---|---|
+| [EasyFace v4.22](https://github.com/m0tral/EasyFace/releases/tag/v4.22) và [Mi Create 586a917](https://github.com/ooflet/Mi-Create/commit/586a917dec69626447254adc965daabb97fb30dc) | SHA-256 trùng bản Tech HUD VI, tài nguyên PE ghi 4.22.0.0. Chưa xác minh quyền chạy độc lập, chưa thực thi. |
+| [Tech HUD VI v1.1.5](https://github.com/khahdihdz/redmi-watch-5-active-tech-hud-vi/releases/tag/v1.1.5) | Kiểm tra 54 PNG. Tập màu trong BIN khớp nền 64/64 và preview 82/82. Chưa xác minh pixel giải nén hoặc runtime. |
+| [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484706/) và [Mi Create #140](https://github.com/ooflet/Mi-Create/issues/140) | Quản lý mặt khi máy còn đáp ứng. Có báo cáo reboot, chưa có đường phục hồi bootloop bảo toàn ghép nối. NO-GO thiết bị. |
+
 ## W0.3 — Hai cặp dự án và gói 3651
 
 19/12/2026 · M2351W1 Global V2.2.111 · [Báo cáo và giới hạn](../docs/DYNAMIC_WATCHFACE_PACKAGE.md) · [Bộ kiểm tra](../watchface/check_pairs.py)
