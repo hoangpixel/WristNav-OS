@@ -1,5 +1,7 @@
 # Lộ trình
 
+Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS gốc. Baseline firmware V0.0.6 (`556ffb8`) được bảo lưu. Phát triển firmware thay thế và thử phần cứng theo nhánh F tạm dừng.
+
 | Phase | Đầu ra | Trạng thái |
 |---|---|---|
 | F0 | Hồ sơ tài liệu, ma trận bằng chứng, GO/NO-GO và chi phí | Hoàn tất ngày 18/12/2026. Commit F0 trên `main` của kho Private. Chi phí 0 đồng. |
@@ -15,6 +17,8 @@
 | F4.1 | V0.0.6 port tham chiếu SF32LB523 và xác minh nhận dạng thiết bị | Hello World và WristNav đã build/link cho `eh-lb523_hcpu` và `eh-lb523_dual_hcpu`. CTest 4/4, web 14/14. Chọn target 523 đơn làm mặc định. Người dùng xác nhận M2351W1, HyperOS V2.2.111 và đầu vào 5 V DC tối đa 1 A. Chi phí 0 đồng. [Kết quả port](EMBEDDED_BUILD.md#f41--port-tham-chiếu-sf32lb523-v006). |
 | F4 thử phần cứng | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng PCB, đường nạp được hỗ trợ, xác thực và đường cứu hộ stock, sau đó trình duyệt riêng. |
 | F4.2 | Đối chiếu chứng nhận, custom boot và metadata recovery | Baseline V0.0.6 ở `556ffb8` đã merge qua PR #7 sau kiểm thử. Chi phí 0 đồng. NO-GO triển khai M2351W1. Chờ duyệt bản nháp liên hệ hãng. [Báo cáo F4.2](DEPLOYMENT_INVESTIGATION.md). |
+| M0 | Khả năng triển khai app riêng trên stock HyperOS M2351W1 / V2.2.111 | Hoàn tất nghiên cứu. GO cho Hello WristNav trong simulator Vela sau khi duyệt. NO-GO cho cài app hoặc truyền dữ liệu trên máy đích. Chi phí 0 đồng. [Báo cáo M0](STOCK_MINI_APP_FEASIBILITY.md). |
+| M1 đề xuất | Hello WristNav trong simulator Vela chính thức và đối chiếu hỗ trợ với Xiaomi | Chờ duyệt. Mẫu có một màn hình và một thao tác với dữ liệu cục bộ. Bài thử retail phụ thuộc xác nhận model, firmware, cài/gỡ và quyền companion. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |
