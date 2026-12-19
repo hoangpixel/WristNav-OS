@@ -27,6 +27,7 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | M2.4 | Đối chiếu phản hồi 20/4 | Đóng băng đến khi có bằng chứng mới từ ProbeWatch. |
 | P0 | Đánh giá bổ sung WristNav vào HyperOS gốc | GO duy trì stock. NO-GO cài RPK hoặc triển khai firmware sửa đổi hay thay thế. Chờ bằng chứng về runtime, đường triển khai được hỗ trợ và phục hồi. Chi phí 0 đồng. [Ma trận P0](MODIFIED_STOCK_HYPEROS_FEASIBILITY.md). |
 | W0 | Mặt dẫn đường động trên HyperOS gốc | GO đối chiếu bố cục tĩnh offline. NO-GO cho PoC mặt động và thử trên máy. Thiếu API dữ liệu iPhone tới mặt, xử lý hết hạn cục bộ và phục hồi an toàn nếu mặt lỗi. Chi phí 0 đồng. [Ma trận W0](DYNAMIC_WATCHFACE_FEASIBILITY.md). |
+| W0.1 | Tái lập mặt ảnh tĩnh ProbeWatch bằng đồ họa WristNav | GO offline. Bản DEMO 320 × 385 khớp 246.872 byte với bộ tạo ProbeWatch trên cùng hình. Giờ, pin và chỉ dẫn cố định. NO-GO cài đặt. Chi phí 0 đồng. [Công cụ và kết quả](WATCHFACE_REPRODUCTION.md). |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |

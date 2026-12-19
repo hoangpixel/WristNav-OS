@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>WristNav · Mặt đồng hồ DEMO</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; background:#091116; color:#f3f9fc; font:16px/1.55 "Segoe UI", sans-serif }
+  main { min-height:100vh; display:flex; gap:clamp(30px,7vw,100px); padding:44px 16px;
+         align-items:center; justify-content:center; flex-wrap:wrap }
+  section { width:min(380px, 100%) }
+  canvas { display:block; max-width:100%; height:auto; background:#050a0f;
+           box-shadow:0 0 0 1px #455660,0 18px 56px #0008 }
+  small { font-weight:700; color:#57f5c5; letter-spacing:.14em }
+  h1 { margin:6px 0 10px; font-size:36px; line-height:1.16; letter-spacing:-.04em }
+  p { color:#b9c7cf; margin:16px 0 }
+  strong { color:#ffd27a }
+  button { cursor:pointer; font:inherit; font-weight:600; border:1px solid #38515a;
+           border-radius:12px; padding:11px 18px; background:#122329; color:inherit; margin:0 6px 8px 0 }
+  button:first-child { background:#57f5c5; border-color:transparent; color:#051f1b }
+  button:hover { filter:brightness(1.1) }
+  output { display:block; color:#99b1bd; font:13px/1.5 Consolas,monospace }
+</style>
+<main>
+  <canvas width="320" height="385" aria-label="DEMO tĩnh, 08:42, pin 82%, rẽ phải sau 250 mét tại Nguyễn Huệ"></canvas>
+  <section>
+    <small>WRISTNAV &nbsp; / &nbsp; W0.1</small>
+    <h1>Mặt đồng hồ DEMO</h1>
+    <p>Bản vẽ tĩnh 320 × 385 px. Giờ, pin và tuyến đường đều là dữ liệu minh họa.</p>
+    <p><strong>Chỉ dùng trên máy tính.</strong> Chưa kiểm chứng trên đồng hồ. Không cài đặt hoặc dùng để dẫn đường.</p>
+    <div><button disabled id="png">Lưu ảnh PNG</button><button disabled id="bin">Xuất gói offline</button></div>
+    <output>Đang dựng ảnh…</output>
+  </section>
+</main>
+<script src="face.js"></script>
+</html>

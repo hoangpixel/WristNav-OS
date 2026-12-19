@@ -1,5 +1,15 @@
 # Danh mục bằng chứng
 
+## W0.1 — Tái lập mặt ảnh phẳng ProbeWatch
+
+Đối chiếu 19/12/2026 trên Windows, [baseline W0](https://github.com/hoangpixel/WristNav-OS/pull/15). [Báo cáo W0.1](../docs/WATCHFACE_REPRODUCTION.md) và [PNG giải mã 320 × 385](../watchface/wristnav-demo.png).
+
+| Mức bằng chứng | Phạm vi |
+|---|---|
+| Mã upstream | [cperales/ProbeWatch e0f9ef2](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/src/watchface_bin.py), AGPL-3.0-or-later. Dùng module gốc riêng để kiểm tra và đóng gói đối chứng. Không phân phối lại mã hay hình mẫu. |
+| Kiểm tra offline | Gói DEMO đơn ảnh RGB565 khớp từng byte với bộ tạo upstream trên cùng ảnh nguồn. 123.200 điểm ảnh khớp sau lượng tử hóa. SHA-256 gói `5c774c82b14669487f08dff2792d623bbf9d69e7632af18a62a4671b0ad4102e`. |
+| Máy thật upstream | [Ngày 29/11/2026](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/watchface-installers.md#L51-L68), ProbeWatch báo cài hai mặt trên 2.2.111. Chưa xác nhận mặt WristNav trên máy thật, widget tự cập nhật hoặc phục hồi khi mặt lỗi. NO-GO cài đặt. |
+
 ## W0 — Mặt đồng hồ dẫn đường trên stock HyperOS
 
 Đối chiếu 19/12/2026, M2351W1 / V2.2.111, mẫu OTA Global n65agl. [Báo cáo W0](../docs/DYNAMIC_WATCHFACE_FEASIBILITY.md) dựa trên [P0 tại 6fccc43](https://github.com/hoangpixel/WristNav-OS/pull/14).
