@@ -1,5 +1,16 @@
 # Danh mục bằng chứng
 
+## P0 — Khả năng bổ sung WristNav vào HyperOS gốc
+
+Đối chiếu 19/12/2026, M2351W1 / Global n65agl V2.2.111. [Báo cáo và ma trận P0](../docs/MODIFIED_STOCK_HYPEROS_FEASIBILITY.md) dựa trên M2.3 tại `ea180cc`.
+
+| Phạm vi | Bằng chứng và giới hạn |
+|---|---|
+| Mẫu OTA, kiểm tra offline | SHA-256 toàn gói và hai ảnh khớp M2.3. Hai ảnh và header chiếm đủ 3.452.039 byte. Chưa có manifest sao lưu toàn thiết bị. |
+| API ứng dụng | Không thấy chín tên API ASCII từ [openvela 58af216](https://github.com/open-vela/frameworks_runtimes_quickapp/blob/58af216ec93b13f572aacb3e41b8e39a130056bf/include/quickapp.h) trong hai ảnh. Ba chuỗi đối chứng khớp M2.1. Chưa kết luận có hay thiếu runtime tương thích. |
+| Xác thực và phục hồi | [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484667/) mô tả cập nhật stock. [ProbeWatch](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/firmware-symbols.md#L107-L113) suy luận vị trí xác thực khi cập nhật. [SiFli](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/middleware/security.html) mô tả secure boot ở cấp nền tảng. Chưa xác nhận cấu hình retail, boot image đã sửa hoặc cứu máy giữ nguyên dữ liệu. |
+| Quyết định | Giữ stock và chờ thông tin hỗ trợ đúng model từ Xiaomi. Chỉ xem xét triển khai và phục hồi qua phần mềm. Loại mọi can thiệp phần cứng theo [quy tắc toàn dự án](../AGENTS.md). NO-GO cho thử cài ứng dụng hoặc thay đổi firmware. M2.4 tiếp tục đóng băng. |
+
 ## M2.3 — Đăng ký handler RPK trên M2351W1
 
 Đối chiếu ngày 19/12/2026 trên OTA Global n65agl V2.2.111. [M2.2](../docs/RPK_INSTALL_HANDLER_RESEARCH.md) và [M2.3](../docs/RPK_RUNTIME_REGISTRATION_RESEARCH.md) cho cùng SHA-256 của vùng khởi tạo và bảng 24 mục bằng hai cách tiếp cận. Mô hình Thumb tái lập slot 20 ban đầu trả 0. Đường ghi callback tại `0x6039cbb8` nằm ngoài bảng. Chưa xác minh giá trị slot khi nhận lệnh.
