@@ -1,5 +1,16 @@
 # Danh mục bằng chứng
 
+## W0 — Mặt đồng hồ dẫn đường trên stock HyperOS
+
+Đối chiếu 19/12/2026, M2351W1 / V2.2.111, mẫu OTA Global n65agl. [Báo cáo W0](../docs/DYNAMIC_WATCHFACE_FEASIBILITY.md) dựa trên [P0 tại 6fccc43](https://github.com/hoangpixel/WristNav-OS/pull/14).
+
+| Mức bằng chứng | Kết quả và giới hạn |
+|---|---|
+| Xiaomi, cấp sản phẩm | [Một số mặt hiển thị nhịp tim trực tiếp](https://www.mi.com/global/support/faq/details/KA-491274/). [Thẻ widget khi vuốt](https://www.mi.com/ph/support/faq/details/KA-484725/) là bề mặt riêng. [Chọn mặt gốc](https://www.mi.com/global/support/faq/details/KA-484708/) và [xóa mặt tải thêm](https://www.mi.com/global/support/faq/details/KA-484706/) cần máy còn đáp ứng. |
+| Máy thật upstream | [ProbeWatch e0f9ef2](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/watchface-installers.md#L51-L68) báo cài mặt có sẵn và mặt tự tạo trên 2.2.111. Số màn widget và số thành phần [trong bảng lệnh](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/commands-tested.md#L7-L23) thuộc bản mặc định 2.2.110. |
+| Tĩnh, offline | Sau đối chiếu hash và 545 khối, image1 có một lần khớp đường dẫn `/dynamic_app/qjs_wf/` và một lần khớp `luaApplication`. Chưa chứng minh mặt JS hay Lua chạy được, nhận dữ liệu iPhone và tự ẩn chỉ dẫn cũ. |
+| Quyết định | NO-GO cho PoC động và cài đặt. Mở lại nghiên cứu khi có đặc tả cập nhật dữ liệu và mẫu hoặc môi trường phù hợp. Chưa xác nhận phục hồi phần mềm khi mặt lỗi. |
+
 ## P0 — Khả năng bổ sung WristNav vào HyperOS gốc
 
 Đối chiếu 19/12/2026, M2351W1 / Global n65agl V2.2.111. [Báo cáo và ma trận P0](../docs/MODIFIED_STOCK_HYPEROS_FEASIBILITY.md) dựa trên M2.3 tại `ea180cc`.
