@@ -1,0 +1,10 @@
+<script>
+export default {
+  onCreate() {
+    console.log('Hello WristNav: app created')
+  },
+  onDestroy() {
+    console.log('Hello WristNav: app destroyed')
+  }
+}
+</script>

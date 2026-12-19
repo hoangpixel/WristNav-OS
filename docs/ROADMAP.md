@@ -18,7 +18,7 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | F4 thử phần cứng | Khởi động tối giản và kiểm tra phục hồi trên thiết bị đích | NO-GO. Cần bằng chứng đúng PCB, đường nạp được hỗ trợ, xác thực và đường cứu hộ stock, sau đó trình duyệt riêng. |
 | F4.2 | Đối chiếu chứng nhận, custom boot và metadata recovery | Baseline V0.0.6 ở `556ffb8` đã merge qua PR #7 sau kiểm thử. Chi phí 0 đồng. NO-GO triển khai M2351W1. Chờ duyệt bản nháp liên hệ hãng. [Báo cáo F4.2](DEPLOYMENT_INVESTIGATION.md). |
 | M0 | Khả năng triển khai app riêng trên stock HyperOS M2351W1 / V2.2.111 | Hoàn tất nghiên cứu. GO cho Hello WristNav trong simulator Vela sau khi duyệt. NO-GO cho cài app hoặc truyền dữ liệu trên máy đích. Chi phí 0 đồng. [Báo cáo M0](STOCK_MINI_APP_FEASIBILITY.md). |
-| M1 đề xuất | Hello WristNav trong simulator Vela chính thức và đối chiếu hỗ trợ với Xiaomi | Chờ duyệt. Mẫu có một màn hình và một thao tác với dữ liệu cục bộ. Bài thử retail phụ thuộc xác nhận model, firmware, cài/gỡ và quyền companion. |
+| M1 | Hello WristNav V0.0.1 trong simulator Vela chính thức | GO cho nghiệm thu RPK debug và giao diện emulator 320 × 385. NO-GO cho M2351W1. Chi phí 0 đồng. [Báo cáo M1](HELLO_WRISTNAV_VELA.md). |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |

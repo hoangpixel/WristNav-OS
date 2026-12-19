@@ -1,0 +1,80 @@
+<template>
+  <div class="screen">
+    <text class="brand">Hello WristNav</text>
+    <image class="arrow" src="{{arrow}}" />
+    <text class="distance">{{distance}}</text>
+    <text class="street">{{street}}</text>
+    <input class="sample" type="button" value="Đổi chỉ dẫn mẫu" onclick="nextInstruction" />
+  </div>
+</template>
+
+<script>
+const instructions = [
+  { arrow: '/common/left.png', distance: '120 m', street: 'Nguyễn Huệ' },
+  { arrow: '/common/right.png', distance: '350 m', street: 'Lê Lợi' },
+  { arrow: '/common/straight.png', distance: '800 m', street: 'Điện Biên Phủ' }
+]
+
+export default {
+  private: {
+    sampleIndex: 0,
+    arrow: instructions[0].arrow,
+    distance: instructions[0].distance,
+    street: instructions[0].street
+  },
+
+  nextInstruction() {
+    this.sampleIndex = (this.sampleIndex + 1) % instructions.length
+    const sample = instructions[this.sampleIndex]
+    this.arrow = sample.arrow
+    this.distance = sample.distance
+    this.street = sample.street
+  }
+}
+</script>
+
+<style>
+.screen {
+  width: 320px;
+  height: 100%;
+  background-color: #101c1b;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  color: #b5c9c4;
+  font-size: 18px;
+}
+
+.arrow {
+  width: 108px;
+  height: 108px;
+  margin-top: 10px;
+}
+
+.distance {
+  color: #f4fffb;
+  font-size: 52px;
+  font-weight: bold;
+}
+
+.street {
+  color: #f4fffb;
+  font-size: 25px;
+  text-align: center;
+  width: 284px;
+}
+
+.sample {
+  margin-top: 22px;
+  width: 238px;
+  height: 52px;
+  border-radius: 16px;
+  color: #101c1b;
+  font-size: 20px;
+  font-weight: bold;
+  background-color: #82f5c5;
+}
+</style>

@@ -1,0 +1,22 @@
+{
+  "package": "com.hoangpixel.wristnav.hello",
+  "name": "Hello WristNav",
+  "versionName": "0.0.1",
+  "versionCode": 1,
+  "minPlatformVersion": 1200,
+  "icon": "/common/straight.png",
+  "simulationVersion": "default",
+  "deviceTypeList": ["watch"],
+  "config": {
+    "logLevel": "log",
+    "designWidth": 320
+  },
+  "router": {
+    "entry": "pages/index",
+    "pages": {
+      "pages/index": {
+        "component": "index"
+      }
+    }
+  }
+}
