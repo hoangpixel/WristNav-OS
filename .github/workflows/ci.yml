@@ -1,0 +1,50 @@
+name: WristNav CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    # Retargeting a stacked PR to main is an edit. Ignore title/body edits.
+    if: >-
+      github.event.repository.private == false &&
+      (github.event.action != 'edited' || github.event.changes.base.ref.from != null)
+    concurrency:
+      group: ci0-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.20.0'
+          package-manager-cache: false
+      - name: Check Markdown and local links
+        run: python3 -I tools/check_docs.py
+      - name: Configure and build C++17
+        run: |
+          cmake -S . -B build/ci0 -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWRISTNAV_BUILD_NATIVE_SIM=OFF
+          cmake --build build/ci0 --parallel 2
+      - name: Require both navigation tests and run CTest
+        run: |
+          cd build/ci0
+          ctest --show-only=json-v1 > tests.json
+          node -e 'const names = require("./tests.json").tests.map(t => t.name); for (const n of ["navigation_cpp", "navigation_js_reference"]) if (!names.includes(n)) throw Error("Missing " + n)'
+          ctest --output-on-failure --no-tests=error --timeout 60
+      - name: Check JavaScript and run offline browser tests
+        run: |
+          for file in simulator/*.js tests/simulator.js; do node --check "$file"; done
+          google-chrome --version
+          python3 -I -B tools/check_browser.py
