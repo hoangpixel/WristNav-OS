@@ -1,0 +1,13 @@
+{
+  "name": "hello-wristnav",
+  "version": "0.0.1",
+  "description": "WristNav navigation demo for the Xiaomi Vela Watch simulator",
+  "scripts": {
+    "start": "aiot start --watch",
+    "build": "aiot build"
+  },
+  "devDependencies": {
+    "@aiot-toolkit/jsc": "1.0.3",
+    "aiot-toolkit": "2.0.5"
+  }
+}

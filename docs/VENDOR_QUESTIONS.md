@@ -27,3 +27,18 @@ I am evaluating a navigation UI for the Redmi Watch 5 Active (Xiaomi M2351W1, Hy
 4. Is there a published example or checklist for restoring all required stock regions on a supported SF32LB523 board while preserving calibration and unit-specific provisioning? Can you identify which portions of that process require a Xiaomi-provided manifest or service documentation?
 
 Thank you for any public references or the appropriate support contact.
+
+## Xiaomi Vela — ứng dụng bên thứ ba trên Redmi Watch 5 Active
+
+Bản nháp M1, chưa gửi.
+
+Hello Xiaomi Vela developer support,
+
+We are evaluating a small navigation display app for the retail Redmi Watch 5 Active Global (M2351W1, Xiaomi HyperOS V2.2.111) while retaining stock HyperOS and the existing Mi Fitness pairing.
+
+1. Does this exact retail model and firmware support third-party Xiaomi Vela Quick App RPK packages? If so, which public compatibility matrix or SDK release lists it, and does support vary by market?
+2. Which supported channel allows developers to install, launch, update and uninstall a test app on this model? Please specify account eligibility, app review or signing requirements, the supported Mi Fitness version and phone OS, and whether the existing pairing can be retained.
+3. If the firmware exposes a Dynamic App runtime, is this a separately supported developer platform? Is there an official SDK, package specification, or application lifecycle documentation for this model?
+4. Is there a supported companion API for delivering small navigation updates from iOS? If the API is currently limited to Android or specific partner programs, which SDK and permissions apply?
+
+Thank you for any official documentation or an appropriate support contact.
