@@ -1,12 +1,20 @@
-# CI0 — Kiểm thử WristNav OS trên máy tính
+# CI2 — Kiểm thử tự động WristNav OS
 
-**Chỉ chạy thủ công, chưa chạy trên GitHub.** Ngày 19/12/2026, kho hoangpixel/WristNav-OS là Public, nhánh mặc định là main. [Workflow](../.github/workflows/ci.yml) chỉ khai báo `workflow_dispatch`. Tạo nhánh, push và mở PR không kích hoạt CI0.
+[WristNav CI](../.github/workflows/ci.yml) kiểm tra mã nguồn trên máy tính. [CI1 đạt trên main](https://github.com/hoangpixel/WristNav-OS/actions/runs/50501497317) tại 3499f46. Lượt chạy đó là thử nghiệm thủ công. Trạng thái hiện tại có trên [trang Actions](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml).
+
+| Sự kiện | Khi nào kiểm thử |
+|---|---|
+| `push` | Chỉ nhánh main, bao gồm commit merge. Push lên nhánh tính năng hoặc tag không kích hoạt sự kiện này trong CI. |
+| `pull_request` | Đích main, kể cả Draft. Chạy khi mở, mở lại, cập nhật commit hoặc đổi nhánh đích sang main. Chỉnh riêng tiêu đề hoặc mô tả có thể tạo lượt edited với job SKIP. |
+| `workflow_dispatch` | Giữ lựa chọn thủ công trong Actions → WristNav CI → Run workflow. Không dùng thay bằng chứng chạy tự động. |
+
+[GitHub kiểm tra PR trên bản hợp nhất tạm](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request). Khi PR xung đột, cần giải quyết xung đột trước. Kiểm tra sự kiện, nhánh đích, SHA và log job host của phiên bản mới nhất. Không coi job bị bỏ qua hoặc hủy là kết quả đạt. Workflow không tự merge hoặc thiết lập bảo vệ nhánh.
 
 ## Phạm vi và chi phí
 
-Một job chạy trên runner GitHub tiêu chuẩn `ubuntu-24.04`, tối đa 10 phút. Theo [chính sách tính phí GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), runner tiêu chuẩn miễn phí cho kho công khai. **Dự kiến 0 đồng** khi giữ các điều kiện này. Job kiểm tra kho công khai, không dùng larger runner, không lưu artifact hoặc cache gói. Xác minh lại trạng thái kho và biểu phí trước khi duyệt chạy.
+Một job chạy trên runner GitHub tiêu chuẩn `ubuntu-24.04`, tối đa 10 phút. Theo [chính sách tính phí GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), runner tiêu chuẩn miễn phí cho kho công khai. **Dự kiến 0 đồng** khi giữ các điều kiện này. Job kiểm tra kho công khai, không dùng larger runner, không lưu artifact hoặc cache gói. Xác minh lại trạng thái kho và biểu phí khi thay đổi cấu hình.
 
-- Quyền token chỉ đọc nội dung, không lưu thông tin xác thực Git. Không yêu cầu secret của dự án. Một nhóm concurrency cho mỗi ref, lượt mới hủy lượt cũ cùng ref.
+- Quyền token chỉ đọc nội dung, không lưu thông tin xác thực Git. Không yêu cầu secret của dự án. Ở cấp job, một nhóm concurrency cho mỗi ref, lượt mới hủy lượt cũ cùng ref.
 - Khóa [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) và [setup-node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) bằng SHA đầy đủ. Node.js 24.20.0 cố định. Không cài thư viện npm hoặc pip. GitHub có thể tải action và Node trong bước chuẩn bị.
 - GCC, CMake, Ninja, Python và Chrome theo [ảnh Ubuntu 24.04](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) do GitHub cập nhật. Khi tái hiện lỗi cần ghi lại phiên bản ảnh runner. Đây không phải môi trường build tái lập từng byte.
 - Không chạy Gen2, build SDK, native LVGL, firmware, IPA hoặc APK. Không kết nối thiết bị, tải mẫu cộng đồng, dùng khóa hay sửa dự án iOS.
@@ -42,12 +50,22 @@ python -I tools/check_docs.py
 python -I -B tools/check_browser.py
 ```
 
-## Nhánh, kết quả và phê duyệt
+## Kế hoạch CI3 — Chờ nghiệm thu CI2
 
-CI0 xuất phát từ main tại 89494cb. Tại lúc khảo sát, các Draft PR nghiên cứu tạo thành chuỗi từ [#12](https://github.com/hoangpixel/WristNav-OS/pull/12) đến [#19](https://github.com/hoangpixel/WristNav-OS/pull/19). #12 hướng vào main, mỗi PR tiếp theo hướng vào nhánh của PR ngay trước. W0.4 dừng ở cad0606. CI0 độc lập với chuỗi này, không nhập các tệp nghiên cứu.
+Không đổi đích, đóng, xóa nhánh hoặc hợp nhất các PR dưới đây trong CI2. Khi được duyệt, kiểm tra lại head và base trước từng lượt. Ghi nhận tại thời điểm lập kế hoạch ngày 19/12/2026.
 
-Kiểm tra cục bộ Windows x64 đạt CTest 2/2 và Edge 14/14. Nhánh CI0 chưa có watchface. Kiểm tra riêng ba tệp W0.1 từ cad0606 trong thư mục tạm đạt 246.872 byte ở 320 × 385. Các kết quả này chưa xác minh Ubuntu, GitHub Actions, khả năng cài đặt hoặc chạy trên M2351W1.
+| Thứ tự | Head dự kiến | Đích hiện tại | Điểm kiểm tra |
+|---|---|---|---|
+| #12 M2.2 | 51457a8 | main | PR đã mở trước CI2. Nếu thiếu lượt tự động, mở lại PR theo phê duyệt hoặc cập nhật nhánh bằng merge main để chạy trên cây mới. |
+| #13 M2.3 | ea180cc | nhánh #12 | Bảo toàn báo cáo M2.2 và đối chiếu đăng ký runtime. |
+| #14 P0 | 6fccc43 | nhánh #13 | Kiểm tra phần bổ sung trong AGENTS.md trước và sau merge. |
+| #15 W0 | e729730 | nhánh #14 | Rà soát trạng thái NO-GO thiết bị và liên kết tài liệu. |
+| #16 W0.1 | 292694f | nhánh #15 | Bắt đầu yêu cầu PASS W0.1 RGB565, 246.872 byte. |
+| #17 W0.2 | 6c43736 | nhánh #16 | Kiểm tra thêm bản xem trước widget bằng Edge ngoài CI. |
+| #18 W0.3 | aa5ec3e | nhánh #17 | Giữ bộ kiểm tra mẫu offline tách khỏi CI. |
+| #19 W0.4 | cad0606 | nhánh #18 | Giữ Gen2 đóng băng. Cập nhật trạng thái nghiên cứu trong README khi nghiệm thu. |
 
-1. Duyệt cấu hình CI0 và quyết định riêng việc đưa workflow lên main. [GitHub yêu cầu workflow có trên nhánh mặc định](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) trước khi nhận yêu cầu thủ công. Không cần merge PR nghiên cứu.
-2. Chờ phê duyệt lượt chạy đầu. Khi đã được duyệt và xác nhận chi phí, người có quyền ghi chọn **Actions → WristNav CI → Run workflow → main**. [Badge](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) trong README trỏ tới trạng thái thật của main, có thể chưa hiển thị trước đó.
-3. Xem log từng bước và phân biệt SKIP với PASS. Chỉ sau nghiệm thu mới xem xét bổ sung push và pull_request trong thay đổi riêng. Không đặt CI0 thành kiểm tra bắt buộc khi còn chạy thủ công.
+1. Xử lý tuần tự, giữ lịch sử bằng merge commit. Chỉ chuyển đích PR kế tiếp sang main sau khi commit cha đã có trên main. Giữ các nhánh nguồn. Kiểm tra lại diff ba chấm từ merge base để loại trừ thay đổi lặp hoặc ngoài phạm vi.
+2. Nếu xung đột, hợp nhất main vào nhánh PR đang xử lý, giải quyết từng phần của ROADMAP, EVIDENCE và tài liệu liên quan, giữ cả CI2 và kết quả nghiên cứu. Không force push. Nếu có thay đổi bất ngờ về quy tắc hoặc workflow, dừng để duyệt. Chạy lại kiểm tra cục bộ trước khi đẩy bản sửa.
+3. So sánh blob bằng `git rev-parse HEAD:AGENTS.md` trên cây dự kiến và sau từng merge. Trước #14 giữ `e83bb1e7d0dd3ced071e4756c061e7dc2b2c63b4`. Từ #14 giữ `5b30983e1f4be11df5e2711dcfd2b319a02e76d5`. Nếu main có quy tắc mới, rà diff thủ công để giữ cả hai bộ yêu cầu. Bảo toàn HyperOS, Mi Fitness và giới hạn chỉ dùng phần mềm trong suốt chuỗi.
+4. Chờ PR CI đạt và kiểm tra đúng SHA trước khi đưa từng PR ra khỏi Draft và merge theo phê duyệt. Chờ push CI đạt trên đúng commit main rồi mới tiếp tục. Watchface SKIP được dự kiến qua #15, từ #16 phải kiểm tra log PASS. Không suy ra khả năng chạy trên đồng hồ từ CI.

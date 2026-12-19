@@ -5,7 +5,7 @@
 
 WristNav OS nghiên cứu cách hiển thị hướng rẽ, khoảng cách, tên đường, ETA và sơ đồ tuyến từ iPhone trên Redmi Watch 5 Active. Bạn có thể thử giao diện 320 × 385 bằng dữ liệu mô phỏng ngay trên máy tính. Mục tiêu trên đồng hồ là giữ nguyên HyperOS, ứng dụng gốc và kết nối Mi Fitness.
 
-**Chưa hỗ trợ cài đặt trên đồng hồ thật.** Badge lấy trạng thái workflow trên `main`, có thể chưa có dữ liệu trước lần chạy đầu tiên. CI kiểm tra phần mềm trên máy tính. Khả năng chạy trên đồng hồ và phục hồi an toàn cần bằng chứng riêng.
+**Chưa hỗ trợ cài đặt trên đồng hồ thật.** Badge hiển thị trạng thái [WristNav CI](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml) trên `main`. CI kiểm tra phần mềm trên máy tính. Khả năng chạy trên đồng hồ và phục hồi an toàn cần bằng chứng riêng.
 
 ## Bắt đầu trên máy tính
 
@@ -21,7 +21,11 @@ cmake --build build/ci0 --parallel 2
 cmake -E chdir build/ci0 ctest --output-on-failure
 ```
 
-Kiểm tra rằng CTest liệt kê cả `navigation_cpp` và `navigation_js_reference`. Khi thiếu Node, CMake cục bộ bỏ qua bài JavaScript. Workflow CI0 yêu cầu cả hai.
+Kiểm tra rằng CTest liệt kê cả `navigation_cpp` và `navigation_js_reference`. Khi thiếu Node, CMake cục bộ bỏ qua bài JavaScript. CI yêu cầu cả hai.
+
+## Kiểm thử tự động
+
+WristNav CI chạy khi có push vào `main` hoặc PR hướng vào `main` được mở, mở lại, đổi đích sang `main` hay cập nhật mã. Vẫn có thể chạy thủ công. Job Ubuntu kiểm tra Markdown, liên kết nội bộ, C++17, đối chiếu JavaScript và simulator trên Chrome. Kiểm tra watchface dùng đồ họa WristNav khi nhánh có thư mục `watchface/`. Khi thiếu thư mục, log ghi SKIP. [Phạm vi, lệnh kiểm thử và kế hoạch CI3](docs/CI_SETUP.md).
 
 ## Kiến trúc và phạm vi hỗ trợ
 
