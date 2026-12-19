@@ -21,6 +21,7 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | M1 | Hello WristNav V0.0.1 trong simulator Vela chính thức | GO cho nghiệm thu RPK debug và giao diện emulator 320 × 385. NO-GO cho M2351W1. Chi phí 0 đồng. [Báo cáo M1](HELLO_WRISTNAV_VELA.md). |
 | M2.1 | Đối chiếu runtime QJS trên OTA stock M2351W1 / V2.2.111 | Đã xác minh nguồn và giải nén OTA Global để kiểm tra chuỗi QJS, GUI và danh mục ứng dụng. NO-GO cho PoC đóng gói và thử trên đồng hồ. Chờ phản hồi Xiaomi về SDK hoặc app mẫu đúng model. Chi phí 0 đồng. [Báo cáo M2.1](QJS_RUNTIME_RESEARCH.md). |
 | M2.2 | Truy vết phản hồi cài đặt RPK trên Global V2.2.111 | Dựng lại bảng khởi tạo RAM. Slot 20 trả 0 và hàm gọi có nhánh tạo status 1. GO đối chiếu offline, NO-GO thử cài trên M2351W1. Chi phí 0 đồng. [Báo cáo và bản nháp tiếng Anh](RPK_INSTALL_HANDLER_RESEARCH.md). |
+| M2.3 | Khởi tạo và đăng ký handler trên Global V2.2.111 | Tái lập bảng bằng mô hình lệnh Thumb. Xác định callback chung tách khỏi slot 20. Giá trị lúc chạy và nguyên nhân 20/4 im lặng còn mở. GO đối chiếu offline khi có dữ liệu mới, NO-GO thử trên đồng hồ. Chi phí 0 đồng. [Báo cáo M2.3](RPK_RUNTIME_REGISTRATION_RESEARCH.md). |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |

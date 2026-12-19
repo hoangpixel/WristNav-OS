@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+## M2.3 — Đăng ký handler RPK trên M2351W1
+
+Đối chiếu ngày 19/12/2026 trên OTA Global n65agl V2.2.111. [M2.2](../docs/RPK_INSTALL_HANDLER_RESEARCH.md) và [M2.3](../docs/RPK_RUNTIME_REGISTRATION_RESEARCH.md) cho cùng SHA-256 của vùng khởi tạo và bảng 24 mục bằng hai cách tiếp cận. Mô hình Thumb tái lập slot 20 ban đầu trả 0. Đường ghi callback tại `0x6039cbb8` nằm ngoài bảng. Chưa xác minh giá trị slot khi nhận lệnh.
+
+[ProbeWatch e0f9ef2](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/dynamic-app.md#L45-L74) ghi nhận 20/0 và 20/1 trả 1 trên máy thật, 20/4 im lặng. Chưa có [xác nhận độc lập cho M2.2](https://github.com/cperales/probewatch/issues/20#issuecomment-7868106674) hay thông tin đủ để phân biệt thiếu phản hồi với thiếu kết quả khớp ở client. NO-GO cho thử cài RPK trên đồng hồ.
+
 ## M0 — Ứng dụng riêng trên Xiaomi HyperOS gốc
 
 Đối chiếu 19/12/2026. ProbeWatch #20/#21 là bằng chứng phân tích tĩnh và công việc mở, chưa có phiên app QJS/Lua bên thứ ba chạy trên M2351W1 V2.2.111. Tài liệu Xiaomi Vela mô tả RPK, công cụ, simulator và API companion Android, chưa xác minh hỗ trợ chính thức cho đúng model/firmware này. Hồ sơ WristNav iOS xác nhận metadata GATT và thông báo, chưa xác nhận kênh tới mini app. [Ma trận và nguồn M0](../docs/STOCK_MINI_APP_FEASIBILITY.md).
