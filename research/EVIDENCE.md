@@ -1,5 +1,15 @@
 # Danh mục bằng chứng
 
+## W0.2 — Đối chiếu widget trên Watch 5 Active
+
+Ngày 19/12/2026, [báo cáo W0.2](../docs/DYNAMIC_WIDGET_RESEARCH.md) dựa trên [W0.1](https://github.com/hoangpixel/WristNav-OS/pull/16). Đích M2351W1 / V2.2.111. Không có thử nghiệm thiết bị.
+
+| Mức bằng chứng | Phạm vi |
+|---|---|
+| Hãng và editor | [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484653/) xác nhận biểu tượng pin. [Mi Create d7aa9e6](https://github.com/ooflet/Mi-Create/blob/d7aa9e682d43a2454363dbaaba809125901f7b06/src/data/sources.json#L4594-L4835) có 40 mục cho Watch 5 Active, gồm giờ, ngày và phần trăm pin. Chưa xác minh cách biên dịch thành trường firmware. |
+| Mẫu cộng đồng | [Two Skies Pop](https://github.com/xag/watch-faces/blob/169d3913a4e23b060913a3fcfc89d5f81c1db561/redmi-watch-5-active/two-skies/README.md) đúng tên sản phẩm, chưa biết firmware. 178 khoảng dữ liệu và 59 liên kết ứng viên. Khớp mã giờ, phút, giây, thứ và ngày. Không thấy cặp mã pin, tháng và năm trong nhóm đã rà. ProbeWatch không nhận diện cấu trúc mẫu này. |
+| Kiểm thử cục bộ | [Bản xem trước](../watchface/widgets-preview.png) đạt 17/17 kiểm tra trên Edge. Giờ máy hoặc mô phỏng, pin giả lập, dẫn đường tĩnh. NO-GO xuất gói động, cài đặt và dữ liệu tùy chỉnh từ iPhone. |
+
 ## W0.1 — Tái lập mặt ảnh phẳng ProbeWatch
 
 Đối chiếu 19/12/2026 trên Windows, [baseline W0](https://github.com/hoangpixel/WristNav-OS/pull/15). [Báo cáo W0.1](../docs/WATCHFACE_REPRODUCTION.md) và [PNG giải mã 320 × 385](../watchface/wristnav-demo.png).
