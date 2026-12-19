@@ -29,6 +29,7 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | W0 | Mặt dẫn đường động trên HyperOS gốc | GO đối chiếu bố cục tĩnh offline. NO-GO cho PoC mặt động và thử trên máy. Thiếu API dữ liệu iPhone tới mặt, xử lý hết hạn cục bộ và phục hồi an toàn nếu mặt lỗi. Chi phí 0 đồng. [Ma trận W0](DYNAMIC_WATCHFACE_FEASIBILITY.md). |
 | W0.1 | Tái lập mặt ảnh tĩnh ProbeWatch bằng đồ họa WristNav | GO offline. Bản DEMO 320 × 385 khớp 246.872 byte với bộ tạo ProbeWatch trên cùng hình. Giờ, pin và chỉ dẫn cố định. NO-GO cài đặt. Chi phí 0 đồng. [Công cụ và kết quả](WATCHFACE_REPRODUCTION.md). |
 | W0.2 | Widget giờ, ngày và pin | GO cho [xem trước V0.0.2 trên máy tính](../watchface/widgets.html), 17/17 kiểm tra đạt. Pin mô phỏng. Có mẫu đối chiếu giờ và ngày, chưa đủ căn cứ đóng gói động hoặc nhận dữ liệu iPhone. NO-GO cài đặt. Chi phí 0 đồng. [Báo cáo](DYNAMIC_WIDGET_RESEARCH.md). |
+| W0.3 | [Đối chiếu gói động](DYNAMIC_WATCHFACE_PACKAGE.md) | GO kiểm tra offline hai cặp 3651, có pin và tháng. NO-GO xuất V0.0.3, nhận dữ liệu iPhone hoặc cài đặt. Cần compiler có quyền dùng và kiểm chứng ảnh nén. 0 đồng. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |
