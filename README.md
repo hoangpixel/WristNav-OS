@@ -25,7 +25,7 @@ Kiểm tra rằng CTest liệt kê cả `navigation_cpp` và `navigation_js_refe
 
 ## Kiểm thử tự động
 
-WristNav CI chạy khi có push vào `main` hoặc PR hướng vào `main` được mở, mở lại, đổi đích sang `main` hay cập nhật mã. Vẫn có thể chạy thủ công. Job Ubuntu kiểm tra Markdown, liên kết nội bộ, C++17, đối chiếu JavaScript và simulator trên Chrome. Kiểm tra watchface dùng đồ họa WristNav khi nhánh có thư mục `watchface/`. Khi thiếu thư mục, log ghi SKIP. [Phạm vi, lệnh kiểm thử và kế hoạch CI3](docs/CI_SETUP.md).
+WristNav CI chạy khi có push vào `main` hoặc PR hướng vào `main` được mở, mở lại, đổi đích sang `main` hay cập nhật mã. Vẫn có thể chạy thủ công. Job Ubuntu kiểm tra Markdown, liên kết nội bộ, C++17, đối chiếu JavaScript và simulator trên Chrome. CI trên main yêu cầu mặt [DEMO W0.1](watchface/demo.html) đạt kiểm tra RGB565. [Widget W0.2](watchface/widgets.html) dùng pin mô phỏng và có [17 kiểm thử Edge riêng](docs/DYNAMIC_WIDGET_RESEARCH.md). [Phạm vi, lệnh kiểm thử và quy trình CI3](docs/CI_SETUP.md).
 
 ## Kiến trúc và phạm vi hỗ trợ
 
@@ -42,7 +42,7 @@ WristNav CI chạy khi có push vào `main` hoặc PR hướng vào `main` đư�
 | Máy tính | Có thể thử offline | Chỉ dùng dữ liệu giả lập |
 | SiFli 551-HDK | Đã liên kết V0.0.5 | Chưa kiểm thử trên board |
 | SF32LB523, `eh-lb523_hcpu` và `eh-lb523_dual_hcpu` | Đã liên kết V0.0.6 | BSP tham chiếu, chưa chạy trên phần cứng |
-| Redmi Watch 5 Active M2351W1, HyperOS V2.2.111 | **NO-GO** | Chưa xác minh kênh nhận dữ liệu iPhone, cài đặt hoặc phục hồi phần mềm an toàn. [Nghiên cứu W0.4 đang chờ duyệt](https://github.com/hoangpixel/WristNav-OS/pull/19). |
+| Redmi Watch 5 Active M2351W1, HyperOS V2.2.111 | **NO-GO** | Chưa xác minh kênh nhận dữ liệu iPhone, cài đặt hoặc phục hồi phần mềm an toàn. [W0.4 tạm dừng](docs/GEN2_COMPILER_VALIDATION.md), chưa chạy Gen2 hoặc tạo gói động V0.0.3. |
 
 ## Hồ sơ build tham chiếu
 

@@ -1,5 +1,9 @@
 # Danh mục bằng chứng
 
+## CI3 — Kiểm thử sau hợp nhất
+
+Ngày 19/12/2026, [CI trên main sau #16](https://github.com/hoangpixel/WristNav-OS/actions/runs/50503309377) xác nhận W0.1 RGB565 320 × 385, 246.872 byte. Sau [#17](https://github.com/hoangpixel/WristNav-OS/pull/17), 17/17 bài widget đạt riêng trên Edge tại 09d1144. Đây là kết quả trên máy tính. Quyết định W0.4 đối với thiết bị thật vẫn là NO-GO.
+
 ## W0.4 — Compiler Gen2 và ảnh Tech HUD VI
 
 19/12/2026 · M2351W1 Global V2.2.111 · [Báo cáo và nháp chưa gửi](../docs/GEN2_COMPILER_VALIDATION.md)

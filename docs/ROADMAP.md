@@ -1,6 +1,6 @@
 # Lộ trình
 
-Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS gốc. Baseline firmware V0.0.6 (`556ffb8`) được bảo lưu. Phát triển firmware thay thế và thử phần cứng theo nhánh F tạm dừng.
+Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát cả ứng dụng riêng và mặt đồng hồ. W0.4 tạm dừng ở NO-GO cho thiết bị thật. Baseline firmware V0.0.6 (`556ffb8`) được bảo lưu. Phát triển firmware thay thế và thử phần cứng theo nhánh F tạm dừng.
 
 **Áp dụng cho mọi phase từ P0.** Giữ nguyên HyperOS, ứng dụng gốc và kết nối Mi Fitness. Chỉ nghiên cứu offline cho đến khi xác minh cả triển khai và phục hồi an toàn qua phần mềm được hỗ trợ, ưu tiên Bluetooth và OTA. Loại mọi can thiệp phần cứng, kể cả để cứu máy. Các đề xuất cũ trái với [ràng buộc toàn dự án](../AGENTS.md) đã hết hiệu lực. Nếu không có phương án phù hợp, dừng ở NO-GO.
 
@@ -31,6 +31,8 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | W0.2 | Widget giờ, ngày và pin | GO cho [xem trước V0.0.2 trên máy tính](../watchface/widgets.html), 17/17 kiểm tra đạt. Pin mô phỏng. Có mẫu đối chiếu giờ và ngày, chưa đủ căn cứ đóng gói động hoặc nhận dữ liệu iPhone. NO-GO cài đặt. Chi phí 0 đồng. [Báo cáo](DYNAMIC_WIDGET_RESEARCH.md). |
 | W0.3 | [Đối chiếu gói động](DYNAMIC_WATCHFACE_PACKAGE.md) | GO kiểm tra offline hai cặp 3651, có pin và tháng. NO-GO xuất V0.0.3, nhận dữ liệu iPhone hoặc cài đặt. Cần compiler có quyền dùng và kiểm chứng ảnh nén. 0 đồng. |
 | W0.4 | [Compiler Gen2 và ảnh](GEN2_COMPILER_VALIDATION.md) | Đã đối chiếu EasyFace 4.22 và Mi Create cùng SHA-256. Khớp bảng màu nền và preview. NO-GO chạy compiler, tạo V0.0.3 và thử thiết bị. Chờ quyền dùng độc lập, cách ly và phục hồi an toàn. 0 đồng. |
+| CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
+| CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |

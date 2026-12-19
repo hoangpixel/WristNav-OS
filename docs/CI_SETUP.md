@@ -50,11 +50,11 @@ python -I tools/check_docs.py
 python -I -B tools/check_browser.py
 ```
 
-## Kế hoạch CI3 — Chờ nghiệm thu CI2
+## CI3 — Hợp nhất nghiên cứu sau khi nghiệm thu CI2
 
-Không đổi đích, đóng, xóa nhánh hoặc hợp nhất các PR dưới đây trong CI2. Khi được duyệt, kiểm tra lại head và base trước từng lượt. Ghi nhận tại thời điểm lập kế hoạch ngày 19/12/2026.
+Bảng ghi lại commit và đích ban đầu ngày 19/12/2026. Khi triển khai CI3, chỉ đổi đích hoặc mở lại chưa đủ để xác nhận CI chạy trên các nhánh cũ. Mỗi nhánh nhận main bằng merge commit để kiểm tra bản cập nhật trước khi hợp nhất. Các SHA ban đầu vẫn nằm trong lịch sử.
 
-| Thứ tự | Head dự kiến | Đích hiện tại | Điểm kiểm tra |
+| Thứ tự | Head dự kiến | Đích ban đầu | Điểm kiểm tra |
 |---|---|---|---|
 | #12 M2.2 | 51457a8 | main | PR đã mở trước CI2. Nếu thiếu lượt tự động, mở lại PR theo phê duyệt hoặc cập nhật nhánh bằng merge main để chạy trên cây mới. |
 | #13 M2.3 | ea180cc | nhánh #12 | Bảo toàn báo cáo M2.2 và đối chiếu đăng ký runtime. |
