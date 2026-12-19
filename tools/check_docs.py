@@ -24,6 +24,10 @@ def scan(path, errors):
             continue
         if re.match(r"^(<<<<<<< |=======|>>>>>>> )", line):
             errors.append(f"{where}: merge marker")
+        # Named anchors keep links from the original Vietnamese reports working.
+        named = re.fullmatch(r'<a name="([\w-]+)"></a>', line)
+        if named:
+            anchors.add(named[1])
         heading = re.match(r"^#{1,6}\s+(.+)", line)
         if heading:
             slug = re.sub(r"[^\w -]", "", heading[1].strip().lower()).replace(" ", "-")

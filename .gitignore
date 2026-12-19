@@ -14,3 +14,24 @@ __pycache__/
 *.pcapng
 *.log
 private/
+
+# Local build trees, signing material and compiled packages
+cmake-build-*/
+CMakeUserPresets.json
+node_modules/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.rpk
+*.ipa
+*.apk
+*.exe
+*.dll
+*.uf2
+*.axf
+*.dmp
+.DS_Store
+Thumbs.db
