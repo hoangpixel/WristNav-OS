@@ -1,5 +1,9 @@
 # Danh mục bằng chứng
 
+## M0 — Ứng dụng riêng trên Xiaomi HyperOS gốc
+
+Đối chiếu 19/12/2026. ProbeWatch #20/#21 là bằng chứng phân tích tĩnh và công việc mở, chưa có phiên app QJS/Lua bên thứ ba chạy trên M2351W1 V2.2.111. Tài liệu Xiaomi Vela mô tả RPK, công cụ, simulator và API companion Android, chưa xác minh hỗ trợ chính thức cho đúng model/firmware này. Hồ sơ WristNav iOS xác nhận metadata GATT và thông báo, chưa xác nhận kênh tới mini app. [Ma trận và nguồn M0](../docs/STOCK_MINI_APP_FEASIBILITY.md).
+
 ## F4.2 — Chứng nhận, phạm vi OTA và đối chiếu custom boot
 
 Đối chiếu 18/12/2026. Giteki `018-240102` củng cố nhận dạng M2351W1 ở cấp chứng nhận. Các tệp đính kèm của bản ghi chưa truy cập được. Phép cộng từ metadata 2.2.111 công bố khớp **3.452.039 B**. Bằng chứng trên các board SF32LB52 khác bổ sung mẫu đối chứng cho quy trình được nhà sản xuất hỗ trợ. Chưa có bằng chứng mới đạt cổng triển khai hoặc phục hồi trên M2351W1. [Bảng nguồn và phương pháp F4.2](../docs/DEPLOYMENT_INVESTIGATION.md).
