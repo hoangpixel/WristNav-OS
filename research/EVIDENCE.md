@@ -1,5 +1,15 @@
 # Danh mục bằng chứng
 
+## W0.3 — Hai cặp dự án và gói 3651
+
+19/12/2026 · M2351W1 Global V2.2.111 · [Báo cáo và giới hạn](../docs/DYNAMIC_WATCHFACE_PACKAGE.md) · [Bộ kiểm tra](../watchface/check_pairs.py)
+
+| Nguồn | Bằng chứng |
+|---|---|
+| [Tech HUD VI v1.1.5](https://github.com/khahdihdz/redmi-watch-5-active-tech-hud-vi/releases/tag/v1.1.5) | 80.460 byte, 12 liên kết, 52 PNG đối chiếu kích thước. Pre-release chưa xác minh trên thiết bị, có báo cáo reboot bản trước. |
+| [NothingRus V2](https://github.com/drhack999/redmi-watch-5-active-ai/tree/c77b4582fd1cee59d9542996f49c92d930e40f49/watchface) | 101.004 byte, 11 liên kết. Cả hai có pin 0841 và tháng 1012, thiếu giây và năm. Đối chiếu tĩnh, chưa tái biên dịch. |
+| [watchface-designer](https://github.com/calinhoria/watchface-designer/tree/e3aceca62491ac97b133d0496c60ddedfa8d40c9) | Có profile màn hình. Chưa thấy 3651 trong danh sách đích của trình đóng gói JS. NO-GO tạo gói WristNav và thử trên đồng hồ. |
+
 ## W0.2 — Đối chiếu widget trên Watch 5 Active
 
 Ngày 19/12/2026, [báo cáo W0.2](../docs/DYNAMIC_WIDGET_RESEARCH.md) dựa trên [W0.1](https://github.com/hoangpixel/WristNav-OS/pull/16). Đích M2351W1 / V2.2.111. Không có thử nghiệm thiết bị.
