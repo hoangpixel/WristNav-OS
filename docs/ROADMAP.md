@@ -2,6 +2,8 @@
 
 Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS gốc. Baseline firmware V0.0.6 (`556ffb8`) được bảo lưu. Phát triển firmware thay thế và thử phần cứng theo nhánh F tạm dừng.
 
+**Áp dụng cho mọi phase từ P0.** Giữ nguyên HyperOS, ứng dụng gốc và kết nối Mi Fitness. Chỉ nghiên cứu offline cho đến khi xác minh cả triển khai và phục hồi an toàn qua phần mềm được hỗ trợ, ưu tiên Bluetooth và OTA. Loại mọi can thiệp phần cứng, kể cả để cứu máy. Các đề xuất cũ trái với [ràng buộc toàn dự án](../AGENTS.md) đã hết hiệu lực. Nếu không có phương án phù hợp, dừng ở NO-GO.
+
 | Phase | Đầu ra | Trạng thái |
 |---|---|---|
 | F0 | Hồ sơ tài liệu, ma trận bằng chứng, GO/NO-GO và chi phí | Hoàn tất ngày 18/12/2026. Commit F0 trên `main` của kho Private. Chi phí 0 đồng. |
@@ -22,6 +24,8 @@ Từ M0, hướng chính là ứng dụng WristNav riêng trên Xiaomi HyperOS g
 | M2.1 | Đối chiếu runtime QJS trên OTA stock M2351W1 / V2.2.111 | Đã xác minh nguồn và giải nén OTA Global để kiểm tra chuỗi QJS, GUI và danh mục ứng dụng. NO-GO cho PoC đóng gói và thử trên đồng hồ. Chờ phản hồi Xiaomi về SDK hoặc app mẫu đúng model. Chi phí 0 đồng. [Báo cáo M2.1](QJS_RUNTIME_RESEARCH.md). |
 | M2.2 | Truy vết phản hồi cài đặt RPK trên Global V2.2.111 | Dựng lại bảng khởi tạo RAM. Slot 20 trả 0 và hàm gọi có nhánh tạo status 1. GO đối chiếu offline, NO-GO thử cài trên M2351W1. Chi phí 0 đồng. [Báo cáo và bản nháp tiếng Anh](RPK_INSTALL_HANDLER_RESEARCH.md). |
 | M2.3 | Khởi tạo và đăng ký handler trên Global V2.2.111 | Tái lập bảng bằng mô hình lệnh Thumb. Xác định callback chung tách khỏi slot 20. Giá trị lúc chạy và nguyên nhân 20/4 im lặng còn mở. GO đối chiếu offline khi có dữ liệu mới, NO-GO thử trên đồng hồ. Chi phí 0 đồng. [Báo cáo M2.3](RPK_RUNTIME_REGISTRATION_RESEARCH.md). |
+| M2.4 | Đối chiếu phản hồi 20/4 | Đóng băng đến khi có bằng chứng mới từ ProbeWatch. |
+| P0 | Đánh giá bổ sung WristNav vào HyperOS gốc | GO duy trì stock. NO-GO cài RPK hoặc triển khai firmware sửa đổi hay thay thế. Chờ bằng chứng về runtime, đường triển khai được hỗ trợ và phục hồi. Chi phí 0 đồng. [Ma trận P0](MODIFIED_STOCK_HYPEROS_FEASIBILITY.md). |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
 | F6 | Protocol dẫn đường với iPhone, xử lý dữ liệu cũ và mất kết nối | Phụ thuộc F4. |
 | F7 | Kiểm thử thực tế, ổn định, nghiệm thu | Chưa bắt đầu. |
