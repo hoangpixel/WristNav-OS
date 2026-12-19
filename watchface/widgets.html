@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'">
+<title>WristNav · Widget V0.0.2</title>
+<style>
+  * { box-sizing:border-box }
+  :root { color-scheme:dark; --mint:#50ffbd; --sub:#b0c5ce; --ink:#061015 }
+  body { margin:0; background:#0a151b; color:#f6fcff; font:16px/1.45 "Segoe UI",sans-serif }
+  main { min-height:100vh; display:flex; flex-wrap:wrap; justify-content:center;
+         align-items:center; gap:48px clamp(38px,7vw,104px); padding:40px 0 }
+  figure { margin:0; width:320px }
+  #face { background:var(--ink); box-shadow:0 0 0 1px #455660,0 18px 56px #0008;
+          height:385px; width:320px; font-variant-numeric:tabular-nums }
+  /* Reuse only the static navigation area below the W0.1 status bar. */
+  #route { height:319px; background:url(wristnav-demo.png) 0 -66px no-repeat }
+  header { height:66px; display:flex; align-items:center; justify-content:space-between;
+           padding:0 15px; line-height:1 }
+  #time { display:flex; align-items:baseline; gap:4px; font-size:37px; font-weight:700;
+          letter-spacing:-1.6px }
+  #sec { color:var(--mint); font-size:16px; letter-spacing:0 }
+  #date { display:block; font-size:13px; font-weight:600; margin:3px 0 0 1px; color:#c2dce4 }
+  mark { color:var(--ink); background:#ffcb66; padding:6px 8px; border-radius:7px;
+         font-size:13px; font-weight:800; letter-spacing:.6px }
+  #charge { display:flex; align-items:center; justify-content:flex-end; gap:6px;
+            width:84px; font-size:17px; font-weight:700 }
+  #cell { border:2px solid #c5e0da; padding:1px; width:27px; height:15px;
+          position:relative; border-radius:4px }
+  #cell::after { content:""; position:absolute; height:7px; width:2px;
+                 background:#c5e0da; right:-5px; top:2px; border-radius:2px }
+  #level { display:block; height:100%; background:var(--mint); border-radius:1px }
+  figcaption { display:flex; justify-content:space-between; margin-top:17px; font-size:13px; color:var(--sub) }
+  section { width:min(412px, calc(100% - 32px)) }
+  small { color:var(--mint); letter-spacing:.14em; font-weight:700 }
+  h1 { font-size:32px; letter-spacing:-.04em; margin:4px 0 7px }
+  p { color:var(--sub); margin:0 0 20px }
+  h2, .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+  h2 { font-size:16px; margin:20px 0 10px; justify-content:space-between }
+  output { color:var(--mint); font-weight:600 }
+  button { cursor:pointer; background:#13262e; color:inherit; border:1px solid #34505b;
+           border-radius:10px; padding:9px 12px; font:600 14px "Segoe UI",sans-serif }
+  button[aria-pressed=true] { color:var(--ink); background:var(--mint); border-color:var(--mint) }
+  button:hover { border-color:var(--mint) }
+  button:disabled,input:disabled { opacity:.5; cursor:default }
+  input { accent-color:var(--mint) }
+  input[type=range] { width:100%; margin:6px 0 12px }
+  label { font-size:14px; cursor:pointer }
+  hr { border:0; border-top:1px solid #30444f; margin:20px 0 }
+  footer { color:#ffd68f; font-size:14px }
+</style>
+<main>
+  <figure>
+    <div id="face">
+      <header>
+        <div id="clock">
+          <div id="time"><span id="hm"></span><span id="sec"></span></div>
+          <span id="date"></span>
+        </div>
+        <mark>DEMO</mark>
+        <div id="charge"><span id="percent"></span><span id="cell"><span id="level"></span></span></div>
+      </header>
+      <div id="route" role="img" aria-label="Minh họa tĩnh, rẽ phải sau 250 mét tại Nguyễn Huệ, ETA 08:56"></div>
+    </div>
+    <figcaption><span>320 × 385 px</span><span id="state"></span></figcaption>
+  </figure>
+  <section>
+    <small>WRISTNAV &nbsp; / &nbsp; V0.0.2</small>
+    <h1>Widget giờ, ngày và pin</h1>
+    <p>Bản xem trước offline. Giờ và ngày lấy từ máy tính hoặc kịch bản. Pin luôn mô phỏng. Tuyến và ETA là ảnh tĩnh.</p>
+    <h2>Nguồn thời gian</h2>
+    <div class="row"><button id="local">Giờ máy tính</button><button id="leap">Ngày nhuận</button><button id="year">Giao thừa</button></div>
+    <h2>Đồng hồ mô phỏng</h2>
+    <div class="row"><button id="play">Chạy</button><button id="second">+1 giây</button><button id="minute">+1 phút</button></div>
+    <hr>
+    <h2><label for="battery">Pin mô phỏng</label><output id="reading" for="battery"></output></h2>
+    <input id="battery" type="range" min="0" max="100" value="82">
+    <label><input type="checkbox" id="missing"> Không có dữ liệu pin</label>
+    <hr>
+    <footer>Chỉ xem trên máy tính. Không có kết nối thiết bị hoặc chức năng xuất gói. Không dùng để dẫn đường.</footer>
+  </section>
+</main>
+<script src="widgets.js"></script>
+</html>
