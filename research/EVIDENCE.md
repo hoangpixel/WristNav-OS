@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+## RESEARCH PAUSED — W0.19a
+
+[PR #40](https://github.com/hoangpixel/WristNav-OS/pull/40) đã hợp nhất [nghiên cứu W0.19a](../docs/GEN2_DYNAMIC_DATA_SOURCE.md) tại [b0998f1](https://github.com/hoangpixel/WristNav-OS/commit/b0998f13d05888854cc7ab532dc1025a0508fa88). [CI trên main](https://github.com/hoangpixel/WristNav-OS/actions/runs/50575274784) xác nhận các kiểm thử offline. Chưa xác minh triển khai trên đồng hồ thật.
+
+Các kết luận và đề xuất dưới đây được lưu theo thời điểm nghiên cứu. [Lộ trình và điều kiện mở lại](../docs/ROADMAP.md) quyết định phạm vi hiện hành. W0.19b–d đóng băng, W1.0 NO-GO và W2.0 chỉ là dự phòng.
+
 ## W0.19a — Nguồn dữ liệu động Gen2
 
 - 20/12/2026 · M2351W1 Global V2.2.111 · [Truy vết và kiểm tra tái lập](../docs/GEN2_DYNAMIC_DATA_SOURCE.md). [Mi Create d7aa9e6](https://github.com/ooflet/Mi-Create/blob/d7aa9e682d43a2454363dbaaba809125901f7b06/src/data/sources.json#L4594-L4835) có 40 mục. Năm mẫu có 19 mã đối chứng. Ba BIN có 82 bản ghi nhóm 7 với 16 mã. 57/57 danh sách có ngưỡng tăng và số lượng khớp khung nhóm 3, tổng 1.385 lượt ngưỡng.

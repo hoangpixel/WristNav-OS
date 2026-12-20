@@ -1,5 +1,24 @@
 # Lộ trình
 
+## RESEARCH PAUSED — W0.19a
+
+W0.19a đã hoàn thành và hợp nhất vào main qua [PR #40](https://github.com/hoangpixel/WristNav-OS/pull/40). Đóng băng W0.19b–d. W1.0 giữ NO-GO. W2.0 Notification Navigation chỉ là phương án dự phòng. Các đề xuất trong báo cáo trước đây được giữ để tra cứu. Không có phase tiếp theo đang triển khai.
+
+### Điều kiện xem xét mở lại
+
+Chỉ đề xuất tiếp tục khi có ít nhất một đầu mối kỹ thuật mới có thể kiểm chứng trên Redmi Watch 5 Active M2351W1, Global HyperOS V2.2.111.
+
+- Xiaomi công bố SDK hoặc API phù hợp.
+- ProbeWatch xác nhận ứng dụng hoặc mặt đồng hồ lập trình được chạy trên đúng model.
+- Có giao diện được hỗ trợ để nhận dữ liệu tùy chỉnh từ iPhone.
+- Có bằng chứng về hiển thị bản đồ thời gian thực trên HyperOS gốc.
+- Có quy trình triển khai và phục hồi an toàn bằng phần mềm không cần factory reset.
+- Cộng đồng cung cấp phản hồi kỹ thuật hữu ích có thể đối chiếu.
+
+Mỗi phương án triển khai thực tế vẫn cần đánh giá và phê duyệt riêng, bảo toàn HyperOS, Mi Fitness, ghép nối iPhone và dữ liệu người dùng.
+
+## Lịch sử và kết quả nghiên cứu
+
 Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát cả ứng dụng riêng và mặt đồng hồ. W0.4 tạm dừng ở NO-GO cho thiết bị thật. Baseline firmware V0.0.6 (`556ffb8`) được bảo lưu. Phát triển firmware thay thế và thử phần cứng theo nhánh F tạm dừng.
 
 **Áp dụng cho mọi phase từ P0.** Giữ nguyên HyperOS, ứng dụng gốc và kết nối Mi Fitness. Chỉ nghiên cứu offline cho đến khi xác minh cả triển khai và phục hồi an toàn qua phần mềm được hỗ trợ, ưu tiên Bluetooth và OTA. Loại mọi can thiệp phần cứng, kể cả để cứu máy. Các đề xuất cũ trái với [ràng buộc toàn dự án](../AGENTS.md) đã hết hiệu lực. Nếu không có phương án phù hợp, dừng ở NO-GO.
@@ -59,11 +78,11 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | W0.18c | Navigation Core & Map Projection Integration | Chưa mở. Tái sử dụng Navigation Core C++17, Map Projection, simulator và WristNav iOS. Điều chỉnh theo runtime đã xác minh và kiểm thử offline 320 × 385. |
 | W0.18d | Realtime Stability & Mi Fitness Coexistence | Chưa mở. Kiểm tra độ trễ, mất kết nối, mất GPS, gói sai thứ tự, tính lại tuyến, hết hạn chỉ dẫn, RAM và pin. Giữ HyperOS, Mi Fitness chính thức trên iPhone, tài khoản Xiaomi, sức khỏe, cuộc gọi và thông báo. |
 | W1.0 | Thử nghiệm Gen2 trên thiết bị | NO-GO. Chỉ xem xét sau W0.10–W0.13 và W0.17 khi đã chứng minh tương thích, cài đặt, phục hồi an toàn bằng phần mềm không reset và quay lại iPhone. Cần giữ tài khoản, ghép nối, sức khỏe, đồng bộ, thông báo và gọi. Bộ đếm reset không bảo đảm recovery. Thay bond là thay đổi ràng buộc cần duyệt riêng. Mọi thử nghiệm thực tế phải được người dùng phê duyệt riêng. |
-| W0.19a | [Gen2 Dynamic Data Source Investigation](GEN2_DYNAMIC_DATA_SOURCE.md) | Đã đối chiếu 40 mục và 82 liên kết. Có callback chọn ảnh sẵn có, chưa có nguồn tùy chỉnh hoặc giao diện thay ảnh phù hợp. NO-GO tiếp tục W0.19. |
-| W0.19b | In-memory Display Asset Update Investigation | Chưa mở. Cần bằng chứng mới từ W0.19a về giao diện cập nhật được hỗ trợ trên Active, không cài lại mặt. |
-| W0.19c | Gen2 Realtime Navigation Offline PoC | Chưa mở. Chỉ xét khi W0.19b xác nhận đích nhận, vòng đời bộ đệm và khả năng cập nhật phù hợp. |
-| W0.19d | iOS Data Transport, Expiration & Mi Fitness Coexistence | Chưa mở. Cần kết quả PoC W0.19c đủ giá trị. Xác minh kênh iOS, hết hạn phía đồng hồ và bảo toàn Mi Fitness. |
-| W2.0 | Notification Navigation | Đề xuất sau W0.19a, chờ duyệt. Đánh giá offline thông báo iOS qua chức năng sẵn có, khả năng cập nhật, thu hồi và rủi ro chỉ dẫn cũ khi mất kết nối. Giữ nguyên Mi Fitness. |
+| W0.19a | [Gen2 Dynamic Data Source Investigation](GEN2_DYNAMIC_DATA_SOURCE.md) | Hoàn thành, đã merge PR #40. Đã đối chiếu 40 mục và 82 liên kết. Có callback chọn ảnh sẵn có, chưa có nguồn tùy chỉnh hoặc giao diện thay ảnh phù hợp. NO-GO tiếp tục W0.19. |
+| W0.19b | In-memory Display Asset Update Investigation | Đóng băng. Cần bằng chứng mới từ W0.19a về giao diện cập nhật được hỗ trợ trên Active, không cài lại mặt. |
+| W0.19c | Gen2 Realtime Navigation Offline PoC | Đóng băng. Chỉ xét khi W0.19b xác nhận đích nhận, vòng đời bộ đệm và khả năng cập nhật phù hợp. |
+| W0.19d | iOS Data Transport, Expiration & Mi Fitness Coexistence | Đóng băng. Cần kết quả PoC W0.19c đủ giá trị. Xác minh kênh iOS, hết hạn phía đồng hồ và bảo toàn Mi Fitness. |
+| W2.0 | Notification Navigation | Dự phòng, chưa mở. Đánh giá offline thông báo iOS qua chức năng sẵn có, khả năng cập nhật, thu hồi và rủi ro chỉ dẫn cũ khi mất kết nối. Giữ nguyên Mi Fitness. |
 | W2.1 | Realtime Navigation on Stock HyperOS | Chưa mở. Cần tự ẩn chỉ dẫn hết hạn phía hiển thị ngay cả khi iPhone ngừng gửi. |
 | CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
 | CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
