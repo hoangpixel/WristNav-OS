@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.19a — Nguồn dữ liệu động Gen2
+
+- 20/12/2026 · M2351W1 Global V2.2.111 · [Truy vết và kiểm tra tái lập](../docs/GEN2_DYNAMIC_DATA_SOURCE.md). [Mi Create d7aa9e6](https://github.com/ooflet/Mi-Create/blob/d7aa9e682d43a2454363dbaaba809125901f7b06/src/data/sources.json#L4594-L4835) có 40 mục. Năm mẫu có 19 mã đối chứng. Ba BIN có 82 bản ghi nhóm 7 với 16 mã. 57/57 danh sách có ngưỡng tăng và số lượng khớp khung nhóm 3, tổng 1.385 lượt ngưỡng.
+- **VERIFIED tĩnh** trên image1. 131d58 gắn ID, 133048 đặt callback f3860, 200a00 duyệt tác vụ, 1e9210 xử lý ảnh và 176308 chọn nguồn đã có. **UNKNOWN** về thay bitmap trong RAM từ điện thoại. Không thấy API trường tùy chỉnh hay TTL phía đồng hồ. NO-GO W0.19b–d. Đề xuất W2.0 offline sau nghiệm thu. 0 đồng.
+
 ## W0.17b — Mi Fitness Mod và EasyFace
 
 - 20/12/2026 · [Báo cáo và ma trận](../docs/MIFITNESS_MOD_COMPATIBILITY.md) · **VERIFIED về tài liệu và metadata**. [m0tral v1.39](https://t.me/s/mi_watch_news?before=220) nêu RW5 A/L trong hỗ trợ chung. [Thư viện ứng dụng](https://miwatch.de/appView) có 14 lựa chọn model trong mỗi bộ chọn. [All Models](https://miwatch.de/appViewData) trả 166 bản ghi thuộc 7 nhóm, 71 thuộc Redmi Watch 5 (465). Không thấy Watch 5 Active. Không đồng nhất genId của kho với DeviceType 3651.
