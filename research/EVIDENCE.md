@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+## W0.16a — Native HyperOS Navigation Discovery
+
+- 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Luồng khởi tạo, ma trận A–D và phép kiểm tra Python](../docs/NATIVE_NAVIGATION_DISCOVERY.md). **VERIFIED tĩnh** trên image1 đã khóa SHA-256. Hai bảng 28 byte/mục tại 49a568 và 49ac14 đều có 61 ID. Cùng cặp tên và entry, khác word +4 ở 30 mục. Không có `amap` hoặc `navigation`. Có ba đích đối chứng từ cùng TBH. Chưa quan sát runtime.
+- **VERIFIED tĩnh** · Hai tên gói AutoNavi cùng cho loại thông báo 47 tại 15f210. [Gadgetbridge](https://gadgetbridge.org/basics/features/navigation/) mô tả thông báo có icon cho Xiaomi protobuf. [Xiaomi](https://www.mi.com/my/support/faq/details/KA-484796/) xác nhận định vị tập luyện qua điện thoại. [ProbeWatch](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/commands-tested.md) chưa chứng minh nhận tuyến gốc.
+- **UNSUPPORTED** cho bản đồ hoặc chỉ dẫn từng chặng gốc. Khóa vùng **UNKNOWN**. D là **HYPOTHESIS** mạnh nhất khi xét toàn firmware. W0.16 ưu tiên trước W0.15b/c, thay đề xuất cũ. W0.16b NO-GO, W0.16c/d chưa mở. W2.0 dự phòng, chờ duyệt. Không thử thiết bị. 0 đồng.
+
 ## W0.15a — Runtime mặt đồng hồ QJS và Lua
 
 - Bổ sung 20/12/2026 · [EasyFace](https://github.com/m0tral/EasyFace/blob/b3255e12246181a6287329221f3bed51411d9ba8/README.md) liệt kê Active/Lite. [MiWatchEmulator](https://github.com/m0tral/MiWatchEmulator/blob/f637d22a07727e59ffe96aa919b1a9193d23db95/README.md) chưa nêu Active 3651. DOTs và Dash có 356 lượt tham chiếu PNG, đủ tên trong images/. Dash và NothingRus cùng có dãy 61 ngưỡng nguồn 821. Thiếu BIN đối chứng cho hai mẫu m0tral. [Xiaomi iOS](https://www.mi.com/uk/support/faq/details/KA-484658/) xác nhận nền tảng, chưa xác nhận nhập mặt tùy chỉnh. [Chi tiết và giới hạn](../docs/SCRIPTABLE_WATCHFACE_RUNTIME.md).

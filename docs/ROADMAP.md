@@ -44,10 +44,14 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | W0.14b | Stock-based Watchface Asset Replacement | Tạm hoãn. Chỉ xem xét khi có mẫu stock hợp lệ và quyền sử dụng phù hợp để thay tài nguyên. |
 | W0.14c | [Official Album Watchface Dynamic Update Investigation](ALBUM_WATCHFACE_DYNAMIC_UPDATE.md) | Đã đo năm lịch offline. Chưa xác minh API đổi ảnh và tự ẩn chỉ dẫn cũ. NO-GO cập nhật Album thật. |
 | W0.15a | [Scriptable Watchface Runtime](SCRIPTABLE_WATCHFACE_RUNTIME.md) | Đã đối chiếu EasyFace, MiWatchEmulator và 39 widget NON LUA profile 3651. Chưa xác minh runtime mặt QJS/Lua hoặc nhập BIN qua Mi Fitness iOS. NO-GO triển khai. |
-| W0.15b | iPhone Navigation Data Transport | Đề xuất nghiên cứu offline sau nghiệm thu W0.15a. Ưu tiên API chính thức, bảo toàn Mi Fitness và đánh giá thông báo dự phòng. |
-| W0.15c | Scriptable Realtime Map Renderer | Chưa mở. Cần chứng cứ mới từ W0.15a hoặc W0.15b đủ để mô hình hóa giao diện tương thích. |
+| W0.16a | [Native HyperOS Navigation Discovery](NATIVE_NAVIGATION_DISCOVERY.md) | Hướng ưu tiên chính. Hai bảng cùng 61 ID, thiếu amap và navigation. AutoNavi có trong xử lý thông báo. Chưa xác minh ứng dụng dẫn đường gốc. |
+| W0.16b | Native Navigation Data Transport | NO-GO. Chỉ mở lại khi có điểm vào dẫn đường hoặc giao diện nhận tuyến có bằng chứng cho Active Global. |
+| W0.16c | Native Navigation Offline PoC | Chưa mở. Cần đích nhận, định dạng và vòng đời cập nhật đã xác minh từ W0.16b. Chỉ dùng dữ liệu giả lập. |
+| W0.16d | Mi Fitness Coexistence & Safety Validation | Chưa mở. Cần kiểm chứng an toàn chỉ dẫn hết hạn, bảo toàn ghép nối iPhone, tài khoản Xiaomi, dữ liệu sức khỏe, đồng bộ, cuộc gọi và thông báo. Không tự mở thử nghiệm thiết bị. |
+| W0.15b | iPhone Navigation Data Transport | Tạm hoãn trong khi ưu tiên W0.16. Chưa xác minh runtime mặt đồng hồ tương thích. |
+| W0.15c | Scriptable Realtime Map Renderer | Tạm hoãn cùng W0.15b. Cần chứng cứ mới đủ để mô hình hóa giao diện tương thích. |
 | W1.0 | Thử nghiệm Gen2 trên thiết bị | NO-GO hiện tại. Bắt buộc giữ nguyên liên kết tài khoản, ghép nối Mi Fitness trên iPhone, dữ liệu sức khỏe, đồng bộ, thông báo và gọi. Không dựa vào bộ đếm reset để bảo đảm recovery. Chỉ xem xét sau W0.10–W0.13 khi có đủ bằng chứng tương thích, phương thức cài đặt và phục hồi an toàn bằng phần mềm không factory reset hoặc mất dữ liệu, cùng phê duyệt riêng của người dùng. |
-| W2.0 | Supported Navigation Transport | Chưa mở. Ưu tiên kênh được hỗ trợ, giữ Mi Fitness và kiểm soát dữ liệu trễ, sai thứ tự, sai tuyến. |
+| W2.0 | Notification Navigation | Phương án dự phòng, chờ duyệt. Đánh giá offline thông báo iOS qua chức năng sẵn có, khả năng cập nhật, thu hồi và rủi ro chỉ dẫn cũ khi mất kết nối. Giữ nguyên Mi Fitness. |
 | W2.1 | Realtime Navigation on Stock HyperOS | Chưa mở. Cần tự ẩn chỉ dẫn hết hạn phía hiển thị ngay cả khi iPhone ngừng gửi. |
 | CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
 | CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
