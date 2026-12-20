@@ -53,3 +53,4 @@ jobs:
           python3 -I -B -W error watchface/test_gen2_assets.py Bounds
           python3 -I -B -W error watchface/test_gen2_encoder.py
           python3 -I -B -W error watchface/test_gen2_validator.py
+          python3 -I -B -W error watchface/test_gen2_builder.py
