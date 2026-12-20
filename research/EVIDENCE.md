@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.17b — Mi Fitness Mod và EasyFace
+
+- 20/12/2026 · [Báo cáo và ma trận](../docs/MIFITNESS_MOD_COMPATIBILITY.md) · **VERIFIED về tài liệu và metadata**. [m0tral v1.39](https://t.me/s/mi_watch_news?before=220) nêu RW5 A/L trong hỗ trợ chung. [Thư viện ứng dụng](https://miwatch.de/appView) có 14 lựa chọn model trong mỗi bộ chọn. [All Models](https://miwatch.de/appViewData) trả 166 bản ghi thuộc 7 nhóm, 71 thuộc Redmi Watch 5 (465). Không thấy Watch 5 Active. Không đồng nhất genId của kho với DeviceType 3651.
+- [EasyFace](https://github.com/m0tral/EasyFace/blob/b3255e12246181a6287329221f3bed51411d9ba8/README.md) mô tả kho mặt. [ProbeWatch](https://cperales.github.io/probewatch/dynamic-app/) ghi nhận từ chối cài RPK trên 2.2.111. [Issue 21](https://github.com/cperales/probewatch/issues/21) chưa chứng minh chạy ứng dụng trên đích. APK, bảo toàn nội dung và giao tiếp iOS còn UNKNOWN. NO-GO W0.17c và W0.18. Không tải APK hoặc thử thiết bị. 0 đồng.
+
 ## W0.17a — Chuyển điện thoại chính thức và trở lại iPhone
 
 - 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Báo cáo, ma trận hai chiều và kiểm tra tĩnh](../docs/ANDROID_ASSISTED_PHONE_MIGRATION.md). **VERIFIED theo model** qua [Xiaomi VN](https://www.mi.com/vn/support/faq/details/KA-488153/) và [Malaysia](https://www.mi.com/my/support/faq/details/KA-484673/). Chuyển cùng tài khoản có cam kết giữ dữ liệu cá nhân. [Unpair trong Mi Fitness](https://www.mi.com/global/support/faq/details/KA-484663/) đặt lại đồng hồ và xóa dữ liệu.
