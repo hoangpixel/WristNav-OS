@@ -1,5 +1,22 @@
 # Danh mục bằng chứng
 
+## W0.10 — Phục hồi watchface trên HyperOS
+
+20/12/2026 · [Báo cáo, hash, luồng điều khiển và điều kiện](../docs/WATCHFACE_RECOVERY_INVESTIGATION.md) · M2351W1 · OTA Global n65agl V2.2.111 · 0 đồng
+
+- OTA và image1 khớp M2.1. Phân tích tĩnh xác nhận nhánh tra ID không khớp lấy nút đầu, setter chạy trước callback khởi tạo trong đường đã truy và có nhánh phát hiện nhiều reset gần nhau. Chưa xác minh thời điểm ghi bền, chọn mặt mặc định sau lỗi render hoặc giữ ghép nối sau reboot.
+- [Xiaomi](https://www.mi.com/uk/support/faq/details/KA-483511/) mô tả gỡ thông thường. [ProbeWatch](https://cperales.github.io/probewatch/watchface-installers/) báo xử lý được trạng thái truyền dở. [xag](https://github.com/ooflet/Mi-Create/issues/140#issuecomment-6240001974) và [Tech HUD VI](https://github.com/khahdihdz/redmi-watch-5-active-tech-hud-vi/blob/45dd5e4a7bd95eee07433abdd465ddc877d4a5d3/docs/device-test.md) báo reboot nhưng chưa đủ bằng chứng thoát bootloop trên đúng firmware. NO-GO triển khai.
+
+### Đầu mối W0.11 — chưa đánh giá trên thiết bị
+
+| Nguồn | Giá trị và giới hạn |
+|---|---|
+| [artyomxx/xiaomi-band-ios-export](https://github.com/artyomxx/xiaomi-band-ios-export) | Tác giả báo đọc được thông tin xác thực từ dữ liệu Mi Fitness iOS của Smart Band 10 trên macOS. Chưa xác minh Watch 5 Active, Windows hoặc khả năng xuất cục bộ hợp lệ trong điều kiện dự án. |
+| [Gadgetbridge, Huami/Xiaomi server pairing](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/) | Đầu mối so sánh phương án Xiaomi Cloud. Tài liệu cộng đồng, chưa xác nhận hỗ trợ chính thức, phạm vi dữ liệu hoặc khả năng bảo toàn liên kết. |
+| [ProbeWatch Setup](https://cperales.github.io/probewatch/setup/) | Yêu cầu liên kết Mi Fitness và ghép nối với máy tính cần đánh giá riêng với trạng thái kết nối phiên. Chưa chứng minh đồng tồn tại với iPhone trên M2351W1. |
+
+Ưu tiên nghiên cứu tài liệu xuất cục bộ hợp lệ trên iPhone và phương án Cloud sau duyệt, không chuyển ghép nối sang Android. Không đọc khóa thật, dữ liệu sức khỏe hay định danh. Không jailbreak, reset, unpair, Forget This Device hoặc thay đổi liên kết tài khoản. Nếu phải bỏ ghép nối iPhone thì NO-GO.
+
 ## W0.9 — Renderer watchface offline
 
 20/12/2026 · [Phương pháp và giới hạn](../docs/GEN2_OFFLINE_RENDERER.md) · [Renderer](../watchface/gen2_renderer.py) · [Kiểm thử](../watchface/test_gen2_renderer.py)
