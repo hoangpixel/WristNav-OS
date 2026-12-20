@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.15a — Runtime mặt đồng hồ QJS và Lua
+
+- 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Truy vết và đối chứng](../docs/SCRIPTABLE_WATCHFACE_RUNTIME.md). Tĩnh trên image1, bảng 76e8c chọn ba đường dẫn khi xử lý danh sách. Bảng nhảy 2a8d32 dẫn tới các nhãn jsApplication, luaApplication, amap và navigation dùng chung lời gọi. Chưa chứng minh chạy script.
+- [m0tral, hai dự án Redmi Watch 5 Active](https://github.com/m0tral/MiWatchLuaWatchfaces/tree/5af6e14ea92830a394c88dc04f76ceef697a6ded/_NonLuaModels/RedmiWatch5_Active) dùng profile 3651, tổng 39 widget. Mẫu Diffusion Lua thuộc Redmi Watch 4. NO-GO triển khai. Đề xuất W0.15b offline sau nghiệm thu. W0.15c chưa mở. 0 đồng.
+
 ## W0.14c — Cập nhật bản đồ trên mặt Album
 
 - 20/12/2026 · M2351W1 Global V2.2.111 · [Ma trận và benchmark](../docs/ALBUM_WATCHFACE_DYNAMIC_UPDATE.md). [Xiaomi Album](https://www.mi.com/global/support/faq/details/KA-484713/) mô tả chọn thủ công. [Thông báo iOS](https://www.mi.com/global/support/faq/details/KA-484694/) là đầu mối riêng. Chưa có bằng chứng API đổi ảnh nền liên tục hoặc TTL trên mặt Album.
