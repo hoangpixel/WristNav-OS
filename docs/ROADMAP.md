@@ -33,6 +33,7 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | W0.4 | [Compiler Gen2 và ảnh](GEN2_COMPILER_VALIDATION.md) | Đã đối chiếu EasyFace 4.22 và Mi Create cùng SHA-256. Khớp bảng màu nền và preview. NO-GO chạy compiler, tạo V0.0.3 và thử thiết bị. Chờ quyền dùng độc lập, cách ly và phục hồi an toàn. 0 đồng. |
 | W0.5 | [Decoder ảnh Gen2 độc lập](GEN2_ASSET_DECODER.md) | Tech HUD VI khớp 337.348/337.348 pixel RGBA. Two Skies có 49 khung hai dải, thiếu PNG nguồn. GO nghiên cứu encoder ảnh offline sau duyệt. NO-GO triển khai. 0 đồng. |
 | W0.6 | [Mã hóa ảnh Gen2](GEN2_IMAGE_ENCODER.md) | 13 ảnh WristNav, 170.304 pixel khớp sau chuẩn hóa. GO W0.7 kiểm tra gói chỉ đọc sau nghiệm thu. NO-GO đồng hồ và dẫn đường realtime. 0 đồng. |
+| W0.7 | [Validator gói Gen2 chỉ đọc](GEN2_PACKAGE_VALIDATOR.md) | 3 gói WARNING, 1.375/1.403 khung PASS. GO W0.8 giới hạn ở mô hình và từng phần sau duyệt. NO-GO xuất gói cài đặt, đồng hồ và dẫn đường realtime. 0 đồng. |
 | CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
 | CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
