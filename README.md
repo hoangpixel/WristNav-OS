@@ -54,6 +54,18 @@ Map Focus expands the diagram from 284 × 154 to 304 × 239 pixels. Heading Up r
 
 <a name="lõi-dẫn-đường-c17"></a>
 
+## Offline watchface preview
+
+The [V0.0.3 desktop renderer](docs/GEN2_OFFLINE_RENDERER.md) decodes original Gen2 frames at 320 × 385. The clock follows local time or a simulated date. Battery is simulated and the route illustration stays fixed. This is an offline simulator with no watch connection.
+
+Run in PowerShell with Python 3.13 and Tk. Add `--png` to the last command for a screenshot without opening a window. Local previews stay under `build/w09/`.
+
+```powershell
+$output = python -I -B watchface/gen2_builder.py --save
+$model = $output[-1]
+python -I -B watchface/gen2_renderer.py $model --at "2028-02-29 09:41" --battery 72
+```
+
 ## Architecture
 
 ```text
