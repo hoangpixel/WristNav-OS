@@ -1,5 +1,13 @@
 # Danh mục bằng chứng
 
+## W0.9 — Renderer watchface offline
+
+20/12/2026 · [Phương pháp và giới hạn](../docs/GEN2_OFFLINE_RENDERER.md) · [Renderer](../watchface/gen2_renderer.py) · [Kiểm thử](../watchface/test_gen2_renderer.py)
+
+- Mô hình W0.8 đúng SHA-256, 29 khung Gen2 qua kiểm tra nghiêm ngặt. Không dùng preview làm lớp hiển thị. 115 ảnh gồm 101 mức pin và 14 mốc thời gian khớp 14.168.000 pixel với bố cục đối chứng. Hai đường dùng chung đồ họa gốc.
+- Đã thử Tk trên Windows và xuất PNG 320 × 385. T2 đến CN, số 0 đầu và pin là quy ước mô phỏng. Giữ 8 nhóm UNKNOWN. Không có bằng chứng mới về runtime M2351W1 Global V2.2.111.
+- GO nghiên cứu W0.10 offline sau duyệt. W0.11 bắt buộc bảo toàn Mi Fitness trên iPhone. NO-GO cài đặt và dẫn đường realtime. 0 đồng.
+
 ## W0.8 — Bố trí tài nguyên WristNav Watchface V0.0.3
 
 20/12/2026 · [Ma trận metadata và cách tạo JSON](../docs/GEN2_PACKAGE_BUILDER.md) · [Builder](../watchface/gen2_builder.py) · [Kiểm thử](../watchface/test_gen2_builder.py)
