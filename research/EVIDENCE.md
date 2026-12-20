@@ -2,6 +2,7 @@
 
 ## W0.15a — Runtime mặt đồng hồ QJS và Lua
 
+- Bổ sung 20/12/2026 · [EasyFace](https://github.com/m0tral/EasyFace/blob/b3255e12246181a6287329221f3bed51411d9ba8/README.md) liệt kê Active/Lite. [MiWatchEmulator](https://github.com/m0tral/MiWatchEmulator/blob/f637d22a07727e59ffe96aa919b1a9193d23db95/README.md) chưa nêu Active 3651. DOTs và Dash có 356 lượt tham chiếu PNG, đủ tên trong images/. Dash và NothingRus cùng có dãy 61 ngưỡng nguồn 821. Thiếu BIN đối chứng cho hai mẫu m0tral. [Xiaomi iOS](https://www.mi.com/uk/support/faq/details/KA-484658/) xác nhận nền tảng, chưa xác nhận nhập mặt tùy chỉnh. [Chi tiết và giới hạn](../docs/SCRIPTABLE_WATCHFACE_RUNTIME.md).
 - 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Truy vết và đối chứng](../docs/SCRIPTABLE_WATCHFACE_RUNTIME.md). Tĩnh trên image1, bảng 76e8c chọn ba đường dẫn khi xử lý danh sách. Bảng nhảy 2a8d32 dẫn tới các nhãn jsApplication, luaApplication, amap và navigation dùng chung lời gọi. Chưa chứng minh chạy script.
 - [m0tral, hai dự án Redmi Watch 5 Active](https://github.com/m0tral/MiWatchLuaWatchfaces/tree/5af6e14ea92830a394c88dc04f76ceef697a6ded/_NonLuaModels/RedmiWatch5_Active) dùng profile 3651, tổng 39 widget. Mẫu Diffusion Lua thuộc Redmi Watch 4. NO-GO triển khai. Đề xuất W0.15b offline sau nghiệm thu. W0.15c chưa mở. 0 đồng.
 

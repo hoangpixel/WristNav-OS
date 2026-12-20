@@ -75,3 +75,52 @@ Kiểm tra [m0tral/MiWatchLuaWatchfaces tại 5af6e14](https://github.com/m0tral
 **Quyết định.** Tạm dừng nhánh triển khai runtime. Đề xuất W0.15b sau duyệt vì kênh thông báo chính thức vẫn đáng đánh giá độc lập. Ưu tiên kiểm tra tài liệu về thay thế, xóa và hết hạn thông báo trên iPhone và đồng hồ. Không coi việc nhận thông báo là bằng chứng có đầu vào cho script.
 
 W0.15c chưa mở. Chỉ xem xét khi có bằng chứng mới đủ để mô hình hóa giao diện tương thích và kiểm tra hết hạn tại nơi hiển thị. Không dựng lại simulator từ giả định. Giữ W0.14b tạm hoãn và W1.0 NO-GO. Không kết nối thiết bị, lấy khóa, xuất gói, sửa firmware hoặc thay đổi WristNav iOS.
+
+## Bổ sung W0.15a — EasyFace, mẫu NON LUA và Mi Fitness iOS
+
+### Ba phạm vi hỗ trợ khác nhau
+
+| Nguồn khóa commit, kiểm tra 20/12/2026 | Điều đối chiếu được | Giới hạn |
+|---|---|---|
+| [EasyFace b3255e1](https://github.com/m0tral/EasyFace/blob/b3255e12246181a6287329221f3bed51411d9ba8/README.md) | Tác giả liệt kê Redmi Watch 5 Active/Lite trong phạm vi công cụ thiết kế. Hướng dẫn cài mặt tùy chỉnh dùng Mi Fitness mod cho Android. | Danh sách model không xác nhận engine Lua, QJS, khả năng cài bằng Mi Fitness iOS hoặc hỗ trợ chính thức từ Xiaomi. |
+| [MiWatchLuaWatchfaces 5af6e14](https://github.com/m0tral/MiWatchLuaWatchfaces/tree/5af6e14ea92830a394c88dc04f76ceef697a6ded/_NonLuaModels/RedmiWatch5_Active) | Có nguồn riêng cho Active trong nhóm NON LUA. Đã tách khỏi thư mục Lite khi đếm. | Thiếu cặp BIN xác minh cho DOTs và Dash và kết quả trên Global V2.2.111. |
+| [MiWatchEmulator f637d22](https://github.com/m0tral/MiWatchEmulator/blob/f637d22a07727e59ffe96aa919b1a9193d23db95/README.md) | Tài liệu nêu kích thước cho Redmi Watch 4, Redmi Watch 5 và Xiaomi Watch S3. EasyFace mô tả nền giả lập S3. | Không thấy profile Active 3651 được công bố. Đường cài vào emulator Windows không chứng minh đường cài lên đồng hồ qua iPhone. |
+
+Cả ba repo cùng tác giả, không tính là ba xác nhận độc lập. GitHub không trả về giấy phép xác định cho cả ba ở thời điểm kiểm tra. Chỉ đọc tài liệu, cây tệp và nội dung văn bản. Không tải hoặc chạy bộ cài, compiler, emulator, không đưa mã hoặc ảnh upstream vào Git.
+
+### Kiểm kê FPRJ và đối chiếu Gen2
+
+Phân tích hai XML bằng ElementTree trong RAM. Đếm từng Widget theo Shape, tách BitmapList theo dấu gạch đứng, bỏ tiền tố chỉ mục và đối chiếu tên với cây images/ đúng dự án. Mỗi lượt dùng ảnh được tính riêng, kể cả ảnh lặp và Bitmap của Screen. Loại bản preview trùng tên trong output/ khi đối chiếu. Không kiểm tra pixel PNG hoặc suy ra số descriptor nhị phân từ số tên.
+
+| Chỉ số | DOTs | Dash |
+|---|---:|---:|
+| Shape 30 / 31 / 32 | 1 / 1 / 11 | 8 / 6 / 12 |
+| Tổng widget | 13 | 26 |
+| Lượt tham chiếu PNG / tên duy nhất | 132 / 51 | 224 / 122 |
+| Tên không tìm thấy trong images/ | 0 | 0 |
+| Danh sách ảnh khác nhau theo thứ tự tên | 7 | 8 |
+| Widget có Alignment bằng 1 | 4 | 8 |
+
+Đã chạy lại [validator](../watchface/gen2_validator.py) trên hai cặp khóa hash [W0.7](GEN2_PACKAGE_VALIDATOR.md), dùng ZIP nguồn Tech HUD VI và FPRJ NothingRus V2. Cả hai đạt directory, descriptors, placements và giữ WARNING toàn gói. [check_pairs.py](../watchface/check_pairs.py) đối chiếu được nhóm 0 cho vị trí, nhóm 2 cho ảnh đơn, nhóm 7 liên kết với danh sách nhóm 3. Mối tương ứng Shape 30 với ảnh đơn, 31 với chỉ mục và 32 với chữ số chỉ là dự kiến khi áp sang hai FPRJ mới.
+
+- **DOTs.** Tuần có Index_Src 2012 và bảy chỉ mục 0…6. Giờ, phút và pin dùng Value_Src 811, 1011, 841 tương tự NothingRus. Trường có tên widget_Second dùng 1811. Tên trường và thứ tự ảnh chưa xác nhận tần suất cập nhật hay ngày đầu tuần. widget_tempF khai báo 40009031 và Digits bằng 22. Không rút gọn mã nguồn hoặc diễn giải giá trị 22 thành số ô chắc chắn.
+- **Dash.** widget_25 và widget_DistKm của NothingRus đều dùng Index_Src 821, cùng đủ 61 giá trị từ 0 tới 30000 bước 500. Dash còn dùng 821 cho một danh sách năm ngưỡng và một trường số. Vì vậy không xác định đơn vị, số ảnh hoặc ngữ nghĩa chỉ từ mã nguồn. 1001911 và 1911 chưa có ánh xạ tương ứng trong tập mã đã kiểm tra. Không mở rộng ngoại lệ 1000911 của W0.3 cho các mã mới.
+- **Giới hạn công cụ.** Alignment bằng 1 nằm ngoài bốn cặp Alignment/Blanking mà check_pairs đã xác nhận. Phép kiểm tra hình chữ nhật nguồn hiện tại cho Dash image_01 trả X + Width = 3 + 318 = 321, vượt biên 320 một pixel. Chưa biết cách compiler hoặc firmware xử lý. Không kết luận mẫu gây lỗi. Không thay quy tắc validator. Chưa có BIN để kiểm tra offset, nén, padding, số khung thực, cắt ảnh hay tính tương thích.
+
+### Mặt khai báo, Lua và giả thuyết QuickJS
+
+| Lớp | Gen2 thông thường | Lua Diffusion trên Redmi Watch 4 | QJS trên M2351W1 |
+|---|---|---|---|
+| Tổ chức nguồn | Widget, ảnh đơn, danh sách và nguồn hệ thống | Container Shape 34, tên app_main.lua và tệp app/main.lua | Có tên thư mục, chưa có mẫu hoặc manifest mặt |
+| Thực thi | Firmware xử lý mô tả tài nguyên trong tập đã kiểm tra | Mã Lua tạo giao diện LVGL, đăng ký dữ liệu và callback màn hình | Chưa xác minh loader, entry, API vẽ hoặc lịch gọi |
+| Dữ liệu | Mã và bảng chỉ mục cố định | Các đăng ký dataman trong mẫu | Chưa thấy nguồn ngoài được hỗ trợ hoặc TTL nhận từ iPhone |
+
+Hai mẫu NON LUA không loại trừ khả năng tồn tại engine khác. Ngược lại, phân loại thư mục QJS và nhãn jsApplication không xác nhận VM được gọi khi chọn mặt. Không thấy dự án QJS hoạt động đúng model trong ba repo. Chưa xác minh QuickJS có thể thay Lua. Điều kiện mở lại là mẫu có xuất xứ và quyền sử dụng, kèm bằng chứng loader nhận đúng định dạng, thực thi entry sau khi chọn mặt và gọi lại khi hiển thị trên M2351W1 V2.2.111. Không suy ra từ RPK hoặc trình giả lập S3.
+
+### Cài đặt chính thức trên iPhone
+
+[Xiaomi xác nhận hỗ trợ iOS](https://www.mi.com/uk/support/faq/details/KA-484658/) cho dòng Active. [Danh mục và đồng bộ](https://www.mi.com/global/support/faq/details/KA-484706/) cùng [Album chọn ảnh](https://www.mi.com/global/support/faq/details/KA-484713/) là hai phương án chính thức không có yêu cầu Android mod trong hướng dẫn. Phạm vi tài liệu theo model. Chưa xác nhận danh mục cụ thể của tài khoản iPhone người dùng trên Global V2.2.111.
+
+Chưa tìm được giao diện chính thức nhập FPRJ, BIN Gen2 hoặc mặt script tùy ý từ Files, Share Sheet hay ứng dụng iOS khác. [xag](https://github.com/xag/watch-faces/blob/main/redmi-watch-5-active/README.md) cũng mô tả giới hạn danh mục đối với mặt cộng đồng. Chưa xác minh kênh công bố WristNav vào danh mục Xiaomi cho Active. Ảnh Album chỉ mang đồ họa tĩnh. Không coi đây là cách nhập widget, mã hoặc dữ liệu dẫn đường.
+
+**Giữ quyết định W0.15a.** NO-GO cho cài tùy chỉnh và thử nghiệm thật. GO đề xuất W0.15b offline sau nghiệm thu. W0.15c chưa mở. Chi phí bổ sung 0 đồng.
