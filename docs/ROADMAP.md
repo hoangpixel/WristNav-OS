@@ -43,9 +43,12 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | W0.14a | [Official Mi Fitness Album Watchface](MIFITNESS_ALBUM_WATCHFACE.md) | Hoàn thành nghiên cứu ảnh nền và mô phỏng offline. Chưa thử iPhone hoặc đồng hồ. BIN tùy chỉnh và ProbeWatch tiếp tục NO-GO. |
 | W0.14b | Stock-based Watchface Asset Replacement | Tạm hoãn. Chỉ xem xét khi có mẫu stock hợp lệ và quyền sử dụng phù hợp để thay tài nguyên. |
 | W0.14c | [Official Album Watchface Dynamic Update Investigation](ALBUM_WATCHFACE_DYNAMIC_UPDATE.md) | Đã đo năm lịch offline. Chưa xác minh API đổi ảnh và tự ẩn chỉ dẫn cũ. NO-GO cập nhật Album thật. |
+| W0.15a | [Scriptable Watchface Runtime](SCRIPTABLE_WATCHFACE_RUNTIME.md) | Đã đối chiếu EasyFace, MiWatchEmulator và 39 widget NON LUA profile 3651. Chưa xác minh runtime mặt QJS/Lua hoặc nhập BIN qua Mi Fitness iOS. NO-GO triển khai. |
+| W0.15b | iPhone Navigation Data Transport | Đề xuất nghiên cứu offline sau nghiệm thu W0.15a. Ưu tiên API chính thức, bảo toàn Mi Fitness và đánh giá thông báo dự phòng. |
+| W0.15c | Scriptable Realtime Map Renderer | Chưa mở. Cần chứng cứ mới từ W0.15a hoặc W0.15b đủ để mô hình hóa giao diện tương thích. |
 | W1.0 | Thử nghiệm Gen2 trên thiết bị | NO-GO hiện tại. Bắt buộc giữ nguyên liên kết tài khoản, ghép nối Mi Fitness trên iPhone, dữ liệu sức khỏe, đồng bộ, thông báo và gọi. Không dựa vào bộ đếm reset để bảo đảm recovery. Chỉ xem xét sau W0.10–W0.13 khi có đủ bằng chứng tương thích, phương thức cài đặt và phục hồi an toàn bằng phần mềm không factory reset hoặc mất dữ liệu, cùng phê duyệt riêng của người dùng. |
-| W2.0 | iPhone Navigation Data Transport | Chưa mở. Ưu tiên kênh được hỗ trợ, giữ Mi Fitness và kiểm soát dữ liệu trễ, sai thứ tự, sai tuyến. |
-| W2.1 | Realtime Navigation Renderer | Chưa mở. Cần tự ẩn chỉ dẫn hết hạn phía hiển thị ngay cả khi iPhone ngừng gửi. |
+| W2.0 | Supported Navigation Transport | Chưa mở. Ưu tiên kênh được hỗ trợ, giữ Mi Fitness và kiểm soát dữ liệu trễ, sai thứ tự, sai tuyến. |
+| W2.1 | Realtime Navigation on Stock HyperOS | Chưa mở. Cần tự ẩn chỉ dẫn hết hạn phía hiển thị ngay cả khi iPhone ngừng gửi. |
 | CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
 | CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
