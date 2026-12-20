@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.13 — Đối chứng stock và an toàn trước kích hoạt
+
+- 20/12/2026 · M2351W1 n65agl V2.2.111 · [Hash, ma trận và luồng tĩnh](../docs/STOCK_WATCHFACE_COMPATIBILITY.md). [ProbeWatch](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/watchface-installers.md) báo cài Light burst 423316 byte. Chưa có BIN Xiaomi đủ điều kiện. Ba gói cộng đồng vẫn WARNING, tám nhóm metadata UNKNOWN.
+- 14ca00 dùng offset từ +32, 2a9c34 duyệt 10 nhóm. 12ef50 có đường đến setter qua 101e3c. Chưa chứng minh lúc kích hoạt so với thông báo hoàn tất hoặc chế độ chỉ lưu. [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484706/) mô tả gỡ thông thường. Mô hình chính sách giả lập đạt 15/15. NO-GO W1.0. 0 đồng.
+
 ## W0.12 — Phục hồi sau chuỗi reset
 
 - 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Bản đồ thao tác, checksum và ma trận P0](../docs/BOOTLOOP_RECOVERY_DEEP_INVESTIGATION.md). 0 đồng. Chỉ phân tích tĩnh và mô phỏng.
