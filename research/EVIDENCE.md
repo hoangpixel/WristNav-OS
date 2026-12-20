@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.14c — Cập nhật bản đồ trên mặt Album
+
+- 20/12/2026 · M2351W1 Global V2.2.111 · [Ma trận và benchmark](../docs/ALBUM_WATCHFACE_DYNAMIC_UPDATE.md). [Xiaomi Album](https://www.mi.com/global/support/faq/details/KA-484713/) mô tả chọn thủ công. [Thông báo iOS](https://www.mi.com/global/support/faq/details/KA-484694/) là đầu mối riêng. Chưa có bằng chứng API đổi ảnh nền liên tục hoặc TTL trên mặt Album.
+- image1 có nhánh nhận preview và đường ghi cấu hình qua FlashDB. Chưa xác minh luồng Album iOS. Mô hình C++17 + Canvas dùng 120 ảnh giả, năm lịch, ba trạng thái cảnh báo. Mất đường truyền có thể để lại chỉ dẫn cũ. GO offline, NO-GO thiết bị. 0 đồng.
+
 ## W0.14a — Ảnh nền Album trong Mi Fitness
 
 - 20/12/2026 · Redmi Watch 5 Active · [Xiaomi Việt Nam](https://www.mi.com/vn/support/faq/details/KA-488812/) và [Global](https://www.mi.com/global/support/faq/details/KA-484713/) mô tả ảnh nền và kiểu giờ số. [App Store Việt Nam](https://apps.apple.com/vn/app/mi-fitness-xiaomi-wear-lite/id1493500777) liệt kê dòng Redmi Watch. Chưa xác minh bố cục trên iPhone với M2351W1 V2.2.111 hoặc đường nhập BIN iOS.

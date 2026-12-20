@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WristNav · Album Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:32px auto;padding:0 16px;max-width:860px;background:#07121d;color:#f4ffff;font:16px/1.45 system-ui}
+h1{margin:0;font-size:28px}p{color:#b6cbd5}strong,small{color:#5dfcd4}
+main{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+canvas{border-radius:26px;outline:1px solid #294455;max-width:100%;height:auto}
+aside{flex:1;min-width:min(300px,100%)}
+button,select{background:#183744;border:1px solid #315062;color:white;padding:10px;border-radius:9px;font:inherit}
+button{cursor:pointer}input[type=range]{width:100%;accent-color:#5dfcd4}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+td,th{padding:9px;border-bottom:1px solid #294455;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+div{overflow:auto}
+</style>
+<small>WRISTNAV / W0.14c</small>
+<h1>Bản đồ trên ảnh tĩnh</h1>
+<p>Thử mất kết nối rồi so sánh ảnh nguồn với ảnh cuối còn lưu. Toàn bộ tuyến và thời gian đều giả lập.</p>
+<main>
+<canvas width="320" height="385" aria-label="Bản đồ mô phỏng 320 × 385"></canvas>
+<aside>
+<label>Hiển thị <select id="view"><option value="source">Ảnh nguồn</option><option value="held">Ảnh cuối còn lưu</option></select></label>
+<p><label>Tình huống <select id="state"><option value="ok">Bình thường</option><option value="gps">Mất GPS</option><option value="offline">Mất kết nối</option><option value="expired">Quá hạn 15 giây</option></select></label></p>
+<label><input id="clock" type="checkbox"> Chồng giờ mẫu W0.14a</label>
+<p><button id="play">Chạy</button> <strong id="stamp"></strong></p>
+<input id="time" aria-label="Giây trên tuyến" type="range" min="0" max="119" value="12">
+<p id="info" role="status"></p>
+</aside></main>
+<h2>120 giây · kết nối liên tục</h2>
+<div><table><thead><tr><th>Cập nhật</th><th>Ảnh</th><th>Byte PNG</th><th>Trễ TB (s)</th><th>Đảo thứ tự</th><th>Quá hạn (s)</th></tr></thead><tbody></tbody></table></div>
+<p>Mỗi ảnh có độ trễ giả lập 1,25 giây cộng thời gian chuyển ở 20.000 B/s. Ảnh giây 20 bị chậm thêm 7 giây. Cột cuối đếm số mốc giây ảnh còn lưu đã cũ ít nhất 15 giây. Không có truyền dữ liệu thật.</p>
+<script>
+"use strict";
+window.onerror=(message,source,line)=>{document.body.textContent="FAIL "+line+" "+message;};
+const trace = /*TRACE*/[];
+if(!trace.length) throw Error("Run watchface/album_map/run.py and open build/w014c/album-map.html");
+const $ = s => document.querySelector(s);
+const canvas=$("canvas"), c=canvas.getContext("2d");
+const ink="#081522", mint="#5dfcd4", white="#f4ffff";
+const alerts={gps:"MẤT GPS",offline:"MẤT KẾT NỐI",expired:"ĐÃ HẾT HẠN"};
+function label(text,x,y,size,color=white,align="left"){
+  c.fillStyle=color;
+  c.font="bold "+size+"px Arial, sans-serif";
+  c.textAlign=align;
+  c.fillText(text,x,y);
+}
+function paint(f,state="ok"){
+  c.fillStyle=ink;
+  c.fillRect(0,0,320,385);
+  label("WRISTNAV   /   DEMO",160,24,12,mint,"center");
+  if(state!=="ok"){
+    label(alerts[state],160,185,26,"#ffbf73","center");
+    label("Chỉ dẫn đã ẩn",160,215,17,white,"center");
+    return;
+  }
+  c.save();
+  c.translate(0,104);
+  c.beginPath();
+  c.rect(0,0,320,226);
+  c.clip();
+  c.fillStyle="#102637";
+  c.fillRect(0,0,320,226);
+  c.fillStyle="#183744";
+  for(let i=16;i<320;i+=48){
+    c.fillRect(i,0,2,226);
+    c.fillRect(0,i,320,2);
+  }
+  c.lineCap="round";
+  for(const [x,y,u,v,past] of f.lines){
+    c.strokeStyle=past?"#8395a6":mint;
+    c.lineWidth=9;
+    c.beginPath();
+    c.moveTo(x,y);
+    c.lineTo(u,v);
+    c.stroke();
+  }
+  c.translate(...f.marker);
+  c.fillStyle=white;
+  c.strokeStyle=ink;
+  c.lineWidth=3;
+  const arrow=new Path2D("M0 -20L16 17L0 10L-16 17Z");
+  c.fill(arrow);
+  c.stroke(arrow);
+  c.restore();
+  c.save();
+  c.translate(57,66);
+  c.scale(f.turn==="left"?-1:1,1);
+  c.lineWidth=8;
+  c.lineJoin=c.lineCap="round";
+  c.strokeStyle=mint;
+  c.stroke(new Path2D(f.turn==="straight"?"M0 20V-21M-15 -6L0 -21L15 -6":
+    "M-14 21V-1Q-14 -9 -5 -9H21M9 -21L21 -9L9 3"));
+  c.restore();
+  label(f.meters+" m",286,83,48,white,"right");
+  label("ETA",22,364,15,mint);
+  label(Math.floor(f.eta/60)+"m "+String(f.eta%60).padStart(2,"0")+"s",298,367,25,white,"right");
+}
+function size(){
+  const data=canvas.toDataURL("image/png");
+  return atob(data.split(",")[1]).length;
+}
+function check(value){if(!value)throw Error(new Error().stack);}
+function stats(sizes,filter){
+  const arrivals=[];
+  let bytes=0,delay=0;
+  trace.forEach((f,t)=>{
+    if(t && !filter(f,t,trace[t-1]))return;
+    const dt=1.25+sizes[t]/20000+(t===20?7:0);
+    arrivals.push({t,at:t+dt});
+    bytes+=sizes[t];
+    delay+=dt;
+  });
+  arrivals.sort((a,b)=>a.at-b.at || a.t-b.t);
+  let newest=-1,late=0,stale=0;
+  for(const a of arrivals){
+    if(a.t<newest)late++;
+    newest=Math.max(a.t,newest);
+  }
+  // A passive display keeps the last arrival, including a late older frame.
+  for(let s=0;s<trace.length;s++){
+    const last=arrivals.filter(a=>a.at<=s).pop();
+    if(last && s-last.t>=15)stale++;
+  }
+  return [arrivals.length,bytes,(delay/arrivals.length).toFixed(2),late,stale];
+}
+const sizes=trace.map(f=>{
+  check(f.lines.length && f.eta>0 && f.meters>0);
+  paint(f);
+  const [x,y]=f.marker;
+  check(c.getImageData(x,y+104,1,1).data[0]===244);
+  return size();
+});
+const policies=[
+  ["1 s",()=>true],["5 s",(_,t)=>t%5===0],["10 s",(_,t)=>t%10===0],
+  ["Đổi chỉ dẫn",(f,t,p)=>f.leg!==p.leg || f.route!==p.route],
+  ["Đổi tuyến",(f,t,p)=>f.route!==p.route]
+];
+const rows=policies.map(([name,filter])=>[name,...stats(sizes,filter)]);
+for(const row of rows){
+  const tr=$("tbody").insertRow();
+  for(const value of row)tr.insertCell().textContent=value;
+}
+let timer=null;
+function update(){
+  const t=Number($("#time").value), state=$("#state").value;
+  const frozen=$("#view").value==="held" && state!=="ok";
+  paint(trace[t],frozen?"ok":state);
+  if($("#clock").checked) label("10:08",160,103,74,white,"center");
+  $("#stamp").textContent=t+" s · Tuyến "+trace[t].route;
+  $("#info").textContent=frozen?"Ảnh cũ vẫn chỉ đường nếu không nhận được ảnh thay thế.":
+    state==="ok"?"Hướng đi lên trên. Màu xám là đoạn đã đi. ETA là thời gian còn lại.":"Nguồn ẩn chỉ dẫn. Ảnh lưu trên thiết bị có thể vẫn còn.";
+}
+function stop(){
+  clearInterval(timer);
+  timer=null;
+  $("#play").textContent="Chạy";
+}
+$("#play").onclick=()=>{
+  if(timer)return stop();
+  if($("#state").value!=="ok")return;
+  $("#play").textContent="Dừng";
+  timer=setInterval(()=>{
+    $("#time").value=(Number($("#time").value)+1)%120;
+    update();
+  },1000);
+};
+for(const el of document.querySelectorAll("select,input"))el.oninput=()=>{stop();update();};
+update();
+if(location.hash==="#check"){
+  check(rows.map(r=>r[1]).join()==="120,24,12,9,2");
+  check(rows[0][4]>0 && rows[4][5]>=90 && sizes.every(n=>n>0));
+  // With zero payload the fixed 1.25 s latency still delays the second revision.
+  check(stats(sizes.map(()=>0),policies[4][1])[4]===92);
+  check(trace[59].route!==trace[60].route && trace[119].turn==="straight");
+  check(canvas.width===320 && canvas.height===385);
+  const safe=canvas.toDataURL(),warnings=[];
+  for(const state of Object.keys(alerts)){
+    $("#state").value=state;
+    $("#view").value="source";
+    update();
+    const hidden=canvas.toDataURL();
+    check(hidden!==safe);
+    paint(trace[75],state);
+    check(canvas.toDataURL()===hidden);
+    warnings.push(size());
+    $("#view").value="held";
+    update();
+    check(canvas.toDataURL()===safe);
+  }
+  document.body.textContent="PASS "+JSON.stringify({rows,min:Math.min(...sizes),max:Math.max(...sizes),warnings});
+}
+</script>
+</html>
