@@ -1,5 +1,10 @@
 # Danh mục bằng chứng
 
+## W0.14a — Ảnh nền Album trong Mi Fitness
+
+- 20/12/2026 · Redmi Watch 5 Active · [Xiaomi Việt Nam](https://www.mi.com/vn/support/faq/details/KA-488812/) và [Global](https://www.mi.com/global/support/faq/details/KA-484713/) mô tả ảnh nền và kiểu giờ số. [App Store Việt Nam](https://apps.apple.com/vn/app/mi-fitness-xiaomi-wear-lite/id1493500777) liệt kê dòng Redmi Watch. Chưa xác minh bố cục trên iPhone với M2351W1 V2.2.111 hoặc đường nhập BIN iOS.
+- [Ảnh nền, preview và SHA-256](../docs/MIFITNESS_ALBUM_WATCHFACE.md). Ba lớp giờ mô phỏng chỉ thay đổi pixel trong 136 dòng đầu. GO offline, 0 đồng. Chưa thử thiết bị. NO-GO cho BIN, ProbeWatch và W1.0.
+
 ## W0.13 — Đối chứng stock và an toàn trước kích hoạt
 
 - 20/12/2026 · M2351W1 n65agl V2.2.111 · [Hash, ma trận và luồng tĩnh](../docs/STOCK_WATCHFACE_COMPATIBILITY.md). [ProbeWatch](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/watchface-installers.md) báo cài Light burst 423316 byte. Chưa có BIN Xiaomi đủ điều kiện. Ba gói cộng đồng vẫn WARNING, tám nhóm metadata UNKNOWN.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WristNav · Album 320 × 385</title>
+<style>
+body{background:#060e16;color:#f4ffff;font:16px system-ui;margin:0 auto;padding:24px 12px;max-width:680px;text-align:center}
+h1{font-size:24px}p{color:#b2cbd0;line-height:1.5}section{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+figure{margin:0;width:min(320px,100%)}canvas{display:block;width:100%;border-radius:32px;outline:1px solid #254051}
+figcaption{margin:14px 0}a{color:#5dfcd4}select{background:#183744;color:white;border-radius:8px;padding:8px;font:inherit}
+</style>
+<h1>WristNav · Album</h1>
+<p>320 × 385 px · Mô phỏng offline. Vị trí và kiểu giờ chỉ để kiểm tra bố cục.</p>
+<section>
+<figure><canvas id="art" width="320" height="385" aria-label="Ảnh nền núi và mặt trời"></canvas>
+<figcaption><a id="save" download="wristnav-album.png">Lưu ảnh nền PNG</a></figcaption></figure>
+<figure><canvas id="mock" width="320" height="385" aria-label="Ảnh mô phỏng giờ"></canvas>
+<figcaption><label>Giờ giả lập <select id="position"><option value="center">Giữa</option><option value="left">Trái</option><option value="right">Phải</option></select></label></figcaption></figure>
+</section>
+<p>Chỉ ảnh nền có liên kết tải. Giờ trên bản xem trước là dữ liệu mẫu.</p>
+<script>
+"use strict";
+const art = document.querySelector("#art"), mock = document.querySelector("#mock");
+const position = document.querySelector("#position");
+// Reuse V0.0.3 background() grid geometry and ink, grid, mint and white colors.
+// Omit all widget marks and the route. All coordinates are artwork pixels.
+const ink="#081522", grid="#183744", mint="#5dfcd4", white="#f4ffff";
+function landscape(c) {
+  function fade(y0,y1,a,b) {
+    const g=c.createLinearGradient(0,y0,0,y1);
+    g.addColorStop(0,a);
+    g.addColorStop(1,b);
+    return g;
+  }
+  function shape(path,fill) {
+    c.fillStyle=fill;
+    c.fill(new Path2D(path));
+  }
+  c.fillStyle=ink;
+  c.fillRect(0,0,320,385);
+  c.fillStyle=fade(136,257,ink,"#22616e");
+  c.fillRect(0,136,320,165);
+  const glow=c.createRadialGradient(177,196,24,177,196,60);
+  glow.addColorStop(0,"#5dfcd453");
+  glow.addColorStop(1,"#5dfcd400");
+  c.fillStyle=glow;
+  c.fillRect(0,136,320,138);
+  c.save();
+  c.beginPath();
+  c.arc(177,196,44,0,Math.PI*2);
+  c.clip();
+  c.fillStyle=fade(152,234,"#d5fff3",mint);
+  c.fillRect(130,152,96,43);
+  for(let i=0;i<6;i++) c.fillRect(130,196+i*7,96,6-i*.7);
+  c.restore();
+  shape("M0 198L29 186 43 194 69 181 111 209 140 196 175 219 221 188 253 201 299 181 320 195V300H0Z","#37858b");
+  shape("M0 214L24 204 42 206 85 166 104 188 111 190 134 215 149 217 174 238 218 218 249 178 261 186 272 183 320 223V312H0Z",fade(166,270,"#20636c","#0a2434"));
+  shape("M85 166L104 188 111 190 134 215 113 203 103 193 106 202 90 184 92 193 81 179 70 187Z",mint);
+  shape("M249 178L231 209 232 198 214 225 200 229 218 218Z","#80eed6");
+  shape("M0 184L40 214 57 213 99 238 118 233 165 257 212 237 237 223 255 226 303 195 320 202V340H0Z","#102f40");
+  shape("M0 213L49 235 56 234 87 248 105 248 154 268 181 265 212 248 227 248 277 220 286 221 320 204V385H0Z",ink);
+  shape("M0 222L43 244 67 248 103 263 48 252Z","#173946");
+  shape("M320 215L283 231 267 243 222 254 268 246 320 224Z","#16404b");
+  c.fillStyle=fade(269,344,grid,ink);
+  for(let x=0;x<320;x+=48) c.fillRect(x,270,2,115);
+  for(let y=288;y<385;y+=48) c.fillRect(0,y,320,2);
+  // Ripples under the sun. Keep the footer clear.
+  for(let i=0;i<10;i++){
+    const x=171+Math.sin(i*7)*9, w=50-i*4;
+    c.fillStyle=i<4?mint:"#3ea59c";
+    c.fillRect(Math.round(x-w/2),270+i*4, w, i%3?1:2);
+  }
+
+  c.strokeStyle=mint;
+  c.lineCap=c.lineJoin="round";
+  c.lineWidth=3.4;
+  c.stroke(new Path2D("M94 327L100 343 106 329 112 343 118 327"));
+  c.font="bold 14px Arial,sans-serif";
+  c.fillStyle=white;
+  let cursor=129;
+  for(const ch of "WRISTNAV"){
+    c.fillText(ch,cursor,340);
+    cursor+=c.measureText(ch).width+3.3;
+  }
+}
+function draw(canvas,mode) {
+  const c=canvas.getContext("2d");
+  c.textAlign="left";
+  landscape(c);
+  if (!mode) return;
+  c.textAlign=mode;
+  c.fillStyle=white;
+  c.font="bold "+(mode==="center"?74:60)+"px Arial,sans-serif";
+  c.fillText("10:08", {left:28,center:160,right:292}[mode],103);
+  c.fillStyle=mint;
+  c.font="bold 11px Arial,sans-serif";
+  c.fillText("DEMO", {left:28,center:160,right:292}[mode],128);
+}
+draw(art);
+document.querySelector("#save").href=art.toDataURL();
+position.onchange=()=>draw(mock,position.value);
+position.onchange();
+if(location.hash==="#check"){
+  const pixels=canvas=>canvas.getContext("2d").getImageData(0,0,320,385).data;
+  const base=pixels(art);
+  for(let i=0;i<base.length;i+=4){
+    if(base[i+3]!==255) throw Error("Transparency");
+    if(i<136*320*4 && (base[i]!==8 || base[i+1]!==21 || base[i+2]!==34))
+      throw Error("Clock area occupied");
+  }
+  const urls=[art.toDataURL()];
+  for(const mode of ["center","left","right"]){
+    draw(mock,mode);
+    const test=pixels(mock);
+    let changed=0;
+    for(let i=0;i<base.length;i++){
+      if(test[i]===base[i]) continue;
+      const pixel=Math.floor(i/4), x=pixel%320, y=Math.floor(pixel/320);
+      if(x<20 || x>=300 || y<24 || y>=136) throw Error("Overlay outside area");
+      changed++;
+    }
+    if(!changed) throw Error("Missing overlay");
+    urls.push(mock.toDataURL());
+  }
+  draw(mock,"center");
+  if(mock.toDataURL()!==urls[1] || art.toDataURL()!==urls[0])
+    throw Error("Unstable rendering");
+  document.body.textContent=urls.join("|");
+}
+</script>
+</html>
