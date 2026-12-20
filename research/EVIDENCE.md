@@ -1,5 +1,13 @@
 # Danh mục bằng chứng
 
+## W0.7 — Validator gói Gen2 chỉ đọc
+
+20/12/2026 · [Đối chứng, offset và giới hạn](../docs/GEN2_PACKAGE_VALIDATOR.md) · [Validator](../watchface/gen2_validator.py) · [Kiểm thử](../watchface/test_gen2_validator.py)
+
+- Tech HUD VI, Two Skies Pop và NothingRus V2 khớp hash. 246 mục, 89 vị trí có liên kết, 82 liên kết dữ liệu. Cả ba gói WARNING. Hai cặp XML xác nhận 26 vị trí.
+- Trong 1.403 khung, 1.375 PASS, 27 mã EOB cần thêm 1–2 bit 0 khi tái dựng và một preview chưa xác minh thứ tự kênh. Chưa có bằng chứng lỗi compiler hoặc hành vi runtime.
+- Chỉ đề xuất W0.8 cho mô hình và từng phần sau duyệt. NO-GO xuất gói cài đặt, triển khai M2351W1 Global V2.2.111 và dẫn đường realtime từ iPhone. 0 đồng.
+
 ## W0.6 — Mã hóa ảnh Gen2
 
 20/12/2026 · [Đo trên Windows và cách tái lập](../docs/GEN2_IMAGE_ENCODER.md) · [Encoder](../watchface/gen2_encoder.py) · [Đối chứng bit](../watchface/gen2_audit.py)
