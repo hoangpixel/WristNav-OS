@@ -1,5 +1,13 @@
 # Danh mục bằng chứng
 
+## W0.11 — ProbeWatch và Mi Fitness trên iPhone
+
+20/12/2026 · [Ma trận bằng chứng, môi trường và điều kiện mở lại](../docs/PROBEWATCH_MIFITNESS_COEXISTENCE.md) · M2351W1 Global n65agl V2.2.111 · 0 đồng
+
+- [ProbeWatch e0f9ef2](https://github.com/cperales/probewatch/tree/e0f9ef229ca84c3db47eab9c61b09f046383c563) báo cài hai mặt trên 2.2.111. [Hàm truyền](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/src/mass_transfer.py#L224-L261) có thể trả ack khi thiếu thông báo hoàn tất. [Đóng phiên PC](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/src/xiaomi_client.py#L615-L633) không đo trạng thái ghép nối hay tự kết nối lại của iPhone. Chưa xác minh đồng bộ, thông báo, cuộc gọi và gỡ mặt ngoài qua Mi Fitness.
+- Chủ thiết bị thấy thư mục Mi Fitness trong Files. Chưa xem nội dung. [Dự án iOS 597568b](https://github.com/artyomxx/xiaomi-band-ios-export/tree/597568b79396d03a64ee5f57bcfa9ab2c98cbc4c) báo thử Smart Band 10 trên macOS. [Gadgetbridge](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/) là tài liệu cộng đồng về Cloud. Chưa xác minh phương án hợp lệ cho model đích. Hoãn truy xuất khóa.
+- [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484663/) xác nhận hủy liên kết xóa dữ liệu trên đồng hồ. [W0.10](../docs/WATCHFACE_RECOVERY_INVESTIGATION.md) chưa xác định tác động của nhánh reset lặp tới cấu hình và dữ liệu. Không suy ra factory reset hoặc phục hồi an toàn. Linux là hệ tham chiếu. Windows và WSL chưa được chứng minh cho kết nối thật. NO-GO W1.0.
+
 ## W0.10 — Phục hồi watchface trên HyperOS
 
 20/12/2026 · [Báo cáo, hash, luồng điều khiển và điều kiện](../docs/WATCHFACE_RECOVERY_INVESTIGATION.md) · M2351W1 · OTA Global n65agl V2.2.111 · 0 đồng
