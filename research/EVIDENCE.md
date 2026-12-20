@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+## W0.17a — Chuyển điện thoại chính thức và trở lại iPhone
+
+- 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Báo cáo, ma trận hai chiều và kiểm tra tĩnh](../docs/ANDROID_ASSISTED_PHONE_MIGRATION.md). **VERIFIED theo model** qua [Xiaomi VN](https://www.mi.com/vn/support/faq/details/KA-488153/) và [Malaysia](https://www.mi.com/my/support/faq/details/KA-484673/). Chuyển cùng tài khoản có cam kết giữ dữ liệu cá nhân. [Unpair trong Mi Fitness](https://www.mi.com/global/support/faq/details/KA-484663/) đặt lại đồng hồ và xóa dữ liệu.
+- **VERIFIED tĩnh** trên image1. Hai phía có cùng mã sự kiện nội bộ 0xc007. TBH 94aac mục 6 đến 94ea0 → 2fe54, ghi lại cấu trúc liên kết và gọi 178b4c dọn ba vị trí BLE, yêu cầu lưu qua 1845fc. **HYPOTHESIS** mất hiệu lực bond cũ khi chuyển. Chưa xác nhận phân phối sự kiện lúc chạy, kết quả ghi, khóa ứng dụng hoặc bond cuộc gọi.
+- [FAQ Xiaomi, xử lý sự cố 32–34](https://www.mi.com/my/support/faq/details/KA-483511/) phân biệt BT/BLE trên iOS, nêu reset cho một lỗi chuyển máy và quên thiết bị cho một lỗi nối lại. **UNKNOWN** về sức khỏe chưa đồng bộ, cấu hình, mặt và ứng dụng sau hai lượt. **UNSUPPORTED** cho bảo đảm phục hồi nguyên trạng. Android được ưu tiên trước W2.0. NO-GO thử thật, kể cả chuyển máy. Chưa mở W0.17b/c/d. 0 đồng.
+
 ## W0.16a — Native HyperOS Navigation Discovery
 
 - 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Luồng khởi tạo, ma trận A–D và phép kiểm tra Python](../docs/NATIVE_NAVIGATION_DISCOVERY.md). **VERIFIED tĩnh** trên image1 đã khóa SHA-256. Hai bảng 28 byte/mục tại 49a568 và 49ac14 đều có 61 ID. Cùng cặp tên và entry, khác word +4 ở 30 mục. Không có `amap` hoặc `navigation`. Có ba đích đối chứng từ cùng TBH. Chưa quan sát runtime.
