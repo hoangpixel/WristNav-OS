@@ -1,5 +1,15 @@
 # Danh mục bằng chứng
 
+## W0.5 — Đối chứng pixel Gen2
+
+20/12/2026 · [Báo cáo, SHA-256 và giới hạn](../docs/GEN2_ASSET_DECODER.md) · [Decoder](../watchface/gen2_assets.py) · [Kiểm thử](../watchface/test_gen2_assets.py)
+
+| Nguồn | Mức bằng chứng |
+|---|---|
+| [Tech HUD VI v1.1.5](https://github.com/khahdihdz/redmi-watch-5-active-tech-hud-vi/releases/tag/v1.1.5) | DeviceType 3651. Python và System.Drawing đối chiếu 53 PNG, sai 0 pixel so với đầu vào compiler. Nền khác 22.891 pixel so với bản thiết kế ban đầu. Không xác nhận chạy trên firmware đích. |
+| [Two Skies Pop](https://github.com/xag/watch-faces/tree/169d3913a4e23b060913a3fcfc89d5f81c1db561/redmi-watch-5-active/two-skies) · [Mi Create #140](https://github.com/ooflet/Mi-Create/issues/140#issuecomment-6240001974) | 48 khung bảng màu và một preview ba byte mỗi pixel dùng hai dải, dải đầu 128 dòng. Chưa có PNG đối chứng hoặc xác nhận firmware. |
+| [small2cats](https://github.com/small2cats/xiaomi-watchface-toolkit/blob/305ef1dee1a98cd84f2471b4b378aff318636d15/docs/FORMAT_SPEC.md) | Tài liệu 3652 hỗ trợ nhận diện cấu trúc cây Huffman chung. Không áp đặt giới hạn chiều cao hay giả thuyết Adler-32 cho 3651. |
+
 ## CI3 — Kiểm thử sau hợp nhất
 
 Ngày 19/12/2026, [CI trên main sau #16](https://github.com/hoangpixel/WristNav-OS/actions/runs/50503309377) xác nhận W0.1 RGB565 320 × 385, 246.872 byte. Sau [#17](https://github.com/hoangpixel/WristNav-OS/pull/17), 17/17 bài widget đạt riêng trên Edge tại 09d1144. Đây là kết quả trên máy tính. Quyết định W0.4 đối với thiết bị thật vẫn là NO-GO.
