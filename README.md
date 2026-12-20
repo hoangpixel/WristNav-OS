@@ -1,9 +1,17 @@
 # ![WristNav mark](docs/assets/wristnav.svg) WristNav OS
 
 [![WristNav CI](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hoangpixel/WristNav-OS/actions/workflows/ci.yml)
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [Quick start](#quick-start) · [Architecture](#architecture) · [Device support](#device-support) · [Research](#research-tracks) · [WristNav for iOS](https://github.com/hoangpixel/WristNav)
 
-WristNav OS explores turn-by-turn navigation on a **320 × 385** watch display. The goal is to bring directions from WristNav on iPhone to the Redmi Watch 5 Active while keeping HyperOS, Mi Fitness, calls and notifications intact.
+WristNav OS explores turn-by-turn navigation on a **320 × 385** watch display. The goal is to show directions from an iPhone while preserving stock HyperOS, Mi Fitness, iPhone pairing and user data.
+
+> **Research Paused — W0.19a**
+>
+> Real-device deployment remains unverified on the Redmi Watch 5 Active (M2351W1, Global HyperOS V2.2.111). The simulators, navigation components, reference builds and Gen2 tools remain available. See the [roadmap](docs/ROADMAP.md) and [evidence index](research/EVIDENCE.md). New technical findings are welcome in [Issue #24](https://github.com/hoangpixel/WristNav-OS/issues/24).
+
+The **C++17** navigation core drives the **LVGL** desktop simulator and the **RT-Thread** reference builds for **ARM Cortex-M33**. A **JavaScript** simulator provides a browser reference. The **Python Gen2 Toolkit** decodes, encodes, validates and renders watchface assets offline.
 
 Try a simulated route, approach a turn, then interrupt the connection. The display clears the old instruction and waits for fresh data. Both desktop simulators work without a phone or watch.
 
@@ -13,19 +21,18 @@ Try a simulated route, approach a turn, then interrupt the connection. The displ
 
 *Windows captures from the native LVGL simulator v0.0.3.2. The watch viewport sits beside a desktop control panel. Routes, battery levels and GPS states are synthetic.*
 
-## Project Status — Research Paused
+## Engineering results
 
-WristNav OS has completed extensive offline research into navigation integration with the Redmi Watch 5 Active (M2351W1, Global HyperOS V2.2.111).
+These results cover host tests and offline fixtures. The ARM builds are reference targets only.
 
-The project is currently paused at W0.19a pending new technical evidence, official support, or community breakthroughs.
-
-Existing simulators, navigation components, reference firmware builds, and Gen2 watchface research tools remain available.
-
-Real-device deployment has not been validated.
-
-The project prioritizes preserving stock HyperOS, existing Mi Fitness functionality, iPhone pairing, and user data.
-
-Community contributions and technical findings are welcome.
+| Component | Verified result | Reproduce or inspect |
+|---|---|---|
+| Navigation and rendering | 4/4 CTest cases passed across C++, the JavaScript reference, native LVGL and the embedded mock | [Native build](#native-simulator-on-windows) |
+| Browser simulator | 14/14 navigation and display tests passed | [Browser tests](tests/simulator.js) |
+| Watchface widgets | 17/17 cases passed, including midnight, leap day and battery limits | [Widget tests](watchface/test_widgets.py) |
+| Gen2 image encoder | 13 images and 170,304 pixels with zero codec errors after palette normalization | [Encoder analysis](docs/GEN2_IMAGE_ENCODER.md) |
+| Gen2 layout builder | 29 frames and 290,400 pixels survived a strict round trip | [Package model](docs/GEN2_PACKAGE_BUILDER.md) |
+| Gen2 renderer | 115 full-frame comparisons covering 14,168,000 pixels and battery levels from 0 to 100% | [Renderer tests](docs/GEN2_OFFLINE_RENDERER.md) |
 
 ## Quick start
 
