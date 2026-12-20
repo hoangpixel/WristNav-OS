@@ -13,7 +13,19 @@ Try a simulated route, approach a turn, then interrupt the connection. The displ
 
 *Windows captures from the native LVGL simulator v0.0.3.2. The watch viewport sits beside a desktop control panel. Routes, battery levels and GPS states are synthetic.*
 
-> **Device deployment is on hold.** The project has no verified installation or recovery path for the retail M2351W1. The reference builds, Vela demo and watchface checks do not establish compatibility with the physical watch. [W0.4 findings](docs/GEN2_COMPILER_VALIDATION.md)
+## Project Status — Research Paused
+
+WristNav OS has completed extensive offline research into navigation integration with the Redmi Watch 5 Active (M2351W1, Global HyperOS V2.2.111).
+
+The project is currently paused at W0.19a pending new technical evidence, official support, or community breakthroughs.
+
+Existing simulators, navigation components, reference firmware builds, and Gen2 watchface research tools remain available.
+
+Real-device deployment has not been validated.
+
+The project prioritizes preserving stock HyperOS, existing Mi Fitness functionality, iPhone pairing, and user data.
+
+Community contributions and technical findings are welcome.
 
 ## Quick start
 
@@ -125,8 +137,14 @@ python -I -B watchface/test_widgets.py
 | [Vela QuickApp](docs/HELLO_WRISTNAV_VELA.md) | An interactive direction card runs in the Vela simulator. [Stock app feasibility](docs/STOCK_MINI_APP_FEASIBILITY.md) records the model-specific limits. |
 | [Stock HyperOS integration](docs/MODIFIED_STOCK_HYPEROS_FEASIBILITY.md) | [QJS](docs/QJS_RUNTIME_RESEARCH.md), [RPK installation](docs/RPK_INSTALL_HANDLER_RESEARCH.md) and [runtime registration](docs/RPK_RUNTIME_REGISTRATION_RESEARCH.md) were studied offline. No supported iPhone-to-watch data channel has been verified. |
 | [Dynamic watchface](docs/DYNAMIC_WATCHFACE_FEASIBILITY.md) | Open the [static W0.1 demo](watchface/demo.html) or [W0.2 widget preview](watchface/widgets.html) locally. Battery and directions are illustrative. [Package analysis](docs/DYNAMIC_WATCHFACE_PACKAGE.md) and [Gen2 validation](docs/GEN2_COMPILER_VALIDATION.md) document why compilation and installation remain on hold. |
+| Gen2 toolkit | The offline [decoder](docs/GEN2_ASSET_DECODER.md), [encoder](docs/GEN2_IMAGE_ENCODER.md), [validator](docs/GEN2_PACKAGE_VALIDATOR.md), [layout builder](docs/GEN2_PACKAGE_BUILDER.md) and [renderer](docs/GEN2_OFFLINE_RENDERER.md) remain available for research. |
+| [Album watchfaces](docs/MIFITNESS_ALBUM_WATCHFACE.md) | [Offline update tests](docs/ALBUM_WATCHFACE_DYNAMIC_UPDATE.md) explore image refresh and stale instructions. Live updates on the watch remain unverified. |
+| Stock navigation | [Scriptable watchfaces](docs/SCRIPTABLE_WATCHFACE_RUNTIME.md) and [native navigation](docs/NATIVE_NAVIGATION_DISCOVERY.md) have no verified integration path for WristNav on this model. |
+| [Gen2 data sources · W0.19a](docs/GEN2_DYNAMIC_DATA_SOURCE.md) | Static analysis found selection among existing images. A supported custom iPhone data source and live image replacement remain unverified. W0.19b–d are frozen. |
 
-**Next decision.** Revisit deployment only with evidence of a supported software path and safe recovery that preserves pairing. Standalone compiler permission also remains unresolved. The [roadmap](docs/ROADMAP.md), [evidence index](research/EVIDENCE.md), [hardware notes](docs/HARDWARE.md) and [recovery plan](docs/RECOVERY_PLAN.md) are maintained in Vietnamese.
+**Deployment remains NO-GO.** [Recovery](docs/WATCHFACE_RECOVERY_INVESTIGATION.md) and [Mi Fitness coexistence](docs/PROBEWATCH_MIFITNESS_COEXISTENCE.md) require further evidence and separate approval before any device trial. Notification navigation remains a fallback only.
+
+See the [roadmap and reopening criteria](docs/ROADMAP.md), [evidence index](research/EVIDENCE.md), [hardware notes](docs/HARDWARE.md) and [recovery plan](docs/RECOVERY_PLAN.md) in Vietnamese.
 
 ## Credits and licensing
 
