@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+## W0.12 — Phục hồi sau chuỗi reset
+
+- 20/12/2026 · M2351W1 Global n65agl V2.2.111 · [Bản đồ thao tác, checksum và ma trận P0](../docs/BOOTLOOP_RECOVERY_DEEP_INVESTIGATION.md). 0 đồng. Chỉ phân tích tĩnh và mô phỏng.
+- 334a0 xét hiệu hai đầu của bốn mốc đã lưu, tối đa 63 giây. Mô hình đạt 8/8. 69fd0 có đường gọi 2a9724 yêu cầu erase có điều kiện. Chưa biết danh sách khi boot.
+- 19cc00 ghi và 25c8dc đọc bản ghi liên kết cùng sector mà 10f18 yêu cầu xóa. 186c80 ghi dữ liệu ngày mặc định, 1b96ac đọc lại. Chưa xác minh kết quả vật lý, trạng thái tài khoản Xiaomi, bond iPhone hoặc phục hồi. [Xiaomi](https://www.mi.com/global/support/faq/details/KA-484663/) xác nhận reset sẽ hủy liên kết. NO-GO W1.0.
+
 ## W0.11 — ProbeWatch và Mi Fitness trên iPhone
 
 20/12/2026 · [Ma trận bằng chứng, môi trường và điều kiện mở lại](../docs/PROBEWATCH_MIFITNESS_COEXISTENCE.md) · M2351W1 Global n65agl V2.2.111 · 0 đồng
