@@ -48,6 +48,8 @@ jobs:
           for file in simulator/*.js tests/simulator.js; do node --check "$file"; done
           google-chrome --version
           python3 -I -B tools/check_browser.py
+      - name: Check offline Album navigation and expiry
+        run: python3 -I -B watchface/album_map/run.py --check
       - name: Validate offline Gen2 images with original fixtures
         run: |
           python3 -I -B -W error watchface/test_gen2_assets.py Bounds
