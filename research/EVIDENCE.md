@@ -1,5 +1,13 @@
 # Danh mục bằng chứng
 
+## W0.8 — Bố trí tài nguyên WristNav Watchface V0.0.3
+
+20/12/2026 · [Ma trận metadata và cách tạo JSON](../docs/GEN2_PACKAGE_BUILDER.md) · [Builder](../watchface/gen2_builder.py) · [Kiểm thử](../watchface/test_gen2_builder.py)
+
+- Đối chiếu Tech HUD VI, Two Skies Pop và NothingRus V2 đúng SHA-256. Khớp 30 cặp bảng nhóm và 246 mục khi tính lại từ kích thước đã biết. +172 trùng +32 trên ba mẫu, chưa xác minh ý nghĩa. Giữ WARNING và 27 ngoại lệ EOB.
+- Mô hình offline có 17 mục, 7 vị trí, 6 binding và 29 khung WristNav. 290.400 pixel khớp, không cần ngoại lệ EOB. Biên dự kiến 7.068 byte. Tám nhóm metadata UNKNOWN. Không xuất gói.
+- GO W0.9 sau duyệt. W0.10 nghiên cứu phục hồi trước khi xét W1.0. NO-GO triển khai M2351W1 Global V2.2.111 và dẫn đường realtime từ iPhone. 0 đồng.
+
 ## W0.7 — Validator gói Gen2 chỉ đọc
 
 20/12/2026 · [Đối chứng, offset và giới hạn](../docs/GEN2_PACKAGE_VALIDATOR.md) · [Validator](../watchface/gen2_validator.py) · [Kiểm thử](../watchface/test_gen2_validator.py)

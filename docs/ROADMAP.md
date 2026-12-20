@@ -34,6 +34,10 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | W0.5 | [Decoder ảnh Gen2 độc lập](GEN2_ASSET_DECODER.md) | Tech HUD VI khớp 337.348/337.348 pixel RGBA. Two Skies có 49 khung hai dải, thiếu PNG nguồn. GO nghiên cứu encoder ảnh offline sau duyệt. NO-GO triển khai. 0 đồng. |
 | W0.6 | [Mã hóa ảnh Gen2](GEN2_IMAGE_ENCODER.md) | 13 ảnh WristNav, 170.304 pixel khớp sau chuẩn hóa. GO W0.7 kiểm tra gói chỉ đọc sau nghiệm thu. NO-GO đồng hồ và dẫn đường realtime. 0 đồng. |
 | W0.7 | [Validator gói Gen2 chỉ đọc](GEN2_PACKAGE_VALIDATOR.md) | 3 gói WARNING, 1.375/1.403 khung PASS. GO W0.8 giới hạn ở mô hình và từng phần sau duyệt. NO-GO xuất gói cài đặt, đồng hồ và dẫn đường realtime. 0 đồng. |
+| W0.8 | [Bố trí tài nguyên Gen2](GEN2_PACKAGE_BUILDER.md) | JSON V0.0.3 và 29 khung rời, 290.400 pixel khớp. GO W0.9 sau nghiệm thu. NO-GO xuất BIN và triển khai. 0 đồng. |
+| W0.9 | Independent Offline Watchface Renderer | Đọc mô hình W0.8, render tài nguyên và widget theo cấu trúc đã xác minh. Mô phỏng giờ, ngày, pin và các trạng thái biên. So sánh pixel với bố cục mong đợi. Kết quả simulator không xác nhận tương thích firmware thật. |
+| W0.10 | Watchface Recovery Investigation | Sau W0.9 và trước mọi thử nghiệm phần cứng. Phân tích offline firmware stock Global V2.2.111 đã xác minh. Nghiên cứu kích hoạt, lưu mặt đang chọn, fallback về mặt mặc định, lỗi render và boot loop. Xác định thời điểm khởi tạo Bluetooth so với tải watchface. Đối chiếu bằng chứng thực tế từ xag, Tech HUD VI, Xiaomi và ProbeWatch. Đánh giá khả năng gỡ mặt lỗi mà giữ ghép nối và Mi Fitness. Không cố tình gây lỗi trên đồng hồ. |
+| W1.0 | Điều kiện xem xét | Chỉ xem xét sau W0.10 khi có đủ bằng chứng tương thích, phương thức cài đặt và phục hồi an toàn bằng phần mềm, cùng phê duyệt riêng của người dùng. |
 | CI0–CI2 | [Kiểm thử trên máy tính](CI_SETUP.md) | Kiểm tra C++17, JavaScript, simulator và Markdown khi push hoặc mở PR vào main. |
 | CI3 | Hợp nhất M2.2–W0.4 theo thứ tự #12–#19 | Giữ quy tắc P0. Yêu cầu PASS watchface từ #16 và kiểm tra widget W0.2 riêng. CI4 chờ duyệt. |
 | F5 | Giao diện, rung, cảm ứng, quản lý nguồn | Phụ thuộc F4. |
