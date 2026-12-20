@@ -48,3 +48,7 @@ jobs:
           for file in simulator/*.js tests/simulator.js; do node --check "$file"; done
           google-chrome --version
           python3 -I -B tools/check_browser.py
+      - name: Validate offline Gen2 images with original fixtures
+        run: |
+          python3 -I -B -W error watchface/test_gen2_assets.py Bounds
+          python3 -I -B -W error watchface/test_gen2_encoder.py

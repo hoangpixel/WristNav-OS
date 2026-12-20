@@ -1,5 +1,13 @@
 # Danh mục bằng chứng
 
+## W0.6 — Mã hóa ảnh Gen2
+
+20/12/2026 · [Đo trên Windows và cách tái lập](../docs/GEN2_IMAGE_ENCODER.md) · [Encoder](../watchface/gen2_encoder.py) · [Đối chứng bit](../watchface/gen2_audit.py)
+
+- Thử nghiệm offline trên 13 ảnh WristNav với 1 hoặc 2 dải, khớp 170.304 pixel RGBA sau chuẩn hóa. 4.080 pixel gradient đổi do giảm màu trước mã hóa.
+- Đọc lại hai mẫu khóa SHA-256 của W0.5. Trong 1.206 khung bảng màu, 1.187 đủ bit theo kiểm tra nghiêm ngặt, 19 cần thêm 1–2 bit 0 khi tái dựng EOB. Chưa xác minh hành vi trên M2351W1 Global V2.2.111.
+- GO nghiên cứu validator chỉ đọc sau duyệt. NO-GO cài đặt và nhận dữ liệu realtime từ iPhone. 0 đồng.
+
 ## W0.5 — Đối chứng pixel Gen2
 
 20/12/2026 · [Báo cáo, SHA-256 và giới hạn](../docs/GEN2_ASSET_DECODER.md) · [Decoder](../watchface/gen2_assets.py) · [Kiểm thử](../watchface/test_gen2_assets.py)
