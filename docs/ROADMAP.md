@@ -1,5 +1,11 @@
 # Lộ trình
 
+## M2.4 — Đã nghiệm thu nghiên cứu RPK offline
+
+Ngày 21/12/2026 chỉ mở lại [M2.4](RPK_FIRMWARE_COMPARISON.md) theo đầu mối từ ComfortableUnhappy69. Hai bản Global và India đều khởi tạo slot 20 trả 0. Chưa xác minh trạng thái khi nhận lệnh hoặc nguyên nhân 20/4 im lặng. Mốc đóng băng W0.19a bên dưới vẫn áp dụng cho các hướng khác. W1.0 và mọi triển khai thực tế giữ NO-GO.
+
+Các phase M2.5a–M3.0 trong bảng lộ trình mới ở mức đề xuất, chưa triển khai. Mỗi phase cần được duyệt riêng. Việc nghiệm thu M2.4 không cho phép thử trên thiết bị.
+
 ## RESEARCH PAUSED — W0.19a
 
 W0.19a đã hoàn thành và hợp nhất vào main qua [PR #40](https://github.com/hoangpixel/WristNav-OS/pull/40). Đóng băng W0.19b–d. W1.0 giữ NO-GO. W2.0 Notification Navigation chỉ là phương án dự phòng. Các đề xuất trong báo cáo trước đây được giữ để tra cứu. Không có phase tiếp theo đang triển khai.
@@ -43,7 +49,12 @@ Từ M0, mục tiêu là giữ Xiaomi HyperOS gốc. Dự án đã khảo sát c
 | M2.1 | Đối chiếu runtime QJS trên OTA stock M2351W1 / V2.2.111 | Đã xác minh nguồn và giải nén OTA Global để kiểm tra chuỗi QJS, GUI và danh mục ứng dụng. NO-GO cho PoC đóng gói và thử trên đồng hồ. Chờ phản hồi Xiaomi về SDK hoặc app mẫu đúng model. Chi phí 0 đồng. [Báo cáo M2.1](QJS_RUNTIME_RESEARCH.md). |
 | M2.2 | Truy vết phản hồi cài đặt RPK trên Global V2.2.111 | Dựng lại bảng khởi tạo RAM. Slot 20 trả 0 và hàm gọi có nhánh tạo status 1. GO đối chiếu offline, NO-GO thử cài trên M2351W1. Chi phí 0 đồng. [Báo cáo và bản nháp tiếng Anh](RPK_INSTALL_HANDLER_RESEARCH.md). |
 | M2.3 | Khởi tạo và đăng ký handler trên Global V2.2.111 | Tái lập bảng bằng mô hình lệnh Thumb. Xác định callback chung tách khỏi slot 20. Giá trị lúc chạy và nguyên nhân 20/4 im lặng còn mở. GO đối chiếu offline khi có dữ liệu mới, NO-GO thử trên đồng hồ. Chi phí 0 đồng. [Báo cáo M2.3](RPK_RUNTIME_REGISTRATION_RESEARCH.md). |
-| M2.4 | Đối chiếu phản hồi 20/4 | Đóng băng đến khi có bằng chứng mới từ ProbeWatch. |
+| M2.4 | [So sánh firmware, phản hồi 20/4 và đăng ký runtime](RPK_FIRMWARE_COMPARISON.md) | Đã nghiệm thu đối chứng n65agl 2.2.111 với n65ain 3.3.121 và mô hình chờ phía client. Chưa xác minh hỗ trợ RPK trên thiết bị. |
+| M2.5a | Independent Evidence Review | Đề xuất. Chờ kết quả tái lập độc lập hoặc OTA n65agl khác có nguồn và checksum xác minh được. |
+| M2.5b | Client Response Validation | Chờ ghi chép 20/4 đã ẩn danh có phiên bản client, thời điểm giải mã và kết quả trước, sau lọc. |
+| M2.5c | Supported Runtime Compatibility | Chờ tài liệu hoặc bằng chứng đúng model và build về loader, API và vòng đời RPK được hỗ trợ. |
+| M2.6 | iPhone Data Transport | Đề xuất khi xác minh được runtime và có đầu mối về kênh iOS được hỗ trợ, giữ nguyên Mi Fitness và ghép nối. |
+| M3.0 | Native WristNav Application | Đề xuất dài hạn. Cần bằng chứng tương thích, truyền dữ liệu, cài đặt và phục hồi an toàn không reset. |
 | P0 | Đánh giá bổ sung WristNav vào HyperOS gốc | GO duy trì stock. NO-GO cài RPK hoặc triển khai firmware sửa đổi hay thay thế. Chờ bằng chứng về runtime, đường triển khai được hỗ trợ và phục hồi. Chi phí 0 đồng. [Ma trận P0](MODIFIED_STOCK_HYPEROS_FEASIBILITY.md). |
 | W0 | Mặt dẫn đường động trên HyperOS gốc | GO đối chiếu bố cục tĩnh offline. NO-GO cho PoC mặt động và thử trên máy. Thiếu API dữ liệu iPhone tới mặt, xử lý hết hạn cục bộ và phục hồi an toàn nếu mặt lỗi. Chi phí 0 đồng. [Ma trận W0](DYNAMIC_WATCHFACE_FEASIBILITY.md). |
 | W0.1 | Tái lập mặt ảnh tĩnh ProbeWatch bằng đồ họa WristNav | GO offline. Bản DEMO 320 × 385 khớp 246.872 byte với bộ tạo ProbeWatch trên cùng hình. Giờ, pin và chỉ dẫn cố định. NO-GO cài đặt. Chi phí 0 đồng. [Công cụ và kết quả](WATCHFACE_REPRODUCTION.md). |
