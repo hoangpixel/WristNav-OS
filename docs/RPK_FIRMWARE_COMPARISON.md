@@ -1,6 +1,6 @@
 # M2.4 — Đối chiếu hỗ trợ RPK trên hai bản HyperOS stock
 
-21/12/2026 · Redmi Watch 5 Active M2351W1 · Nhánh cục bộ · 0 đồng
+21/12/2026 · Redmi Watch 5 Active M2351W1 · Nghiên cứu offline · 0 đồng
 
 **NO-GO cho cài hoặc chạy RPK trên đồng hồ.** Cả hai mẫu khởi tạo slot 20 bằng hàm trả 0 ngay. Callback nhận lệnh chung nằm ngoài bảng ở cả hai bản. Trong đoạn đã kiểm tra, không có nhánh riêng cho subtype 4 trước khi dựng phản hồi dự phòng. Chưa biết trạng thái RAM khi nhận lệnh và chưa giải thích được lần đo im lặng.
 
@@ -115,8 +115,8 @@ Khởi tạo RAM → bảng theo type → slot 20 mặc định trả 0
 
 ## Kiểm thử, quyết định và điều kiện xem xét lại
 
-Đã kiểm tra hai OTA, 1.047 khối, hai bảng và 48 con trỏ, tái lập hash Global của M2.3 và kiểm tra 7 ca mô hình client. Dùng lại công cụ cục bộ nên kết quả cùng phương pháp có thể cùng sai số. Không có phép đo RAM thật, không chạy thử RPK hoặc gửi lệnh, không lấy khóa, không thay đổi HyperOS, Mi Fitness, tài khoản hay ghép nối. Không đưa OTA hoặc dump vào Git. Không chạy CI.
+Đã kiểm tra hai OTA, 1.047 khối, hai bảng và 48 con trỏ, tái lập hash Global của M2.3 và kiểm tra 7 ca mô hình client. Dùng lại công cụ cục bộ nên kết quả cùng phương pháp có thể cùng sai số. Không có phép đo RAM thật, không chạy thử RPK hoặc gửi lệnh, không lấy khóa, không thay đổi HyperOS, Mi Fitness, tài khoản hay ghép nối. Không đưa OTA hoặc dump vào Git. CI của PR chỉ kiểm tra hồi quy dự án, không phân tích OTA.
 
-**GO cho việc ghi nhận đối chứng offline này. Dừng M2.4 để nghiệm thu.** Đầu mối hữu ích nhất là tóm tắt đã ẩn danh từ lần đo 20/4 có sẵn, nhất là có lệnh giải mã trước khi lọc hay còn trong inbox khi hết hạn. Đối chứng khác là một OTA n65agl khác có nguồn và checksum tin cậy, hoặc tài liệu đúng build về đăng ký handler. Ngay cả một đích khác stub cũng cần xác minh chức năng trước khi kết luận.
+**GO cho việc ghi nhận đối chứng offline này. Kết quả M2.4 đã được nghiệm thu.** Đầu mối hữu ích nhất là tóm tắt đã ẩn danh từ lần đo 20/4 có sẵn, nhất là có lệnh giải mã trước khi lọc hay còn trong inbox khi hết hạn. Đối chứng khác là một OTA n65agl khác có nguồn và checksum tin cậy, hoặc tài liệu đúng build về đăng ký handler. Ngay cả một đích khác stub cũng cần xác minh chức năng trước khi kết luận.
 
 **NO-GO cho W1.0 và thiết bị thật.** Cần đường cài đặt được hỗ trợ trên đúng model/build và quy trình gỡ, phục hồi an toàn không reset, giữ nguyên dữ liệu và ghép nối Mi Fitness trên iPhone. Cần phê duyệt riêng trước bất kỳ thử nghiệm thực tế nào. Không mở W2.0.

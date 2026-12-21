@@ -6,7 +6,7 @@
 
 - **Tĩnh.** [Danh mục OTA](https://xmfirmwareupdater.com/wearables/redmi-watch-5-active/) có Global n65agl 2.2.111 và Global India n65ain 3.3.121. Hai bảng có cùng 11/24 chỉ số trả 0 ngay, gồm slot 20. Callback chung ở ô riêng. Giá trị runtime UNKNOWN. Chưa có mẫu n65agl thứ hai để so sánh theo thời gian.
 - **Thiết bị upstream.** [ProbeWatch](https://github.com/cperales/probewatch/blob/e0f9ef229ca84c3db47eab9c61b09f046383c563/docs/dynamic-app.md) báo 20/4 im lặng. Chưa có ghi chép đủ phân biệt không nhận lệnh đã giải mã với không tìm thấy phản hồi khớp.
-- **Mô hình.** 7 ca tổng hợp minh họa giới hạn bộ lọc và thời điểm quét inbox. Không xác nhận nguyên nhân thật. Chỉ M2.4 được mở lại cục bộ. W1.0 và triển khai thiết bị NO-GO.
+- **Mô hình.** 7 ca tổng hợp minh họa giới hạn bộ lọc và thời điểm quét inbox. Không xác nhận nguyên nhân thật. Đã nghiệm thu nghiên cứu offline M2.4. Các phase sau mới ở mức đề xuất. W1.0 và triển khai thiết bị NO-GO.
 
 ## RESEARCH PAUSED — W0.19a
 
